@@ -1,7 +1,5 @@
 package ui;
 
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -101,16 +99,22 @@ public class Login extends JFrame {
 		JButton btnNewButton = new JButton("Prijava");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (korImeField.getText().equals("") || LozinkaField.getText().equals("")) {
+				String korisnickoIme = korImeField.getText();
+				String lozinka = LozinkaField.getText();
+
+				if (korisnickoIme.equals("") || lozinka.equals("")) {
 					JOptionPane.showMessageDialog(null, "Popunite sva polja!", "Greska", JOptionPane.ERROR_MESSAGE);
 
-				} else if (DomZdravlja.ulogujSe(korImeField.getText(), LozinkaField.getText())) {
+				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) {
+					JOptionPane.showMessageDialog(null,
+							"Dobrodosli " + DomZdravlja.trenutnoUlogovanKorisnik.getIme() + " " + DomZdravlja.trenutnoUlogovanKorisnik.getPrezime(),
+							"Prijava Uspesna!", JOptionPane.PLAIN_MESSAGE);
 					Login.this.dispose();
-					if (DomZdravlja.trenutnoUlogovan == Uloga.ADMIN) {
+					if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga() == Uloga.ADMIN) {
 						AdminPanel adminPanel = new AdminPanel();
 						adminPanel.setVisible(true);
 
-					} else if (DomZdravlja.trenutnoUlogovan == Uloga.PACIJENT) {
+					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga() == Uloga.PACIJENT) {
 						System.out.println("PACIJENT JE ULOGOVANNNNN");
 					}
 

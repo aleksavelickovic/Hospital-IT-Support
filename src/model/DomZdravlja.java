@@ -12,21 +12,26 @@ import java.util.List;
 import java.util.Map;
 
 public class DomZdravlja {
-	
+
 	private static final String DATE_TIME_FORMAT = "dd.MM.yyyy. HH:mm";
 	private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT);
-	
+
 	private static final String DATA_FOLDER = "data";
 	private static final Path KORISNICI_PUTANJA = Paths.get(DATA_FOLDER, "korisnici.csv");
 	private static final Path TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "termini.csv");
 	private static final Path ZDRAVSTVENI_KARTONI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoni.csv");
-	
-	//private static final List<Korisnik> korisniciLista = new ArrayList<>();
+
+	// private static final List<Korisnik> korisniciLista = new ArrayList<>();
 	private static final Map<Integer, Korisnik> korisnici = new HashMap<>();
 	private static final Map<Integer, Termin> termini = new HashMap<>();
 	private static final Map<Integer, ZdravstveniKarton> zdravstveniKartoni = new HashMap<>();
-	public static Uloga trenutnoUlogovan = null;
-	
+
+//	public static Uloga trenutnoUlogovanUloga = null;
+//	public static String trenutnoUlogovanIme = null;
+//	public static String trenutnoUlogovanPrezime = null;
+
+	public static Korisnik trenutnoUlogovanKorisnik = null;
+
 	public static void ucitaj() {
 		// bitan je redosled metoda
 		try {
@@ -37,13 +42,13 @@ public class DomZdravlja {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
+
 	}
 
 	private static void ucitajKorisnike() throws IOException {
-		for(String linija : Files.readAllLines(KORISNICI_PUTANJA)) {
+		for (String linija : Files.readAllLines(KORISNICI_PUTANJA)) {
 			String info[] = linija.split(",");
-			
+
 			int id = Integer.parseInt(info[0]);
 			String kIme = info[1];
 			String lozinka = info[2];
@@ -55,60 +60,59 @@ public class DomZdravlja {
 			String brojTelefona = info[8];
 			Uloga uloga = Uloga.values()[Integer.parseInt(info[9])];
 			LocalDateTime datumRegistracije = LocalDateTime.parse(info[10], DATE_TIME_FORMATTER);
-			
-			if(uloga.compareTo(Uloga.ADMIN) == 0) {
-				Admin admin = new Admin(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga, datumRegistracije);
+
+			if (uloga.compareTo(Uloga.ADMIN) == 0) {
+				Admin admin = new Admin(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga,
+						datumRegistracije);
 				korisnici.put(id, admin);
-				//korisniciLista.add(admin); 
+				// korisniciLista.add(admin);
 			} else if (uloga.compareTo(Uloga.PACIJENT) == 0) {
-				Pacijent pacijent = new Pacijent(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga, datumRegistracije, null);
+				Pacijent pacijent = new Pacijent(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona,
+						uloga, datumRegistracije, null);
 				korisnici.put(id, pacijent);
 			} else if (uloga.compareTo(Uloga.LEKAR) == 0) {
-				Lekar lekar = new Lekar(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga, datumRegistracije);
+				Lekar lekar = new Lekar(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga,
+						datumRegistracije);
 				korisnici.put(id, lekar);
 			}
-		
-			
+
 		}
 	}
-	
+
 	private static void ucitajTermine() throws IOException {
-		for(String linija : Files.readAllLines(TERMINI_PUTANJA)) {
+		for (String linija : Files.readAllLines(TERMINI_PUTANJA)) {
 			String info[] = linija.split(",");
-			
+
 			int id = Integer.parseInt(info[0]);
 			LocalDateTime datum = LocalDateTime.parse(info[1], DATE_TIME_FORMATTER);
 			int idLekar = Integer.parseInt(info[2]);
-			
+
 			Lekar lekar = (Lekar) korisnici.get(idLekar);
 			Termin termin = new Termin(id, datum, lekar);
-			
+
 			termini.put(id, termin);
 		}
 	}
 
 	private static void ucitajZdravstveneKartone() throws IOException {
-		for(String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_PUTANJA)) {
+		for (String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_PUTANJA)) {
 			String info[] = linija.split(",");
-			
+
 			int id = Integer.parseInt(info[0]);
 			int idPacijenta = Integer.parseInt(info[1]);
-			
+
 			Pacijent pacijent = (Pacijent) korisnici.get(idPacijenta);
 			ZdravstveniKarton zdravstveniKarton = new ZdravstveniKarton(id, pacijent);
 			zdravstveniKartoni.put(id, zdravstveniKarton);
 			/*
-			for(Korisnik korisnik : korisniciLista) {
-				if(korisnik.getId() == idPacijenta) {
-					Pacijent pacijent = (Pacijent) korisnik;
-					ZdravstveniKarton zdravstveniKarton = new ZdravstveniKarton(id, pacijent);
-					zdravstveniKartoniLista.add(zdravstveniKarton)
-				}
-			}
-			*/
+			 * for(Korisnik korisnik : korisniciLista) { if(korisnik.getId() == idPacijenta)
+			 * { Pacijent pacijent = (Pacijent) korisnik; ZdravstveniKarton
+			 * zdravstveniKarton = new ZdravstveniKarton(id, pacijent);
+			 * zdravstveniKartoniLista.add(zdravstveniKarton) } }
+			 */
 		}
 	}
-	
+
 	public static void sacuvaj() {
 		try {
 			sacuvajKorinike();
@@ -116,41 +120,33 @@ public class DomZdravlja {
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
+
 	}
 
 	private static void sacuvajKorinike() throws IOException {
 		List<String> linije = new ArrayList<>();
-		for(Korisnik korisnik : korisnici.values()) {
-			//String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
-			String linija = String.join(",", 
-					String.valueOf(korisnik.getId()), 
-					korisnik.getKorisnickoIme(), 
-					korisnik.getLozinka(), 
-					korisnik.getIme(), 
-					korisnik.getPrezime(), 
-					korisnik.getJMBG(), 
-					String.valueOf(korisnik.getPol().ordinal()),
-					korisnik.getAdresa(), 
-					korisnik.getBroj(), 
+		for (Korisnik korisnik : korisnici.values()) {
+			// String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
+			String linija = String.join(",", String.valueOf(korisnik.getId()), korisnik.getKorisnickoIme(),
+					korisnik.getLozinka(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getJMBG(),
+					String.valueOf(korisnik.getPol().ordinal()), korisnik.getAdresa(), korisnik.getBroj(),
 					String.valueOf(korisnik.getUloga().ordinal()));
-					DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
+			DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
 			linije.add(linija);
 		}
-		
+
 		/*
-		for(Korisnik korisnik : korisniciLista) {
-			//String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
-			String linija = String.join(",", String.valueOf(korisnik.getId()));
-		}*/
+		 * for(Korisnik korisnik : korisniciLista) { //String linija = korisnik.getId()
+		 * + "," + korisnik.getKorisnickoIme() ... String linija = String.join(",",
+		 * String.valueOf(korisnik.getId())); }
+		 */
 		Files.write(KORISNICI_PUTANJA, linije);
 	}
 
 	private static void sacuvajZdravstveneKartone() throws IOException {
 		List<String> linije = new ArrayList<>();
-		for(ZdravstveniKarton zKarton : zdravstveniKartoni.values()) { 
-			String linija = String.join(",", 
-					String.valueOf(zKarton.getId()),
+		for (ZdravstveniKarton zKarton : zdravstveniKartoni.values()) {
+			String linija = String.join(",", String.valueOf(zKarton.getId()),
 					String.valueOf(zKarton.getPacijent().getId()));
 			linije.add(linija);
 		}
@@ -164,23 +160,25 @@ public class DomZdravlja {
 	public static Map<Integer, ZdravstveniKarton> getZdravstvenikartoni() {
 		return zdravstveniKartoni;
 	}
-	
+
 	public static Map<Integer, Termin> getTermini() {
 		return termini;
 	}
 
 	public static boolean ulogujSe(String kIme, String lozinka) {
-		//boolean ulogovan = false;
-		for(Korisnik korisnik : korisnici.values()) {
-			if(korisnik.getKorisnickoIme().equals(kIme) 
-					&& korisnik.getLozinka().equals(lozinka)) {
-				//ulogovan = true; 
-				trenutnoUlogovan = korisnik.getUloga();
+		// boolean ulogovan = false;
+		for (Korisnik korisnik : korisnici.values()) {
+			if (korisnik.getKorisnickoIme().equals(kIme) && korisnik.getLozinka().equals(lozinka)) {
+				// ulogovan = true;
+				trenutnoUlogovanKorisnik = korisnik;
 				System.out.println("Tip korisnika " + korisnik.getUloga());
 				return true;
 			}
 		}
 		return false;
-		//return ulogovan;
+		// return ulogovan;
 	}
+
+	
+
 }
