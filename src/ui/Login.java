@@ -1,0 +1,136 @@
+package ui;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+import model.DomZdravlja;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import java.awt.Font;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
+import java.awt.Color;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+public class Login extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JTextField korImeField;
+	private JTextField LozinkaField;
+	private JLabel lblNewLabel_1;
+	private JButton btnOtkazi;
+
+	/**
+	 * Launch the application.
+	 */
+//	public static void main(String[] args) {
+//		EventQueue.invokeLater(new Runnable() {
+//			public void run() {
+//				try {
+//					Login frame = new Login();
+//					frame.setVisible(true);
+//				} catch (Exception e) {
+//					e.printStackTrace();
+//				}
+//			}
+//		});
+//	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Login() {
+		setTitle("Prijava na sistem");
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		addWindowListener((WindowListener) new WindowAdapter() { // Moj nacin TODO objasi kako tacno radi
+			@Override
+			public void windowClosing(WindowEvent we) {
+				potvrdaZaOtkazLogina();
+			}
+		});
+		setBounds(100, 100, 417, 261);
+		setLocationRelativeTo(null);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+
+		JLabel lblNewLabel = new JLabel("Korisnicko ime:");
+		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblNewLabel.setForeground(new Color(0, 0, 0));
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 11));
+		lblNewLabel.setBounds(10, 51, 101, 30);
+		contentPane.add(lblNewLabel);
+
+		korImeField = new JTextField();
+		korImeField.setBounds(121, 56, 270, 20);
+		contentPane.add(korImeField);
+		korImeField.setColumns(10);
+
+		JLabel lblLozinka = new JLabel("Lozinka:");
+		lblLozinka.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblLozinka.setForeground(Color.BLACK);
+		lblLozinka.setFont(new Font("Tahoma", Font.BOLD, 11));
+		lblLozinka.setBounds(10, 104, 101, 30);
+		contentPane.add(lblLozinka);
+
+		LozinkaField = new JTextField();
+		LozinkaField.setColumns(10);
+		LozinkaField.setBounds(121, 109, 270, 20);
+		contentPane.add(LozinkaField);
+
+		lblNewLabel_1 = new JLabel("Dobrodosli, molimo Vas ulogujte se:");
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 19));
+		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_1.setBounds(10, 11, 381, 29);
+		contentPane.add(lblNewLabel_1);
+
+		JButton btnNewButton = new JButton("Prijava");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (DomZdravlja.ulogujSe(korImeField.getText(), LozinkaField.getText())) {
+					Login.this.dispose();
+					AdminPanel adminPanel = new AdminPanel();
+					adminPanel.setVisible(true);
+				} else {
+					JOptionPane.showMessageDialog(null, "Pogresna lozinka ili korisnicko ime!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnNewButton.setBounds(64, 160, 114, 39);
+		contentPane.add(btnNewButton);
+
+		btnOtkazi = new JButton("Otkazi");
+		btnOtkazi.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				potvrdaZaOtkazLogina();
+			}
+		});
+		btnOtkazi.setBounds(217, 160, 114, 39);
+		contentPane.add(btnOtkazi);
+
+	}
+
+	public static void potvrdaZaOtkazLogina() {
+		String[] ObjButtons = { "Da", "Ne" };
+		int PromptResult = JOptionPane.showOptionDialog(null, "Da li ste sigurni da zelite da otkazete prijavu?",
+				"Izlazak", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, ObjButtons, ObjButtons[1]);
+		if (PromptResult == JOptionPane.YES_OPTION) {
+			System.exit(0);
+		}
+	}
+
+}
