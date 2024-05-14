@@ -5,17 +5,17 @@ import java.util.Objects;
 
 public abstract class Korisnik {
 
-	protected int id; 
-	protected String korisnickoIme; 
-	protected String lozinka; 
+	protected int id;
+	protected String korisnickoIme;
+	protected String lozinka;
 	protected String ime;
-	protected String prezime; 
-	protected String JMBG; 
+	protected String prezime;
+	protected String JMBG;
 	protected Pol pol;
-	protected String adresa; 
-	protected String broj; 
-	protected Uloga uloga; 
-	
+	protected String adresa;
+	protected String broj;
+	protected Uloga uloga;
+
 	protected LocalDateTime datumRegistracije;
 
 	public Korisnik(int id, String korisnickoIme, String lozinka, String ime, String prezime, String jMBG, Pol pol,
@@ -32,6 +32,11 @@ public abstract class Korisnik {
 		this.broj = broj;
 		this.uloga = uloga;
 		this.datumRegistracije = datumRegistracije;
+	}
+
+	@Override
+	public String toString() {
+		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol + "," + adresa + "," + broj + "," + uloga + "," + datumRegistracije;
 	}
 
 	public int getId() {
@@ -142,7 +147,6 @@ public abstract class Korisnik {
 			return false;
 		Korisnik other = (Korisnik) obj;
 		return id == other.id;
-	} 
-	
-	
+	}
+
 }

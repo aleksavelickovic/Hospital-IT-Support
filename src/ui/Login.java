@@ -5,8 +5,6 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
-import model.Uloga;
-
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -107,16 +105,12 @@ public class Login extends JFrame {
 
 				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) {
 					JOptionPane.showMessageDialog(null,
-							"Dobrodosli " + DomZdravlja.trenutnoUlogovanKorisnik.getIme() + " " + DomZdravlja.trenutnoUlogovanKorisnik.getPrezime(),
-							"Prijava Uspesna!", JOptionPane.PLAIN_MESSAGE);
+							"Dobrodosli " + DomZdravlja.trenutnoUlogovanKorisnik.getIme() + " "
+									+ DomZdravlja.trenutnoUlogovanKorisnik.getPrezime(),
+							"Prijava Uspesna!", JOptionPane.INFORMATION_MESSAGE);
 					Login.this.dispose();
-					if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga() == Uloga.ADMIN) {
-						AdminPanel adminPanel = new AdminPanel();
-						adminPanel.setVisible(true);
-
-					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga() == Uloga.PACIJENT) {
-						System.out.println("PACIJENT JE ULOGOVANNNNN");
-					}
+					GlavniProzor glavniProzor = new GlavniProzor();
+					glavniProzor.setVisible(true);
 
 				} else {
 					JOptionPane.showMessageDialog(null, "Pogresna lozinka ili korisnicko ime!", "Greska",
@@ -139,9 +133,9 @@ public class Login extends JFrame {
 	}
 
 	public static void potvrdaZaOtkazLogina() {
-		String[] ObjButtons = { "Da", "Ne" };
+		String[] dugmad = { "Da", "Ne" };
 		int PromptResult = JOptionPane.showOptionDialog(null, "Da li ste sigurni da zelite da otkazete prijavu?",
-				"Izlazak", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, ObjButtons, ObjButtons[1]);
+				"Izlazak", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 		if (PromptResult == JOptionPane.YES_OPTION) {
 			System.exit(0);
 		}
