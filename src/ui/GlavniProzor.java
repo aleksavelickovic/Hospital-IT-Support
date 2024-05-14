@@ -13,7 +13,6 @@ import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
 import javax.swing.JTable;
-import java.awt.Color;
 
 public class GlavniProzor extends JFrame {
 
@@ -21,23 +20,6 @@ public class GlavniProzor extends JFrame {
 	private JPanel contentPane;
 	private JTable table;
 	private JScrollPane scrollPane;
-	private JTable table_1;
-	/**
-	 * Launch the application.
-	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					GlavniProzor frame = new GlavniProzor();
-//					frame.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
-
 	/**
 	 * Create the frame.
 	 */
