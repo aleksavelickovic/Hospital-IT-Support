@@ -25,6 +25,7 @@ public class DomZdravlja {
 	private static final Map<Integer, Korisnik> korisnici = new HashMap<>();
 	private static final Map<Integer, Termin> termini = new HashMap<>();
 	private static final Map<Integer, ZdravstveniKarton> zdravstveniKartoni = new HashMap<>();
+	public static Uloga trenutnoUlogovan = null;
 	
 	public static void ucitaj() {
 		// bitan je redosled metoda
@@ -174,6 +175,7 @@ public class DomZdravlja {
 			if(korisnik.getKorisnickoIme().equals(kIme) 
 					&& korisnik.getLozinka().equals(lozinka)) {
 				//ulogovan = true; 
+				trenutnoUlogovan = korisnik.getUloga();
 				System.out.println("Tip korisnika " + korisnik.getUloga());
 				return true;
 			}

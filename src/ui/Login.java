@@ -7,6 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
+import model.Uloga;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -100,10 +101,19 @@ public class Login extends JFrame {
 		JButton btnNewButton = new JButton("Prijava");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (DomZdravlja.ulogujSe(korImeField.getText(), LozinkaField.getText())) {
+				if (korImeField.getText().equals("") || LozinkaField.getText().equals("")) {
+					JOptionPane.showMessageDialog(null, "Popunite sva polja!", "Greska", JOptionPane.ERROR_MESSAGE);
+
+				} else if (DomZdravlja.ulogujSe(korImeField.getText(), LozinkaField.getText())) {
 					Login.this.dispose();
-					AdminPanel adminPanel = new AdminPanel();
-					adminPanel.setVisible(true);
+					if (DomZdravlja.trenutnoUlogovan == Uloga.ADMIN) {
+						AdminPanel adminPanel = new AdminPanel();
+						adminPanel.setVisible(true);
+
+					} else if (DomZdravlja.trenutnoUlogovan == Uloga.PACIJENT) {
+						System.out.println("PACIJENT JE ULOGOVANNNNN");
+					}
+
 				} else {
 					JOptionPane.showMessageDialog(null, "Pogresna lozinka ili korisnicko ime!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
