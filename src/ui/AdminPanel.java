@@ -2,7 +2,6 @@ package ui;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
@@ -13,8 +12,12 @@ import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
+import model.Korisnik;
+
 import javax.swing.JTable;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 public class AdminPanel extends JFrame {
 
@@ -22,7 +25,7 @@ public class AdminPanel extends JFrame {
 	private JPanel contentPane;
 	private JTable table;
 	private JScrollPane scrollPane;
-	private int id;
+	public static Korisnik selektovanKorisnik;
 
 	/**
 	 * Create the frame.
@@ -56,7 +59,7 @@ public class AdminPanel extends JFrame {
 				"Broj", "Uloga", "Datum registracije" };
 		Object[][] data = getData();
 
-		table = new JTable(); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
+		table = new JTable(data, col); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
 //		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
 		scrollPane.setBounds(10, 11, 1208, 386);
@@ -64,8 +67,9 @@ public class AdminPanel extends JFrame {
 		table.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
-				id = Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0));
-				System.out.println(id); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+				selektovanKorisnik = DomZdravlja.getKorisnici()
+						.get(Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0)));
+				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
 		});
@@ -84,6 +88,12 @@ public class AdminPanel extends JFrame {
 		contentPane.add(btnDodajNovogKorisnika);
 
 		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
+		btnDetaljiKorisnika.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				DetaljiKorisnika detaljiKorisnika = new DetaljiKorisnika();
+				detaljiKorisnika.setVisible(true);
+			}
+		});
 		btnDetaljiKorisnika.setBounds(33, 437, 163, 53);
 		contentPane.add(btnDetaljiKorisnika);
 
