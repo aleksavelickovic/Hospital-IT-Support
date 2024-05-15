@@ -1,4 +1,4 @@
-package ui;
+package view;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -50,6 +50,7 @@ public class Login extends JFrame {
 	 * Create the frame.
 	 */
 	public Login() {
+		setResizable(false);
 		setTitle("Prijava na sistem");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener((WindowListener) new WindowAdapter() { // Moj nacin TODO objasi kako tacno radi

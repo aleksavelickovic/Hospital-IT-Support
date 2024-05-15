@@ -1,7 +1,7 @@
 package main;
 
 import model.DomZdravlja;
-import ui.Login;
+import view.Login;
 
 public class DomZdravljaMain {
 

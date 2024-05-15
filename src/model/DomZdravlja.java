@@ -1,5 +1,8 @@
 package model;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -123,7 +126,7 @@ public class DomZdravlja {
 
 	}
 
-	private static void sacuvajKorinike() throws IOException {
+	public static void sacuvajKorinike() throws IOException {
 		List<String> linije = new ArrayList<>();
 		for (Korisnik korisnik : korisnici.values()) {
 			// String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
@@ -141,6 +144,18 @@ public class DomZdravlja {
 		 * String.valueOf(korisnik.getId())); }
 		 */
 		Files.write(KORISNICI_PUTANJA, linije);
+	}
+	
+	public static void sacuvajKorisnikaTest(Korisnik korisnik) {
+		try {
+			File file = new File("data\\korisnici.csv");
+
+			BufferedWriter writer = new BufferedWriter(new FileWriter(file, true));
+			writer.write(korisnik.toString());
+			writer.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 
 	private static void sacuvajZdravstveneKartone() throws IOException {
