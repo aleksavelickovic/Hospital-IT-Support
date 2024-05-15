@@ -18,6 +18,9 @@ import javax.swing.JTable;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import java.awt.Font;
 
 public class AdminPanel extends JFrame {
 
@@ -55,14 +58,15 @@ public class AdminPanel extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
-				"Broj", "Uloga", "Datum registracije" };
+//		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
+//				"Broj", "Uloga", "Datum registracije" };
+		String[] testCol = new String[] { "ID", "Ime", "Prezime" };
 		Object[][] data = getData();
 
-		table = new JTable(data, col); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
+		table = new JTable(data, testCol); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
 //		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
-		scrollPane.setBounds(10, 11, 1208, 386);
+		scrollPane.setBounds(10, 40, 300, 386);
 
 		table.addMouseListener(new MouseAdapter() {
 			@Override
@@ -76,15 +80,15 @@ public class AdminPanel extends JFrame {
 		contentPane.add(scrollPane);
 
 		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
-		btnIzmeniKorisnika.setBounds(260, 437, 163, 53);
+		btnIzmeniKorisnika.setBounds(10, 480, 131, 34);
 		contentPane.add(btnIzmeniKorisnika);
 
 		JButton btnObrisiKorisnika = new JButton("Obrisi korisnika");
-		btnObrisiKorisnika.setBounds(495, 437, 163, 53);
+		btnObrisiKorisnika.setBounds(147, 480, 163, 34);
 		contentPane.add(btnObrisiKorisnika);
 
 		JButton btnDodajNovogKorisnika = new JButton("Dodaj novog korisnika");
-		btnDodajNovogKorisnika.setBounds(730, 437, 163, 53);
+		btnDodajNovogKorisnika.setBounds(147, 437, 164, 34);
 		contentPane.add(btnDodajNovogKorisnika);
 
 		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
@@ -94,16 +98,24 @@ public class AdminPanel extends JFrame {
 				detaljiKorisnika.setVisible(true);
 			}
 		});
-		btnDetaljiKorisnika.setBounds(33, 437, 163, 53);
+		btnDetaljiKorisnika.setBounds(10, 437, 131, 34);
 		contentPane.add(btnDetaljiKorisnika);
+
+		JLabel lblKorisnici = new JLabel("Korisnici");
+		lblKorisnici.setFont(new Font("Tahoma", Font.BOLD, 25));
+		lblKorisnici.setHorizontalAlignment(SwingConstants.CENTER);
+		lblKorisnici.setBounds(97, 11, 110, 18);
+		contentPane.add(lblKorisnici);
 
 	}
 
 	public static Object[][] getData() {
 		int n = DomZdravlja.getKorisnici().get(1).toString().split(",").length;
-		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][n];
+		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3];
 		for (int i = 0; i < DomZdravlja.getKorisnici().size(); i++) {
-			data[i] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",");
+			data[i][0] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[0];
+			data[i][1] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[3];
+			data[i][2] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[4];
 		}
 		return data;
 	}
