@@ -5,6 +5,8 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
+import model.Uloga;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -109,8 +111,14 @@ public class Login extends JFrame {
 									+ DomZdravlja.trenutnoUlogovanKorisnik.getPrezime(),
 							"Prijava Uspesna!", JOptionPane.INFORMATION_MESSAGE);
 					Login.this.dispose();
-					GlavniProzor glavniProzor = new GlavniProzor();
-					glavniProzor.setVisible(true);
+					if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.ADMIN)) {
+						AdminPanel adminPanel = new AdminPanel();
+						adminPanel.setVisible(true);
+					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.LEKAR)) {
+						System.out.println("LEKAR je logovan"); // TODO dodati prozore za lekara i pacijenta
+					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.PACIJENT)) {
+						System.out.println("PACIJENT je logovan");
+					}
 
 				} else {
 					JOptionPane.showMessageDialog(null, "Pogresna lozinka ili korisnicko ime!", "Greska",

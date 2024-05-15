@@ -14,19 +14,21 @@ import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
 import javax.swing.JTable;
+import javax.swing.JButton;
 
-public class GlavniProzor extends JFrame {
+public class AdminPanel extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JTable table;
 	private JScrollPane scrollPane;
+	private int id;
 
 	/**
 	 * Create the frame.
 	 */
-	public GlavniProzor() {
-		setTitle("Dom Zdravlja");
+	public AdminPanel() {
+		setTitle("Dom Zdravlja - Administratorski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
 		addWindowListener((WindowListener) new WindowAdapter() { // Moj nacin TODO objasi kako tacno radi
@@ -54,19 +56,36 @@ public class GlavniProzor extends JFrame {
 				"Broj", "Uloga", "Datum registracije" };
 		Object[][] data = getData();
 
-		table = new JTable(data, col); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
+		table = new JTable(); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
 //		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
-		scrollPane.setBounds(10, 11, 1208, 504);
+		scrollPane.setBounds(10, 11, 1208, 386);
 
-		table.addMouseListener(new MouseAdapter() { // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+		table.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
-				String selectedCellValue = (String) table.getValueAt(table.getSelectedRow(), table.getSelectedColumn());
-				System.out.println(selectedCellValue);
+				id = Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0));
+				System.out.println(id); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+
 			}
 		});
 		contentPane.add(scrollPane);
+
+		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
+		btnIzmeniKorisnika.setBounds(260, 437, 163, 53);
+		contentPane.add(btnIzmeniKorisnika);
+
+		JButton btnObrisiKorisnika = new JButton("Obrisi korisnika");
+		btnObrisiKorisnika.setBounds(495, 437, 163, 53);
+		contentPane.add(btnObrisiKorisnika);
+
+		JButton btnDodajNovogKorisnika = new JButton("Dodaj novog korisnika");
+		btnDodajNovogKorisnika.setBounds(730, 437, 163, 53);
+		contentPane.add(btnDodajNovogKorisnika);
+
+		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
+		btnDetaljiKorisnika.setBounds(33, 437, 163, 53);
+		contentPane.add(btnDetaljiKorisnika);
 
 	}
 
@@ -78,5 +97,4 @@ public class GlavniProzor extends JFrame {
 		}
 		return data;
 	}
-
 }
