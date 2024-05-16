@@ -23,4 +23,14 @@ public class Pacijent extends Korisnik {
 		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol.ordinal() + "," + adresa + "," + broj + "," + uloga.ordinal() + "," + datumRegistracije;
 	}
 
+	public ZdravstveniKarton getZdravstveniKarton() {
+		return zdravstveniKarton;
+	}
+
+	public void setZdravstveniKarton(ZdravstveniKarton zdravstveniKarton) {
+		this.zdravstveniKarton = zdravstveniKarton;
+	}
+	
+	
+
 }

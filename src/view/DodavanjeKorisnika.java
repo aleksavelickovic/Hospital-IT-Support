@@ -6,15 +6,17 @@ import javax.swing.border.EmptyBorder;
 
 import model.Admin;
 import model.DomZdravlja;
+import model.Lekar;
+import model.Pacijent;
 import model.Pol;
 import model.Uloga;
+import model.ZdravstveniKarton;
 
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
-import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
@@ -143,15 +145,15 @@ public class DodavanjeKorisnika extends JFrame {
 		BrojTelefonaField.setColumns(10);
 		BrojTelefonaField.setBounds(140, 277, 284, 20);
 		contentPane.add(BrojTelefonaField);
-		
+
 		JComboBox<String> comboBoxPol = new JComboBox<String>();
-		comboBoxPol.setModel(new DefaultComboBoxModel<String>(new String[] {"MUSKI", "ZENSKI"}));
+		comboBoxPol.setModel(new DefaultComboBoxModel<String>(new String[] { "MUSKI", "ZENSKI" }));
 		comboBoxPol.setSelectedIndex(0);
 		comboBoxPol.setBounds(140, 208, 96, 22);
 		contentPane.add(comboBoxPol);
-		
+
 		JComboBox<String> comboBoxUloga = new JComboBox<String>();
-		comboBoxUloga.setModel(new DefaultComboBoxModel<String>(new String[] {"ADMIN", "LEKAR", "PACIJENT"}));
+		comboBoxUloga.setModel(new DefaultComboBoxModel<String>(new String[] { "ADMIN", "LEKAR", "PACIJENT" }));
 		comboBoxUloga.setSelectedIndex(0);
 		comboBoxUloga.setBounds(140, 310, 96, 22);
 		contentPane.add(comboBoxUloga);
@@ -160,6 +162,7 @@ public class DodavanjeKorisnika extends JFrame {
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int poslednjiId = Collections.max(DomZdravlja.getKorisnici().keySet());
+				int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet());
 				LocalDateTime now = LocalDateTime.now();
 				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
 				String DatumIVremeString = now.format(formatter);
@@ -168,10 +171,34 @@ public class DodavanjeKorisnika extends JFrame {
 				if (comboBoxUloga.getSelectedIndex() == 0) {
 					Admin admin = new Admin(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
-							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(), BrojTelefonaField.getText(),
-							Uloga.ADMIN, DatumIVreme);
+							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
+							BrojTelefonaField.getText(), Uloga.ADMIN, DatumIVreme);
 					DomZdravlja.getKorisnici().put(poslednjiId + 1, admin);
-					DomZdravlja.sacuvajKorisnikaTest(admin);
+					DomZdravlja.sacuvaj();
+					System.out.println(DomZdravlja.getKorisnici());
+					DodavanjeKorisnika.this.dispose();
+
+				} else if (comboBoxUloga.getSelectedIndex() == 1) {
+					Lekar lekar = new Lekar(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
+							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
+							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
+							BrojTelefonaField.getText(), Uloga.LEKAR, DatumIVreme);
+					DomZdravlja.getKorisnici().put(poslednjiId + 1, lekar);
+					DomZdravlja.sacuvaj();
+					System.out.println(DomZdravlja.getKorisnici());
+					DodavanjeKorisnika.this.dispose();
+
+				} else if (comboBoxUloga.getSelectedIndex() == 2) {
+					Pacijent pacijent = new Pacijent(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
+							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
+							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
+							BrojTelefonaField.getText(), Uloga.PACIJENT, DatumIVreme, null);
+					ZdravstveniKarton zdravstveniKarton = new ZdravstveniKarton(poslednjiIdZKartoni + 1, pacijent);
+					pacijent.setZdravstveniKarton(zdravstveniKarton); // Ova linija mozda nije potrebna zbog konstruktora Zdravstvenog Kartona
+					DomZdravlja.getKorisnici().put(poslednjiId + 1, pacijent);
+					DomZdravlja.getZdravstvenikartoni().put(poslednjiIdZKartoni + 1, pacijent.getZdravstveniKarton());
+//					DomZdravlja.getZdravstvenikartoni().get(poslednjiIdZKartoni + 1).setPacijent(pacijent);
+					DomZdravlja.sacuvaj();
 					System.out.println(DomZdravlja.getKorisnici());
 					DodavanjeKorisnika.this.dispose();
 				}
@@ -180,6 +207,6 @@ public class DodavanjeKorisnika extends JFrame {
 		});
 		btnNewButton.setBounds(162, 354, 89, 23);
 		contentPane.add(btnNewButton);
-		
+
 	}
 }

@@ -15,7 +15,6 @@ public abstract class Korisnik {
 	protected String adresa;
 	protected String broj;
 	protected Uloga uloga;
-
 	protected LocalDateTime datumRegistracije;
 
 	public Korisnik(int id, String korisnickoIme, String lozinka, String ime, String prezime, String jMBG, Pol pol,

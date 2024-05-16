@@ -2,6 +2,7 @@ package main;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 
 import model.DomZdravlja;
 import view.Login;
@@ -14,13 +15,21 @@ public class DomZdravljaMain {
 		DomZdravlja.ucitaj();
 		Login login = new Login();
 		login.setVisible(true);
+
+		// Debagovanje
 //		LocalDateTime now = LocalDateTime.now();
 //		System.out.println(now.getDayOfMonth()+"."+now.getMonthValue()+"."+now.getYear()+" "+now.getHour()+":"+now.getMinute());
 		LocalDateTime now = LocalDateTime.now();
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
 		String DatumIVremeString = now.format(formatter);
 		LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
-		System.out.println(DatumIVreme);
+		System.out.println("Trenutni datum i vreme: " + DatumIVreme);
+
+		int poslednjiIdKorisnici = Collections.max(DomZdravlja.getKorisnici().keySet());
+		System.out.println("Poslednji ID korisnika: " + poslednjiIdKorisnici);
+
+		int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet());
+		System.out.println("Poslednji ID zdravstvenih kartona: " + poslednjiIdZKartoni);
 
 	}
 

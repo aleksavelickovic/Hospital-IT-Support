@@ -109,7 +109,8 @@ public class Login extends JFrame {
 				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) {
 					JOptionPane.showMessageDialog(null,
 							"Dobrodosli " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
-									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime(),
+									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + "\nVasa uloga je: "
+									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga(),
 							"Prijava Uspesna!", JOptionPane.INFORMATION_MESSAGE);
 					Login.this.dispose();
 					if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.ADMIN)) {

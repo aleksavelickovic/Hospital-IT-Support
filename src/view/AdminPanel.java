@@ -23,6 +23,7 @@ import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowFocusListener;
 
 public class AdminPanel extends JFrame {
 
@@ -36,6 +37,16 @@ public class AdminPanel extends JFrame {
 	 * Create the frame.
 	 */
 	public AdminPanel() {
+		addWindowFocusListener(new WindowFocusListener() {
+			public void windowGainedFocus(WindowEvent e) {
+				table.removeAll();
+				table.revalidate();
+				table.repaint();
+			}
+
+			public void windowLostFocus(WindowEvent e) {
+			}
+		});
 		setTitle("Dom Zdravlja - Administratorski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
@@ -136,4 +147,13 @@ public class AdminPanel extends JFrame {
 		}
 		return data;
 	}
+
+	public JTable getTable() {
+		return table;
+	}
+
+	public void setTable(JTable table) {
+		this.table = table;
+	}
+
 }

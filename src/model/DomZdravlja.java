@@ -118,7 +118,7 @@ public class DomZdravlja {
 
 	public static void sacuvaj() {
 		try {
-			sacuvajKorinike();
+			sacuvajKorisnike();
 			sacuvajZdravstveneKartone();
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -126,15 +126,15 @@ public class DomZdravlja {
 
 	}
 
-	public static void sacuvajKorinike() throws IOException {
+	public static void sacuvajKorisnike() throws IOException {
 		List<String> linije = new ArrayList<>();
 		for (Korisnik korisnik : korisnici.values()) {
 			// String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
 			String linija = String.join(",", String.valueOf(korisnik.getId()), korisnik.getKorisnickoIme(),
 					korisnik.getLozinka(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getJMBG(),
 					String.valueOf(korisnik.getPol().ordinal()), korisnik.getAdresa(), korisnik.getBroj(),
-					String.valueOf(korisnik.getUloga().ordinal()));
-			DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
+					String.valueOf(korisnik.getUloga().ordinal()), korisnik.getDatumRegistracije().toString());
+//			DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
 			linije.add(linija);
 		}
 
