@@ -19,6 +19,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 import java.awt.event.ActionEvent;
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
 
 public class DodavanjeKorisnika extends JFrame {
 
@@ -29,10 +31,8 @@ public class DodavanjeKorisnika extends JFrame {
 	private JTextField ImeField;
 	private JTextField PrezimeField;
 	private JTextField JmbgField;
-	private JTextField PolField;
 	private JTextField AdresaField;
 	private JTextField BrojTelefonaField;
-	private JTextField UlogaField;
 
 	/**
 	 * Launch the application.
@@ -57,6 +57,7 @@ public class DodavanjeKorisnika extends JFrame {
 		setTitle("Dodavanje Korisnika");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 450, 446);
+		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
@@ -65,7 +66,7 @@ public class DodavanjeKorisnika extends JFrame {
 
 		JLabel lblNewLabel = new JLabel("Korisnicko ime:");
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(44, 38, 86, 23);
+		lblNewLabel.setBounds(10, 38, 120, 23);
 		contentPane.add(lblNewLabel);
 
 		JLabel lblLozinka = new JLabel("Lozinka:");
@@ -133,11 +134,6 @@ public class DodavanjeKorisnika extends JFrame {
 		JmbgField.setBounds(140, 175, 284, 20);
 		contentPane.add(JmbgField);
 
-		PolField = new JTextField();
-		PolField.setColumns(10);
-		PolField.setBounds(140, 209, 284, 20);
-		contentPane.add(PolField);
-
 		AdresaField = new JTextField();
 		AdresaField.setColumns(10);
 		AdresaField.setBounds(140, 243, 284, 20);
@@ -147,26 +143,33 @@ public class DodavanjeKorisnika extends JFrame {
 		BrojTelefonaField.setColumns(10);
 		BrojTelefonaField.setBounds(140, 277, 284, 20);
 		contentPane.add(BrojTelefonaField);
-
-		UlogaField = new JTextField();
-		UlogaField.setColumns(10);
-		UlogaField.setBounds(140, 311, 284, 20);
-		contentPane.add(UlogaField);
+		
+		JComboBox<String> comboBoxPol = new JComboBox<String>();
+		comboBoxPol.setModel(new DefaultComboBoxModel<String>(new String[] {"MUSKI", "ZENSKI"}));
+		comboBoxPol.setSelectedIndex(0);
+		comboBoxPol.setBounds(140, 208, 96, 22);
+		contentPane.add(comboBoxPol);
+		
+		JComboBox<String> comboBoxUloga = new JComboBox<String>();
+		comboBoxUloga.setModel(new DefaultComboBoxModel<String>(new String[] {"ADMIN", "LEKAR", "PACIJENT"}));
+		comboBoxUloga.setSelectedIndex(0);
+		comboBoxUloga.setBounds(140, 310, 96, 22);
+		contentPane.add(comboBoxUloga);
 
 		JButton btnNewButton = new JButton("Dodaj");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int poslednjiId = Collections.max(DomZdravlja.getKorisnici().keySet());
 				LocalDateTime now = LocalDateTime.now();
-//				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
-//				String DatumIVremeString = now.format(formatter);
-//				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
+				String DatumIVremeString = now.format(formatter);
+				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
 
-				if (Uloga.values()[Integer.parseInt(UlogaField.getText())].compareTo(Uloga.ADMIN) == 0) {
+				if (comboBoxUloga.getSelectedIndex() == 0) {
 					Admin admin = new Admin(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
-							Pol.valueOf(PolField.getText()), AdresaField.getText(), BrojTelefonaField.getText(),
-							Uloga.ADMIN, now);
+							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(), BrojTelefonaField.getText(),
+							Uloga.ADMIN, DatumIVreme);
 					DomZdravlja.getKorisnici().put(poslednjiId + 1, admin);
 					DomZdravlja.sacuvajKorisnikaTest(admin);
 					System.out.println(DomZdravlja.getKorisnici());
@@ -177,6 +180,6 @@ public class DodavanjeKorisnika extends JFrame {
 		});
 		btnNewButton.setBounds(162, 354, 89, 23);
 		contentPane.add(btnNewButton);
+		
 	}
-
 }

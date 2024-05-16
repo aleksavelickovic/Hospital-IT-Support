@@ -30,7 +30,7 @@ public class AdminPanel extends JFrame {
 	private JPanel contentPane;
 	private JTable table;
 	private JScrollPane scrollPane;
-	public static Korisnik selektovanKorisnik;
+	protected static Korisnik selektovanKorisnik;
 
 	/**
 	 * Create the frame.

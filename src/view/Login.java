@@ -108,16 +108,16 @@ public class Login extends JFrame {
 
 				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) {
 					JOptionPane.showMessageDialog(null,
-							"Dobrodosli " + DomZdravlja.trenutnoUlogovanKorisnik.getIme() + " "
-									+ DomZdravlja.trenutnoUlogovanKorisnik.getPrezime(),
+							"Dobrodosli " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
+									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime(),
 							"Prijava Uspesna!", JOptionPane.INFORMATION_MESSAGE);
 					Login.this.dispose();
-					if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.ADMIN)) {
+					if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.ADMIN)) {
 						AdminPanel adminPanel = new AdminPanel();
 						adminPanel.setVisible(true);
-					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.LEKAR)) {
+					} else if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.LEKAR)) {
 						System.out.println("LEKAR je logovan"); // TODO dodati prozore za lekara i pacijenta
-					} else if (DomZdravlja.trenutnoUlogovanKorisnik.getUloga().equals(Uloga.PACIJENT)) {
+					} else if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.PACIJENT)) {
 						System.out.println("PACIJENT je logovan");
 					}
 

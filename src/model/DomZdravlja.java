@@ -33,7 +33,7 @@ public class DomZdravlja {
 //	public static String trenutnoUlogovanIme = null;
 //	public static String trenutnoUlogovanPrezime = null;
 
-	public static Korisnik trenutnoUlogovanKorisnik = null;
+	private static Korisnik trenutnoUlogovanKorisnik = null;
 
 	public static void ucitaj() {
 		// bitan je redosled metoda
@@ -62,7 +62,7 @@ public class DomZdravlja {
 			String adresa = info[7];
 			String brojTelefona = info[8];
 			Uloga uloga = Uloga.values()[Integer.parseInt(info[9])];
-			LocalDateTime datumRegistracije = LocalDateTime.parse(info[10], DATE_TIME_FORMATTER);
+			LocalDateTime datumRegistracije = LocalDateTime.parse(info[10]);
 
 			if (uloga.compareTo(Uloga.ADMIN) == 0) {
 				Admin admin = new Admin(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga,
@@ -179,13 +179,21 @@ public class DomZdravlja {
 	public static Map<Integer, Termin> getTermini() {
 		return termini;
 	}
+	
+	public static Korisnik getTrenutnoUlogovanKorisnik() {
+		return trenutnoUlogovanKorisnik;
+	}
+
+	public static void setTrenutnoUlogovanKorisnik(Korisnik trenutnoUlogovanKorisnik) {
+		DomZdravlja.trenutnoUlogovanKorisnik = trenutnoUlogovanKorisnik;
+	}
 
 	public static boolean ulogujSe(String kIme, String lozinka) {
 		// boolean ulogovan = false;
 		for (Korisnik korisnik : korisnici.values()) {
 			if (korisnik.getKorisnickoIme().equals(kIme) && korisnik.getLozinka().equals(lozinka)) {
 				// ulogovan = true;
-				trenutnoUlogovanKorisnik = korisnik;
+				setTrenutnoUlogovanKorisnik(korisnik);
 				System.out.println("Tip korisnika " + korisnik.getUloga());
 				return true;
 			}
@@ -193,6 +201,8 @@ public class DomZdravlja {
 		return false;
 		// return ulogovan;
 	}
+
+	
 
 	
 

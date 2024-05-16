@@ -22,7 +22,7 @@ public class Lekar extends Korisnik {
 
 	@Override
 	public String toString() {
-		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol + "," + adresa + "," + broj + "," + uloga + "," + datumRegistracije;
+		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol.ordinal() + "," + adresa + "," + broj + "," + uloga.ordinal() + "," + datumRegistracije;
 	}
 
 	public void addTermin(Termin termin) {
