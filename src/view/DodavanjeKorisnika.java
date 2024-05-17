@@ -169,8 +169,6 @@ public class DodavanjeKorisnika extends JFrame {
 				String DatumIVremeString = now.format(formatter);
 				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
 
-				//TODO dodati handling za kada se ne unese nista u polja
-
 				if (korImeField.getText().equals("") || LozinkaField.getText().equals("")
 						|| ImeField.getText().equals("") || PrezimeField.getText().equals("")
 						|| JmbgField.getText().equals("") || AdresaField.getText().equals("")

@@ -158,13 +158,13 @@ public class IzmenaKorisnika extends JFrame {
 
 		JComboBox<Object> comboBoxPol = new JComboBox<Object>();
 		comboBoxPol.setModel(new DefaultComboBoxModel<Object>(new String[] { "MUSKI", "ZENSKI" }));
-		comboBoxPol.setSelectedIndex(0);
+		comboBoxPol.setSelectedIndex(AdminPanel.selektovanKorisnik.getPol().ordinal());
 		comboBoxPol.setBounds(204, 195, 109, 22);
 		contentPane.add(comboBoxPol);
 
 		JComboBox<Object> comboBoxUloga = new JComboBox<Object>();
 		comboBoxUloga.setModel(new DefaultComboBoxModel<Object>(new String[] { "ADMIN", "LEKAR", "PACIJENT" }));
-		comboBoxUloga.setSelectedIndex(0);
+		comboBoxUloga.setSelectedIndex(AdminPanel.selektovanKorisnik.getUloga().ordinal());
 		comboBoxUloga.setBounds(204, 303, 109, 22);
 		contentPane.add(comboBoxUloga);
 		JButton btnPotvrdi = new JButton("Potvrdi");

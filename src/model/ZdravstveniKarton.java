@@ -35,7 +35,7 @@ public class ZdravstveniKarton {
 
 	@Override
 	public String toString() {
-		return "ZdravstveniKarton [pacijent=" + pacijent.getId() + "]";
+		return id + "," + pacijent;
 	}
 
 	@Override
