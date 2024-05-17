@@ -131,14 +131,14 @@ public class AdminPanel extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				String[] dugmad = { "Da", "Ne" };
 				int PromptResult = JOptionPane.showOptionDialog(null,
-						"Da li ste sigurni da zelite da obrisete ovog korisnika??", "Izlazak",
+						"Da li ste sigurni da zelite da obrisete ovog korisnika?", "Brisanje",
 						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 				if (PromptResult == JOptionPane.YES_OPTION) {
 					if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
 						for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
 								.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
 							Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
-							ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Pravi/postavlja zkarton na osnovu vrendosti iz entry-a
+							ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Postavlja zkarton na osnovu vrendosti iz entry-a
 
 							// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
 							if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
