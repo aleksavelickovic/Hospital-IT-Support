@@ -17,7 +17,7 @@
 19,dusan,dusan1,Dusan,Dusanovic,1808161805077,0,2900 Ulica 1,+381786548,0,2024-05-31T10:33
 20,milica,milica1,Milica,Milicic,1808171805078,1,3000 Bulevar 16,+381786549,1,2024-06-01T03:11
 21,leksa,leksa1,Aleckkkk,Velickovicccccc,frame0,0,podunavskog 13,2345234,0,2024-06-02T17:29
-22,neko,neko123,Neko,nekic,23463456,0,neka 14,3452346,0,2024-05-16T20:48
+22,neko,neko123,Neko,nekic,frame1,0,neka 14,3452346,1,2024-05-16T20:48
 23,pera,pera2,Pera,Pericccc,1204001805061,0,Laze Nancica 23,+381786532,0,2024-05-16T20:48
 24,mika,mika1,Mika,Mikic,1204011805062,1,Marsala Tita 24,+381786533,2,2024-05-17T15:30
 25,sara,sara1,Sara,Saric,1204021805063,0,Knez Mihailova 25,+381786534,0,2024-05-18T08:12
@@ -70,7 +70,6 @@
 72,asdfg,1,sdfg,sdfg,3521,1,sdfg,215,0,2024-05-16T21:53
 73,alec,alec1,Alekc,Velic,325425,0,zgfsd,34532,0,2024-05-16T21:58
 74,sdfg,sdfg,sdfg,sdfg,23415,1,sdg,1345,0,2024-05-16T21:58
-75,gsdfg,sdfg,sdfg,sdfg,345,0,sdfg,1235,0,2024-05-16T21:59
 76,aaaa,aaaa,aaa,aaa,1353125,0,aaa,145314,0,2024-05-16T22:08
 77,bbb,bbb,bbb,bbb,3525,1,fdgsdg,2564326,0,2024-05-16T22:08
 78,cdddd,ddd,ddd,ddd,1234,0,ddd134134,4325,0,2024-05-16T22:56
@@ -89,6 +88,4 @@
 97,dasf,asdf,dasf,afsd,4324,0,dasf,324234,0,2024-05-17T01:10
 98,DevedesetOsmiAdmin,admin98,DevedesetOsmiAdmin,DevedesetOsmiAdmin,2345325,0,sdfgsdfg,234523,0,2024-05-17T01:45
 99,DevedesetDevetiLekar,134,99lekar,99lekar,234,0,dsfsdf,324,1,2024-05-17T01:45
-100,stotipacijent,34234,StotiPacijent,StotiPacijent,3244234,1,342fsdf,34235,2,2024-05-17T01:46
 101,asd,dasf,dasf,asdf,3424,0,afd,asdf,2,2024-05-17T01:52
-103,lekar,lekar1,lekar1,lekra1,31235,0,324fsd,sdfsf,1,2024-05-17T02:29
