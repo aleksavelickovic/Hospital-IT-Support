@@ -123,6 +123,21 @@ public class AdminPanel extends JFrame {
 		contentPane.add(lblKorisnici);
 
 		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
+		btnIzmeniKorisnika.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				IzmenaKorisnika IzmenaKorisnika = new IzmenaKorisnika();
+				
+				IzmenaKorisnika.korImeField.setText(selektovanKorisnik.getKorisnickoIme());
+				IzmenaKorisnika.lozinkaField.setText(selektovanKorisnik.getLozinka());
+				IzmenaKorisnika.imeField.setText(selektovanKorisnik.getIme());
+				IzmenaKorisnika.prezimeField.setText(selektovanKorisnik.getPrezime());
+				IzmenaKorisnika.jmbgField.setText(selektovanKorisnik.getJMBG());
+				IzmenaKorisnika.adresaField.setText(selektovanKorisnik.getAdresa());
+				IzmenaKorisnika.brojTelefonaField.setText(selektovanKorisnik.getBroj());
+				
+				IzmenaKorisnika.setVisible(true);
+			}
+		});
 		btnIzmeniKorisnika.setBounds(10, 480, 131, 34);
 		contentPane.add(btnIzmeniKorisnika);
 
@@ -169,8 +184,12 @@ public class AdminPanel extends JFrame {
 		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
 		btnDetaljiKorisnika.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				DetaljiKorisnika detaljiKorisnika = new DetaljiKorisnika();
-				detaljiKorisnika.setVisible(true);
+				if (selektovanKorisnik == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					DetaljiKorisnika detaljiKorisnika = new DetaljiKorisnika();
+					detaljiKorisnika.setVisible(true);
+				}
 			}
 		});
 		btnDetaljiKorisnika.setBounds(10, 437, 131, 34);
