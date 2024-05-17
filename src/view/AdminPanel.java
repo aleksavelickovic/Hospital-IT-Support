@@ -5,14 +5,22 @@ import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Map.Entry;
+
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Uloga;
+import model.ZdravstveniKarton;
 
 import javax.swing.JTable;
 import javax.swing.JButton;
@@ -37,16 +45,7 @@ public class AdminPanel extends JFrame {
 	 * Create the frame.
 	 */
 	public AdminPanel() {
-		addWindowFocusListener(new WindowFocusListener() {
-			public void windowGainedFocus(WindowEvent e) {
-				table.removeAll();
-				table.revalidate();
-				table.repaint();
-			}
 
-			public void windowLostFocus(WindowEvent e) {
-			}
-		});
 		setTitle("Dom Zdravlja - Administratorski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 
@@ -75,8 +74,12 @@ public class AdminPanel extends JFrame {
 //				"Broj", "Uloga", "Datum registracije" };
 		String[] testCol = new String[] { "ID", "Ime", "Prezime" };
 		Object[][] data = getData();
+		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol);
 
-		table = new JTable(data, testCol); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora
+		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
+												// radi normalno?)
+//		table.setModel(defaultTableModel);
+
 //		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
 
@@ -102,6 +105,19 @@ public class AdminPanel extends JFrame {
 		});
 		contentPane.add(scrollPane);
 
+		addWindowFocusListener(new WindowFocusListener() {
+			public void windowGainedFocus(WindowEvent e) {
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol);
+
+				// Notify the table that the data has changed
+				defaultTableModel.fireTableDataChanged();
+			}
+
+			public void windowLostFocus(WindowEvent e) {
+			}
+		});
+
 		JLabel lblKorisnici = new JLabel("Korisnici");
 		lblKorisnici.setFont(new Font("Tahoma", Font.BOLD, 25));
 		lblKorisnici.setHorizontalAlignment(SwingConstants.CENTER);
@@ -113,6 +129,32 @@ public class AdminPanel extends JFrame {
 		contentPane.add(btnIzmeniKorisnika);
 
 		JButton btnObrisiKorisnika = new JButton("Obrisi korisnika");
+		btnObrisiKorisnika.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String[] dugmad = { "Da", "Ne" };
+				int PromptResult = JOptionPane.showOptionDialog(null,
+						"Da li ste sigurni da zelite da obrisete ovog korisnika??", "Izlazak",
+						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+				if (PromptResult == JOptionPane.YES_OPTION) {
+					if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
+						for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni()
+								.entrySet().iterator(); it.hasNext();) {
+							Entry<Integer, ZdravstveniKarton> entry = it.next();
+							ZdravstveniKarton zdravstveniKarton = entry.getValue();
+
+							// If the second attribute of the zdravstveniKarton matches the ID of the
+							// patient to be deleted
+							if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
+								// Remove the entry from the HashMap
+								it.remove();
+							}
+						}
+					}
+					DomZdravlja.getKorisnici().remove(selektovanKorisnik.getId());
+					DomZdravlja.sacuvaj();
+				}
+			}
+		});
 		btnObrisiKorisnika.setBounds(147, 480, 163, 34);
 		contentPane.add(btnObrisiKorisnika);
 
@@ -136,14 +178,30 @@ public class AdminPanel extends JFrame {
 		btnDetaljiKorisnika.setBounds(10, 437, 131, 34);
 		contentPane.add(btnDetaljiKorisnika);
 
+//		JButton btnOsvezi = new JButton("Osvezi");
+//		btnOsvezi.addActionListener(new ActionListener() {
+//			public void actionPerformed(ActionEvent e) {
+//				Object[][] newData = getData();
+//		        defaultTableModel.setDataVector(newData, testCol);
+//
+//		        // Notify the table that the data has changed
+//		        defaultTableModel.fireTableDataChanged();
+//			}
+//		});
+//		btnOsvezi.setBounds(374, 443, 89, 23);
+//		contentPane.add(btnOsvezi);
+
 	}
 
 	public static Object[][] getData() {
 		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3];
-		for (int i = 0; i < DomZdravlja.getKorisnici().size(); i++) {
-			data[i][0] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[0];
-			data[i][1] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[3];
-			data[i][2] = DomZdravlja.getKorisnici().get(i + 1).toString().split(",")[4];
+		int i = 0;
+		for (Map.Entry<Integer, Korisnik> entry : DomZdravlja.getKorisnici().entrySet()) {
+			Korisnik korisnik = entry.getValue();
+			data[i][0] = korisnik.toString().split(",")[0];
+			data[i][1] = korisnik.toString().split(",")[3];
+			data[i][2] = korisnik.toString().split(",")[4];
+			i++;
 		}
 		return data;
 	}
