@@ -16,24 +16,24 @@ import java.util.Map;
 
 public class DomZdravlja {
 
-	private static final String DATE_TIME_FORMAT = "dd.MM.yyyy. HH:mm";
+	private static final String DATE_TIME_FORMAT = "dd.MM.yyyy. HH:mm"; // Ove 2 linije formatiraju datum u csv fajlovima
 	private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT);
 
 	private static final String DATA_FOLDER = "data";
-	private static final Path KORISNICI_PUTANJA = Paths.get(DATA_FOLDER, "korisnici.csv");
+	private static final Path KORISNICI_PUTANJA = Paths.get(DATA_FOLDER, "korisnici.csv"); // Trazenje putanja na kojoj se csv fajlovi nalaze
 	private static final Path TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "termini.csv");
 	private static final Path ZDRAVSTVENI_KARTONI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoni.csv");
 
 	// private static final List<Korisnik> korisniciLista = new ArrayList<>();
-	private static final Map<Integer, Korisnik> korisnici = new HashMap<>();
+	private static final Map<Integer, Korisnik> korisnici = new HashMap<>(); // Kreiranje HashMapa za entitete
 	private static final Map<Integer, Termin> termini = new HashMap<>();
 	private static final Map<Integer, ZdravstveniKarton> zdravstveniKartoni = new HashMap<>();
 
-//	public static Uloga trenutnoUlogovanUloga = null;
-//	public static String trenutnoUlogovanIme = null;
-//	public static String trenutnoUlogovanPrezime = null;
+	//	public static Uloga trenutnoUlogovanUloga = null;
+	//	public static String trenutnoUlogovanIme = null;
+	//	public static String trenutnoUlogovanPrezime = null;
 
-	private static Korisnik trenutnoUlogovanKorisnik = null;
+	private static Korisnik trenutnoUlogovanKorisnik = null; // Ovde se cuva vrednost trenutno ulogovanog korisnika, koristi se za prikazivanje podacima o istom (npr. poruka dobrodoslice)
 
 	public static void ucitaj() {
 		// bitan je redosled metoda
@@ -50,7 +50,7 @@ public class DomZdravlja {
 
 	private static void ucitajKorisnike() throws IOException {
 		for (String linija : Files.readAllLines(KORISNICI_PUTANJA)) {
-			String info[] = linija.split(",");
+			String info[] = linija.split(","); // Kreira liniju, splituje je i iz dobijenog niza parsira podatke o korisnicima
 
 			int id = Integer.parseInt(info[0]);
 			String kIme = info[1];
@@ -64,12 +64,12 @@ public class DomZdravlja {
 			Uloga uloga = Uloga.values()[Integer.parseInt(info[9])];
 			LocalDateTime datumRegistracije = LocalDateTime.parse(info[10]);
 
-			if (uloga.compareTo(Uloga.ADMIN) == 0) {
+			if (uloga.compareTo(Uloga.ADMIN) == 0) { // Pravi instance korisnika u zavisnosti od njihovih uloga
 				Admin admin = new Admin(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona, uloga,
 						datumRegistracije);
 				korisnici.put(id, admin);
 				// korisniciLista.add(admin);
-			} else if (uloga.compareTo(Uloga.PACIJENT) == 0) {
+			} else if (uloga.compareTo(Uloga.PACIJENT) == 0) { // Ovde bi za potrebe svoje implementacije izmenio da se zKarton odmah pravi (mozda dodje do dupliranja zKartona)
 				Pacijent pacijent = new Pacijent(id, kIme, lozinka, ime, prezime, JMBG, pol, adresa, brojTelefona,
 						uloga, datumRegistracije, null);
 				korisnici.put(id, pacijent);
@@ -84,7 +84,7 @@ public class DomZdravlja {
 
 	private static void ucitajTermine() throws IOException {
 		for (String linija : Files.readAllLines(TERMINI_PUTANJA)) {
-			String info[] = linija.split(",");
+			String info[] = linija.split(","); // Kreira liniju, splituje je i iz dobijenog niza parsira podatke o terminima
 
 			int id = Integer.parseInt(info[0]);
 			LocalDateTime datum = LocalDateTime.parse(info[1], DATE_TIME_FORMATTER);
@@ -99,7 +99,7 @@ public class DomZdravlja {
 
 	private static void ucitajZdravstveneKartone() throws IOException {
 		for (String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_PUTANJA)) {
-			String info[] = linija.split(",");
+			String info[] = linija.split(","); // Kreira liniju, splituje je i iz dobijenog niza parsira podatke o Zdravstvenim kartonima
 
 			int id = Integer.parseInt(info[0]);
 			int idPacijenta = Integer.parseInt(info[1]);
@@ -128,13 +128,13 @@ public class DomZdravlja {
 
 	public static void sacuvajKorisnike() throws IOException {
 		List<String> linije = new ArrayList<>();
-		for (Korisnik korisnik : korisnici.values()) {
+		for (Korisnik korisnik : korisnici.values()) { // Cupa vrednosti iz HashMape, i upisuje ih liniju po liniju u fajl
 			// String linija = korisnik.getId() + "," + korisnik.getKorisnickoIme() ...
 			String linija = String.join(",", String.valueOf(korisnik.getId()), korisnik.getKorisnickoIme(),
 					korisnik.getLozinka(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getJMBG(),
 					String.valueOf(korisnik.getPol().ordinal()), korisnik.getAdresa(), korisnik.getBroj(),
 					String.valueOf(korisnik.getUloga().ordinal()), korisnik.getDatumRegistracije().toString());
-//			DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
+			//			DATE_TIME_FORMATTER.format(korisnik.getDatumRegistracije());
 			linije.add(linija);
 		}
 
@@ -145,8 +145,8 @@ public class DomZdravlja {
 		 */
 		Files.write(KORISNICI_PUTANJA, linije);
 	}
-	
-	public static void sacuvajKorisnikaTest(Korisnik korisnik) {
+
+	public static void sacuvajKorisnikaTest(Korisnik korisnik) { // Moja metoda koju sam testirao, dovodi do upisivanja 2 ili vise korisnika u isti red
 		try {
 			File file = new File("data\\korisnici.csv");
 
@@ -160,7 +160,7 @@ public class DomZdravlja {
 
 	private static void sacuvajZdravstveneKartone() throws IOException {
 		List<String> linije = new ArrayList<>();
-		for (ZdravstveniKarton zKarton : zdravstveniKartoni.values()) {
+		for (ZdravstveniKarton zKarton : zdravstveniKartoni.values()) { // Cupa vrednosti iz HashMape, i upisuje ih liniju po liniju u fajl
 			String linija = String.join(",", String.valueOf(zKarton.getId()),
 					String.valueOf(zKarton.getPacijent().getId()));
 			linije.add(linija);
@@ -179,7 +179,7 @@ public class DomZdravlja {
 	public static Map<Integer, Termin> getTermini() {
 		return termini;
 	}
-	
+
 	public static Korisnik getTrenutnoUlogovanKorisnik() {
 		return trenutnoUlogovanKorisnik;
 	}
@@ -188,7 +188,7 @@ public class DomZdravlja {
 		DomZdravlja.trenutnoUlogovanKorisnik = trenutnoUlogovanKorisnik;
 	}
 
-	public static boolean ulogujSe(String kIme, String lozinka) {
+	public static boolean ulogujSe(String kIme, String lozinka) { // Vraca true ako se korisnikovo Korisnicko ime i lozinka poklapaju, u suprotnom vraca false
 		// boolean ulogovan = false;
 		for (Korisnik korisnik : korisnici.values()) {
 			if (korisnik.getKorisnickoIme().equals(kIme) && korisnik.getLozinka().equals(lozinka)) {
@@ -201,9 +201,5 @@ public class DomZdravlja {
 		return false;
 		// return ulogovan;
 	}
-
-	
-
-	
 
 }

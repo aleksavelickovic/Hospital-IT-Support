@@ -40,18 +40,18 @@ public class IzmenaKorisnika extends JFrame {
 	/**
 	 * Launch the application.
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					IzmenaKorisnika frame = new IzmenaKorisnika();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	//	public static void main(String[] args) {
+	//		EventQueue.invokeLater(new Runnable() {
+	//			public void run() {
+	//				try {
+	//					IzmenaKorisnika frame = new IzmenaKorisnika();
+	//					frame.setVisible(true);
+	//				} catch (Exception e) {
+	//					e.printStackTrace();
+	//				}
+	//			}
+	//		});
+	//	}
 
 	/**
 	 * Create the frame.
@@ -158,26 +158,26 @@ public class IzmenaKorisnika extends JFrame {
 
 		JComboBox<Object> comboBoxPol = new JComboBox<Object>();
 		comboBoxPol.setModel(new DefaultComboBoxModel<Object>(new String[] { "MUSKI", "ZENSKI" }));
-		comboBoxPol.setSelectedIndex(AdminPanel.selektovanKorisnik.getPol().ordinal());
+		comboBoxPol.setSelectedIndex(AdminPanel.selektovanKorisnik.getPol().ordinal()); // Setuje selektovani pol na osnovu selektovanog korisnika
 		comboBoxPol.setBounds(204, 195, 109, 22);
 		contentPane.add(comboBoxPol);
 
 		JComboBox<Object> comboBoxUloga = new JComboBox<Object>();
 		comboBoxUloga.setModel(new DefaultComboBoxModel<Object>(new String[] { "ADMIN", "LEKAR", "PACIJENT" }));
-		comboBoxUloga.setSelectedIndex(AdminPanel.selektovanKorisnik.getUloga().ordinal());
+		comboBoxUloga.setSelectedIndex(AdminPanel.selektovanKorisnik.getUloga().ordinal()); // Setuje selektovanu ulogu na osnovu selektovanog korisnika
 		comboBoxUloga.setBounds(204, 303, 109, 22);
 		contentPane.add(comboBoxUloga);
 		JButton btnPotvrdi = new JButton("Potvrdi");
 		btnPotvrdi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AdminPanel.selektovanKorisnik.setKorisnickoIme(korImeField.getText());
+				AdminPanel.selektovanKorisnik.setKorisnickoIme(korImeField.getText()); // Setuje sve vrednosti selektovanog korisnika na osnovu unetih vrednosti u textField-ovima
 				AdminPanel.selektovanKorisnik.setLozinka(lozinkaField.getText());
 				AdminPanel.selektovanKorisnik.setIme(imeField.getText());
 				AdminPanel.selektovanKorisnik.setPrezime(prezimeField.getText());
-				AdminPanel.selektovanKorisnik.setJMBG(getName());
+				AdminPanel.selektovanKorisnik.setJMBG(jmbgField.getText());
 				AdminPanel.selektovanKorisnik.setAdresa(adresaField.getText());
 				AdminPanel.selektovanKorisnik.setBroj(brojTelefonaField.getText());
-				AdminPanel.selektovanKorisnik.setPol(Pol.valueOf((String) comboBoxPol.getSelectedItem()));
+				AdminPanel.selektovanKorisnik.setPol(Pol.valueOf((String) comboBoxPol.getSelectedItem())); // Setuje pol selektovanog korisnika na osnovu selektovanog pola u comboBox-u
 
 				// Ako je korisnik prethodno bio pacijent, potrebno je obrisati njegov zKarton:
 				if (comboBoxUloga.getSelectedIndex() != 2
@@ -198,23 +198,23 @@ public class IzmenaKorisnika extends JFrame {
 						&& AdminPanel.selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) != 0) { // Ako je korisnik prethodno bio nesto osim pacijenta, potrebno je napraviti novog pacijenta
 
 					int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet());
-					Pacijent noviPacijent = new Pacijent(AdminPanel.selektovanKorisnik.getId(), // Novom pacijentu se sve ID kopira iz starog objekta
+					Pacijent noviPacijent = new Pacijent(AdminPanel.selektovanKorisnik.getId(), // Novom pacijentu se ID kopira iz starog objekta
 							korImeField.getText(), //                               A ostale vrednosti uzimamo iz textField-ova
 							lozinkaField.getText(), imeField.getText(), prezimeField.getText(), jmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), adresaField.getText(),
 							brojTelefonaField.getText(), Uloga.PACIJENT,
-							AdminPanel.selektovanKorisnik.getDatumRegistracije(), null);
+							AdminPanel.selektovanKorisnik.getDatumRegistracije(), null); // Inicijalno je zKarton null, jer se pravi novi zKarton
 					ZdravstveniKarton noviZdravstveniKarton = new ZdravstveniKarton(poslednjiIdZKartoni + 1,
-							noviPacijent);
-					noviPacijent.setZdravstveniKarton(noviZdravstveniKarton);
+							noviPacijent); // Pravimo novi zdravstveni karton za pacijenta
+					noviPacijent.setZdravstveniKarton(noviZdravstveniKarton); // Postavljamo zdravstveni karton pacijentu
 					DomZdravlja.getZdravstvenikartoni().put(poslednjiIdZKartoni + 1,
-							noviPacijent.getZdravstveniKarton());
-					DomZdravlja.getKorisnici().replace(AdminPanel.selektovanKorisnik.getId(), noviPacijent);
+							noviPacijent.getZdravstveniKarton()); // Dodajemo novi zdravstveni karton u listu zdravstvenih kartona
+					DomZdravlja.getKorisnici().replace(AdminPanel.selektovanKorisnik.getId(), noviPacijent); // Menjamo selektovanog korisnika sa novim pacijentom u HashMapi korisnika
 				}
 
-				AdminPanel.selektovanKorisnik.setUloga(Uloga.valueOf((String) comboBoxUloga.getSelectedItem()));
-				DomZdravlja.sacuvaj();
-				IzmenaKorisnika.this.dispose();
+				AdminPanel.selektovanKorisnik.setUloga(Uloga.valueOf((String) comboBoxUloga.getSelectedItem())); // Dok sam pisao ove komentare, shvatio sam da nisam siguran da li je ova linija potrebna
+				DomZdravlja.sacuvaj(); // Sacuvaj izmene
+				IzmenaKorisnika.this.dispose(); // Zatvori prozor
 
 			}
 		});

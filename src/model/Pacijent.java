@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 
 public class Pacijent extends Korisnik {
 
-	ZdravstveniKarton zdravstveniKarton;
+	ZdravstveniKarton zdravstveniKarton; // Pored zajednickih osobina svih korisnika, pacijent ima i Zdravstveeni karton
 
 	public Pacijent(int id, String korisnickoIme, String lozinka, String ime, String prezime, String jMBG, Pol pol,
 			String adresa, String broj, Uloga uloga, LocalDateTime datumRegistracije,
@@ -20,7 +20,8 @@ public class Pacijent extends Korisnik {
 
 	@Override
 	public String toString() {
-		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol.ordinal() + "," + adresa + "," + broj + "," + uloga.ordinal() + "," + datumRegistracije;
+		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol.ordinal()
+				+ "," + adresa + "," + broj + "," + uloga.ordinal() + "," + datumRegistracije;
 	}
 
 	public ZdravstveniKarton getZdravstveniKarton() {
@@ -30,7 +31,5 @@ public class Pacijent extends Korisnik {
 	public void setZdravstveniKarton(ZdravstveniKarton zdravstveniKarton) {
 		this.zdravstveniKarton = zdravstveniKarton;
 	}
-	
-	
 
 }

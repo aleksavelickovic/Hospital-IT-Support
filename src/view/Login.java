@@ -33,18 +33,18 @@ public class Login extends JFrame {
 	/**
 	 * Launch the application.
 	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					Login frame = new Login();
-//					frame.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
+	//	public static void main(String[] args) {
+	//		EventQueue.invokeLater(new Runnable() {
+	//			public void run() {
+	//				try {
+	//					Login frame = new Login();
+	//					frame.setVisible(true);
+	//				} catch (Exception e) {
+	//					e.printStackTrace();
+	//				}
+	//			}
+	//		});
+	//	}
 
 	/**
 	 * Create the frame.
@@ -53,10 +53,10 @@ public class Login extends JFrame {
 		setResizable(false);
 		setTitle("Prijava na sistem");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
-		addWindowListener((WindowListener) new WindowAdapter() { // Moj nacin TODO objasi kako tacno radi
+		addWindowListener((WindowListener) new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent we) {
-				potvrdaZaOtkazLogina();
+				potvrdaZaOtkazLogina(); // Pozivamo metodu za potvrdu otkaza logina
 			}
 		});
 		setBounds(100, 100, 417, 261);
@@ -103,10 +103,10 @@ public class Login extends JFrame {
 				String korisnickoIme = korImeField.getText();
 				String lozinka = LozinkaField.getText();
 
-				if (korisnickoIme.equals("") || lozinka.equals("")) {
+				if (korisnickoIme.equals("") || lozinka.equals("")) { // Provera da li su polja prazna
 					JOptionPane.showMessageDialog(null, "Popunite sva polja!", "Greska", JOptionPane.ERROR_MESSAGE);
 
-				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) {
+				} else if (DomZdravlja.ulogujSe(korisnickoIme, lozinka)) { // Ako metoda ulogujSe vrati true, logujemo korisnika, prikazujemo poruku dobrodislice, zatvaramo login prozor i otvaramo odgovarajuci panel
 					JOptionPane.showMessageDialog(null,
 							"Dobrodosli " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + "\nVasa uloga je: "
@@ -124,7 +124,7 @@ public class Login extends JFrame {
 
 				} else {
 					JOptionPane.showMessageDialog(null, "Pogresna lozinka ili korisnicko ime!", "Greska",
-							JOptionPane.ERROR_MESSAGE);
+							JOptionPane.ERROR_MESSAGE); // Ako metoda ulogujSe vrati false, prikazujemo poruku o gresci
 				}
 			}
 		});
@@ -134,7 +134,7 @@ public class Login extends JFrame {
 		btnOtkazi = new JButton("Otkazi");
 		btnOtkazi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				potvrdaZaOtkazLogina();
+				potvrdaZaOtkazLogina(); // Pozivamo metodu za potvrdu otkaza logina
 			}
 		});
 		btnOtkazi.setBounds(217, 160, 114, 39);
@@ -142,8 +142,8 @@ public class Login extends JFrame {
 
 	}
 
-	public static void potvrdaZaOtkazLogina() {
-		String[] dugmad = { "Da", "Ne" };
+	public static void potvrdaZaOtkazLogina() { // Metoda samo pravi prompt za potvrdu otkaza logina
+		String[] dugmad = { "Da", "Ne" }; 
 		int PromptResult = JOptionPane.showOptionDialog(null, "Da li ste sigurni da zelite da otkazete prijavu?",
 				"Izlazak", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 		if (PromptResult == JOptionPane.YES_OPTION) {

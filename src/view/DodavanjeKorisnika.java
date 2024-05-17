@@ -148,62 +148,62 @@ public class DodavanjeKorisnika extends JFrame {
 		contentPane.add(BrojTelefonaField);
 
 		JComboBox<String> comboBoxPol = new JComboBox<String>();
-		comboBoxPol.setModel(new DefaultComboBoxModel<String>(new String[] { "MUSKI", "ZENSKI" }));
-		comboBoxPol.setSelectedIndex(0);
+		comboBoxPol.setModel(new DefaultComboBoxModel<String>(new String[] { "MUSKI", "ZENSKI" })); // Opcije za combo Box, iste po redu kao u enumu Pol
+		comboBoxPol.setSelectedIndex(0); // Inicijalna opcija: MUSKI
 		comboBoxPol.setBounds(140, 208, 96, 22);
 		contentPane.add(comboBoxPol);
 
 		JComboBox<String> comboBoxUloga = new JComboBox<String>();
-		comboBoxUloga.setModel(new DefaultComboBoxModel<String>(new String[] { "ADMIN", "LEKAR", "PACIJENT" }));
-		comboBoxUloga.setSelectedIndex(0);
+		comboBoxUloga.setModel(new DefaultComboBoxModel<String>(new String[] { "ADMIN", "LEKAR", "PACIJENT" })); // Opcije za combo Box, iste po redu kao u enumu Uloga
+		comboBoxUloga.setSelectedIndex(0); // Inicijalna opcija: ADMIN
 		comboBoxUloga.setBounds(140, 310, 96, 22);
 		contentPane.add(comboBoxUloga);
 
 		JButton btnNewButton = new JButton("Dodaj");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				int poslednjiId = Collections.max(DomZdravlja.getKorisnici().keySet());
-				int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet());
-				LocalDateTime now = LocalDateTime.now();
-				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
-				String DatumIVremeString = now.format(formatter);
-				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
+				int poslednjiId = Collections.max(DomZdravlja.getKorisnici().keySet()); // Poslednji ID korisnika, koristimo ga da automatski dodelimo ID novom korisniku
+				int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet()); // Poslednji ID zdravstvenog kartona, koristimo ga da automatski dodelimo ID novom zdravstvenom kartonu
+				LocalDateTime now = LocalDateTime.now(); // Trenutno vreme
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm"); // Format datuma i vremena
+				String DatumIVremeString = now.format(formatter); // String koji sadrzi trenutno vreme u formatu koji smo definisali
+				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter); // LocalDateTime koji sadrzi trenutno vreme u formatu koji smo definisali
 
-				if (korImeField.getText().equals("") || LozinkaField.getText().equals("")
+				if (korImeField.getText().equals("") || LozinkaField.getText().equals("") // Provera da li su sva polja popunjena
 						|| ImeField.getText().equals("") || PrezimeField.getText().equals("")
 						|| JmbgField.getText().equals("") || AdresaField.getText().equals("")
 						|| BrojTelefonaField.getText().equals("")) {
 					JOptionPane.showMessageDialog(null, "Popunite sva polja!", "Greska", JOptionPane.ERROR_MESSAGE);
 				}
 
-				else if (comboBoxUloga.getSelectedIndex() == 0) {
+				else if (comboBoxUloga.getSelectedIndex() == 0) { // Ako je selektovana opcija ADMIN, pravimo admina sa podacima iz tekstualnih polja, i ID-jem za 1 vecim od poslednjeg ID-ja korisnika
 					Admin admin = new Admin(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
 							BrojTelefonaField.getText(), Uloga.ADMIN, DatumIVreme);
-					DomZdravlja.getKorisnici().put(poslednjiId + 1, admin);
+					DomZdravlja.getKorisnici().put(poslednjiId + 1, admin); // Dodajemo admina u listu korisnika, po automatskom ID-ju
 					DomZdravlja.sacuvaj();
 					System.out.println(DomZdravlja.getKorisnici());
-					DodavanjeKorisnika.this.dispose();
+					DodavanjeKorisnika.this.dispose(); // Zatvaramo prozor za dodavanje korisnika
 
-				} else if (comboBoxUloga.getSelectedIndex() == 1) {
+				} else if (comboBoxUloga.getSelectedIndex() == 1) { // Ako je selektovana opcija LEKAR, pravimo lekara sa podacima iz tekstualnih polja, i ID-jem za 1 vecim od poslednjeg ID-ja korisnika
 					Lekar lekar = new Lekar(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
 							BrojTelefonaField.getText(), Uloga.LEKAR, DatumIVreme);
-					DomZdravlja.getKorisnici().put(poslednjiId + 1, lekar);
+					DomZdravlja.getKorisnici().put(poslednjiId + 1, lekar); // Dodajemo lekara u listu korisnika, po automatskom ID-ju
 					DomZdravlja.sacuvaj();
 					System.out.println(DomZdravlja.getKorisnici());
-					DodavanjeKorisnika.this.dispose();
+					DodavanjeKorisnika.this.dispose(); // Zatvaramo prozor za dodavanje korisnika
 
-				} else if (comboBoxUloga.getSelectedIndex() == 2) {
+				} else if (comboBoxUloga.getSelectedIndex() == 2) { // Ako je selektovana opcija PACIJENT, pravimo pacijenta sa podacima iz tekstualnih polja, i ID-jem za 1 vecim od poslednjeg ID-ja korisnika
 					Pacijent pacijent = new Pacijent(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
-							BrojTelefonaField.getText(), Uloga.PACIJENT, DatumIVreme, null);
-					ZdravstveniKarton zdravstveniKarton = new ZdravstveniKarton(poslednjiIdZKartoni + 1, pacijent);
+							BrojTelefonaField.getText(), Uloga.PACIJENT, DatumIVreme, null); // Inicijalno je zKarton null, jer se pravi novi zKarton
+					ZdravstveniKarton zdravstveniKarton = new ZdravstveniKarton(poslednjiIdZKartoni + 1, pacijent); // Pravimo novi zdravstveni karton za pacijenta
 					pacijent.setZdravstveniKarton(zdravstveniKarton); // Ova linija mozda nije potrebna zbog konstruktora Zdravstvenog Kartona
-					DomZdravlja.getKorisnici().put(poslednjiId + 1, pacijent);
+					DomZdravlja.getKorisnici().put(poslednjiId + 1, pacijent); // Dodajemo pacijenta u listu korisnika, po automatskom ID-ju
 					DomZdravlja.getZdravstvenikartoni().put(poslednjiIdZKartoni + 1, pacijent.getZdravstveniKarton());
 					//					DomZdravlja.getZdravstvenikartoni().get(poslednjiIdZKartoni + 1).setPacijent(pacijent);
 					DomZdravlja.sacuvaj();

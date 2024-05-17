@@ -30,7 +30,6 @@ import java.awt.Font;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.WindowFocusListener;
-import java.awt.Component;
 
 public class AdminPanel extends JFrame {
 
@@ -40,8 +39,8 @@ public class AdminPanel extends JFrame {
 	private JTable table2;
 	private JScrollPane scrollPane;
 	private JScrollPane scrollPane2;
-	protected static Korisnik selektovanKorisnik;
-	protected static ZdravstveniKarton selektovanZKarton;
+	protected static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
+	protected static ZdravstveniKarton selektovanZKarton; // Cuvamo entitet koji korisnik izabere u tabeli Zdravstveni kartoni, pocetna vrednost null
 
 	/**
 	 * Create the frame.
@@ -49,12 +48,12 @@ public class AdminPanel extends JFrame {
 	public AdminPanel() {
 
 		setTitle("Dom Zdravlja - Administratorski panel");
-		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Prepustamo handling operacije windowlistener-u
 
-		addWindowListener((WindowListener) new WindowAdapter() { // Moj nacin TODO objasi kako tacno radi
+		addWindowListener((WindowListener) new WindowAdapter() {
 			@Override
-			public void windowClosing(WindowEvent we) {
-				String[] dugmad = { "Da", "Ne" };
+			public void windowClosing(WindowEvent we) { // Pitamo korisnika da li je siguran da zeli da zatvori aplikaciju
+				String[] dugmad = { "Da", "Ne" }; // Objekat(niz) koji sadrzi dugmad za opcije, postavljamo ga u konstruktor
 				int PromptResult = JOptionPane.showOptionDialog(null,
 						"Da li ste sigurni da zelite da zatvorite aplikaciju?", "Izlazak", JOptionPane.DEFAULT_OPTION,
 						JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
@@ -74,10 +73,10 @@ public class AdminPanel extends JFrame {
 
 		//		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
 		//				"Broj", "Uloga", "Datum registracije" };
-		String[] testCol = new String[] { "ID", "Ime", "Prezime" };
+		String[] testCol = new String[] { "ID", "Ime", "Prezime" }; // Redovi tabele korisnici
 		Object[][] data = getData();
 
-		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol);
+		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
 
 		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
 												// radi normalno?)
@@ -92,7 +91,7 @@ public class AdminPanel extends JFrame {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanKorisnik = DomZdravlja.getKorisnici()
-						.get(Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0)));
+						.get(Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0))); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
 				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -110,9 +109,9 @@ public class AdminPanel extends JFrame {
 
 		// TABELA ZA ZDRAVSTVENE KARTONE
 
-		String[] testColZkarton = new String[] { "ID", "Pacijent" };
+		String[] testColZkarton = new String[] { "ID", "Pacijent" }; // Redovi tabele Zdravstveni kartoni
 		Object[][] dataZkarton = getDataZkarton();
-		DefaultTableModel defaultTableModelZkarton = new DefaultTableModel(dataZkarton, testColZkarton);
+		DefaultTableModel defaultTableModelZkarton = new DefaultTableModel(dataZkarton, testColZkarton); // TableModel inicijalizuje podatke tabele
 
 		table2 = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
 		// radi normalno?)
@@ -127,7 +126,7 @@ public class AdminPanel extends JFrame {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanZKarton = DomZdravlja.getZdravstvenikartoni()
-						.get(Integer.parseInt((String) table2.getValueAt(table2.getSelectedRow(), 0)));
+						.get(Integer.parseInt((String) table2.getValueAt(table2.getSelectedRow(), 0))); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
 				System.out.println(selektovanZKarton); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -139,13 +138,13 @@ public class AdminPanel extends JFrame {
 		addWindowFocusListener(new WindowFocusListener() {
 			public void windowGainedFocus(WindowEvent e) {
 				Object[][] newData = getData();
-				defaultTableModel.setDataVector(newData, testCol);
+				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
-				// Notify the table that the data has changed
+				// Obavesti tabelu da su podaci izmenjeni
 				defaultTableModel.fireTableDataChanged();
 
 				Object[][] newDataZkarton = getDataZkarton();
-				defaultTableModelZkarton.setDataVector(newDataZkarton, testColZkarton);
+				defaultTableModelZkarton.setDataVector(newDataZkarton, testColZkarton); // Inicijalizuj nove podatke
 				defaultTableModel.fireTableDataChanged();
 			}
 
@@ -162,17 +161,21 @@ public class AdminPanel extends JFrame {
 		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
 		btnIzmeniKorisnika.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				IzmenaKorisnika IzmenaKorisnika = new IzmenaKorisnika();
+				if (selektovanKorisnik == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					IzmenaKorisnika IzmenaKorisnika = new IzmenaKorisnika(); // Kreira klasu prozora
 
-				IzmenaKorisnika.korImeField.setText(selektovanKorisnik.getKorisnickoIme());
-				IzmenaKorisnika.lozinkaField.setText(selektovanKorisnik.getLozinka());
-				IzmenaKorisnika.imeField.setText(selektovanKorisnik.getIme());
-				IzmenaKorisnika.prezimeField.setText(selektovanKorisnik.getPrezime());
-				IzmenaKorisnika.jmbgField.setText(selektovanKorisnik.getJMBG());
-				IzmenaKorisnika.adresaField.setText(selektovanKorisnik.getAdresa());
-				IzmenaKorisnika.brojTelefonaField.setText(selektovanKorisnik.getBroj());
+					IzmenaKorisnika.korImeField.setText(selektovanKorisnik.getKorisnickoIme()); // Setuje tekst u poljima za izmenu na trenutne podatke selektovanog korisnika
+					IzmenaKorisnika.lozinkaField.setText(selektovanKorisnik.getLozinka());
+					IzmenaKorisnika.imeField.setText(selektovanKorisnik.getIme());
+					IzmenaKorisnika.prezimeField.setText(selektovanKorisnik.getPrezime());
+					IzmenaKorisnika.jmbgField.setText(selektovanKorisnik.getJMBG());
+					IzmenaKorisnika.adresaField.setText(selektovanKorisnik.getAdresa());
+					IzmenaKorisnika.brojTelefonaField.setText(selektovanKorisnik.getBroj());
 
-				IzmenaKorisnika.setVisible(true);
+					IzmenaKorisnika.setVisible(true); // Prikazuje prozor
+				}
 			}
 		});
 		btnIzmeniKorisnika.setBounds(10, 480, 131, 34);
@@ -181,27 +184,31 @@ public class AdminPanel extends JFrame {
 		JButton btnObrisiKorisnika = new JButton("Obrisi korisnika");
 		btnObrisiKorisnika.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String[] dugmad = { "Da", "Ne" };
-				int PromptResult = JOptionPane.showOptionDialog(null,
-						"Da li ste sigurni da zelite da obrisete ovog korisnika?", "Brisanje",
-						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
-				if (PromptResult == JOptionPane.YES_OPTION) {
-					if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
-						for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
-								.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
-							Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
-							ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Postavlja zkarton na osnovu vrendosti iz entry-a
+				if (selektovanKorisnik == null) { // Sprecava korisnika da zaboravi da selektuje entitet
+					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					String[] dugmad = { "Da", "Ne" };
+					int PromptResult = JOptionPane.showOptionDialog(null,
+							"Da li ste sigurni da zelite da obrisete ovog korisnika?", "Brisanje",
+							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+					if (PromptResult == JOptionPane.YES_OPTION) {
+						if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) { // Alp je korisnik bio pacijent, moramo da obrisemo i njegov Zdravstveni Karton
+							for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
+									.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
+								Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
+								ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Postavlja zkarton na osnovu vrendosti iz entry-a
 
-							// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
-							if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
-								// Obrisi zKarton iz mape
-								it.remove();
+								// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
+								if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
+									// Obrisi zKarton iz mape
+									it.remove();
+								}
+
 							}
-
 						}
+						DomZdravlja.getKorisnici().remove(selektovanKorisnik.getId()); // Brisemo korisnika
+						DomZdravlja.sacuvaj();
 					}
-					DomZdravlja.getKorisnici().remove(selektovanKorisnik.getId());
-					DomZdravlja.sacuvaj();
 				}
 			}
 		});
@@ -211,8 +218,8 @@ public class AdminPanel extends JFrame {
 		JButton btnDodajNovogKorisnika = new JButton("Dodaj novog korisnika");
 		btnDodajNovogKorisnika.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				DodavanjeKorisnika dodavanjeKorisnika = new DodavanjeKorisnika();
-				dodavanjeKorisnika.setVisible(true);
+				DodavanjeKorisnika dodavanjeKorisnika = new DodavanjeKorisnika(); // Kreira instancu klase prozora
+				dodavanjeKorisnika.setVisible(true); // Otvara prozor
 			}
 		});
 		btnDodajNovogKorisnika.setBounds(147, 437, 164, 34);
@@ -221,11 +228,11 @@ public class AdminPanel extends JFrame {
 		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
 		btnDetaljiKorisnika.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (selektovanKorisnik == null) {
+				if (selektovanKorisnik == null) { // Sprecava korisnika da zaboravi da selektuje entitet
 					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
 				} else {
-					DetaljiKorisnika detaljiKorisnika = new DetaljiKorisnika();
-					detaljiKorisnika.setVisible(true);
+					DetaljiKorisnika detaljiKorisnika = new DetaljiKorisnika(); // Instancira
+					detaljiKorisnika.setVisible(true); // Prikazuje/Otvara
 				}
 			}
 		});
@@ -241,29 +248,42 @@ public class AdminPanel extends JFrame {
 		JButton btnObrisiZkarton = new JButton("Obrisi zdravstveni karton");
 		btnObrisiZkarton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String[] dugmad = { "Da", "Ne" };
-				int PromptResult = JOptionPane.showOptionDialog(null,
-						"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?", "Brisanje",
-						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
-				if (PromptResult == JOptionPane.YES_OPTION) {
-
-					int PromptResult2 = JOptionPane.showOptionDialog(null,
-							"Da li zelite da obrisete i njegovog pacijenta?", "Brisanje korisnika",
+				if (selektovanZKarton == null) { // Sprecava korisnika da zaboravi da selektuje entitet
+					JOptionPane.showMessageDialog(null, "Izaberite zdravstveni karton!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				} else {
+					String[] dugmad = { "Da", "Ne" };
+					int PromptResult = JOptionPane.showOptionDialog(null,
+							"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?", "Brisanje",
 							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+					if (PromptResult == JOptionPane.YES_OPTION) {
 
-					if (PromptResult2 == JOptionPane.YES_OPTION) {
-						DomZdravlja.getKorisnici().remove(selektovanZKarton.getPacijent().getId());
+						int PromptResult2 = JOptionPane.showOptionDialog(null, // Jos jedno pitanje, ovaj put pitamo korisnika da li zeli da obrise i pacijenta
+								"Da li zelite da obrisete i njegovog pacijenta?", "Brisanje korisnika",
+								JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 
-					} else {
-						selektovanZKarton.getPacijent().setZdravstveniKarton(null);
+						if (PromptResult2 == JOptionPane.YES_OPTION) {
+							DomZdravlja.getKorisnici().remove(selektovanZKarton.getPacijent().getId()); // Ako kaze da, obrisi pacijenta
+
+						} else {
+							selektovanZKarton.getPacijent().setZdravstveniKarton(null); // Ako kaze ne, samo postavi zkarton na null
+						}
+						DomZdravlja.getZdravstvenikartoni().remove(selektovanZKarton.getId()); // Obrisi zKarton
+						DomZdravlja.sacuvaj();
 					}
-					DomZdravlja.getZdravstvenikartoni().remove(selektovanZKarton.getId());
-					DomZdravlja.sacuvaj();
 				}
 			}
 		});
 		btnObrisiZkarton.setBounds(465, 437, 180, 34);
 		contentPane.add(btnObrisiZkarton);
+
+		JLabel lblNewLabel = new JLabel("");
+		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblNewLabel.setBounds(918, 500, 300, 14);
+		lblNewLabel.setText("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
+				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
+				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
+		contentPane.add(lblNewLabel);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {
@@ -281,29 +301,29 @@ public class AdminPanel extends JFrame {
 	}
 
 	public static Object[][] getData() {
-		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3];
-		int i = 0;
-		for (Map.Entry<Integer, Korisnik> entry : DomZdravlja.getKorisnici().entrySet()) {
-			Korisnik korisnik = entry.getValue();
-			data[i][0] = korisnik.toString().split(",")[0];
+		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3]; // Kreira se niz objekata sa brojem kolona jednakim broju korisnika, a brojem redova 3
+		int i = 0; // Brojac
+		for (Map.Entry<Integer, Korisnik> entry : DomZdravlja.getKorisnici().entrySet()) { // Iterira kroz Hashmapu korisnika
+			Korisnik korisnik = entry.getValue(); // Postavlja korisnika na osnovu vrednosti iz entry-a
+			data[i][0] = korisnik.toString().split(",")[0]; // Setuje podatke za svaki red u tabeli
 			data[i][1] = korisnik.toString().split(",")[3];
 			data[i][2] = korisnik.toString().split(",")[4];
-			i++;
+			i++; // Povecava brojac
 		}
-		return data;
+		return data; // Vraca podatke
 	}
 
 	public static Object[][] getDataZkarton() {
-		Object[][] data = new Object[DomZdravlja.getZdravstvenikartoni().size()][2];
-		int i = 0;
-		for (Map.Entry<Integer, ZdravstveniKarton> entry : DomZdravlja.getZdravstvenikartoni().entrySet()) {
-			ZdravstveniKarton zKarton = entry.getValue();
-			data[i][0] = zKarton.toString().split(",")[0];
+		Object[][] data = new Object[DomZdravlja.getZdravstvenikartoni().size()][2]; // Kreira se niz objekata sa brojem kolona jednakim broju zdravstvenih kartona, a brojem redova 2
+		int i = 0; // Brojac
+		for (Map.Entry<Integer, ZdravstveniKarton> entry : DomZdravlja.getZdravstvenikartoni().entrySet()) { // Iterira kroz Hashmapu zdravstvenih kartona
+			ZdravstveniKarton zKarton = entry.getValue(); // Postavlja zKarton na osnovu vrednosti iz entry-a
+			data[i][0] = zKarton.toString().split(",")[0]; // Setuje podatke za svaki red u tabeli
 			data[i][1] = zKarton.getPacijent().getIme() + "  " + zKarton.getPacijent().getPrezime() + " (ID: "
-					+ zKarton.getPacijent().getId() + ")";
-			i++;
+					+ zKarton.getPacijent().getId() + ")"; // Setuje 2 red na osnovu Imena, Prezimena i ID-ja pacijenta
+			i++; // Povecava brojac
 		}
-		return data;
+		return data; // Vraca podatke
 	}
 
 	public JTable getTable() {
