@@ -13,6 +13,7 @@ import model.Uloga;
 import model.ZdravstveniKarton;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
@@ -39,18 +40,18 @@ public class DodavanjeKorisnika extends JFrame {
 	/**
 	 * Launch the application.
 	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					DodavanjeKorisnika frame = new DodavanjeKorisnika();
-//					frame.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
+	//	public static void main(String[] args) {
+	//		EventQueue.invokeLater(new Runnable() {
+	//			public void run() {
+	//				try {
+	//					DodavanjeKorisnika frame = new DodavanjeKorisnika();
+	//					frame.setVisible(true);
+	//				} catch (Exception e) {
+	//					e.printStackTrace();
+	//				}
+	//			}
+	//		});
+	//	}
 
 	/**
 	 * Create the frame.
@@ -168,7 +169,16 @@ public class DodavanjeKorisnika extends JFrame {
 				String DatumIVremeString = now.format(formatter);
 				LocalDateTime DatumIVreme = LocalDateTime.parse(DatumIVremeString, formatter);
 
-				if (comboBoxUloga.getSelectedIndex() == 0) {
+				//TODO dodati handling za kada se ne unese nista u polja
+
+				if (korImeField.getText().equals("") || LozinkaField.getText().equals("")
+						|| ImeField.getText().equals("") || PrezimeField.getText().equals("")
+						|| JmbgField.getText().equals("") || AdresaField.getText().equals("")
+						|| BrojTelefonaField.getText().equals("")) {
+					JOptionPane.showMessageDialog(null, "Popunite sva polja!", "Greska", JOptionPane.ERROR_MESSAGE);
+				}
+
+				else if (comboBoxUloga.getSelectedIndex() == 0) {
 					Admin admin = new Admin(poslednjiId + 1, korImeField.getText(), LozinkaField.getText(),
 							ImeField.getText(), PrezimeField.getText(), JmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), AdresaField.getText(),
@@ -197,7 +207,7 @@ public class DodavanjeKorisnika extends JFrame {
 					pacijent.setZdravstveniKarton(zdravstveniKarton); // Ova linija mozda nije potrebna zbog konstruktora Zdravstvenog Kartona
 					DomZdravlja.getKorisnici().put(poslednjiId + 1, pacijent);
 					DomZdravlja.getZdravstvenikartoni().put(poslednjiIdZKartoni + 1, pacijent.getZdravstveniKarton());
-//					DomZdravlja.getZdravstvenikartoni().get(poslednjiIdZKartoni + 1).setPacijent(pacijent);
+					//					DomZdravlja.getZdravstvenikartoni().get(poslednjiIdZKartoni + 1).setPacijent(pacijent);
 					DomZdravlja.sacuvaj();
 					System.out.println(DomZdravlja.getKorisnici());
 					DodavanjeKorisnika.this.dispose();
