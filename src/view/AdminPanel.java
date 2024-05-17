@@ -15,8 +15,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
-
 import model.DomZdravlja;
 import model.Korisnik;
 import model.Uloga;
@@ -70,17 +68,17 @@ public class AdminPanel extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-//		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
-//				"Broj", "Uloga", "Datum registracije" };
+		//		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
+		//				"Broj", "Uloga", "Datum registracije" };
 		String[] testCol = new String[] { "ID", "Ime", "Prezime" };
 		Object[][] data = getData();
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol);
 
 		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
 												// radi normalno?)
-//		table.setModel(defaultTableModel);
+												//		table.setModel(defaultTableModel);
 
-//		table.setBackground(new Color(0, 0, 0));
+		//		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
 
 		scrollPane.setBounds(10, 40, 300, 386);
@@ -137,17 +135,17 @@ public class AdminPanel extends JFrame {
 						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 				if (PromptResult == JOptionPane.YES_OPTION) {
 					if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
-						for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni()
-								.entrySet().iterator(); it.hasNext();) {
-							Entry<Integer, ZdravstveniKarton> entry = it.next();
-							ZdravstveniKarton zdravstveniKarton = entry.getValue();
+						for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
+								.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
+							Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
+							ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Pravi/postavlja zkarton na osnovu vrendosti iz entry-a
 
-							// If the second attribute of the zdravstveniKarton matches the ID of the
-							// patient to be deleted
+							// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
 							if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
-								// Remove the entry from the HashMap
+								// Obrisi zKarton iz mape
 								it.remove();
 							}
+
 						}
 					}
 					DomZdravlja.getKorisnici().remove(selektovanKorisnik.getId());
@@ -178,18 +176,18 @@ public class AdminPanel extends JFrame {
 		btnDetaljiKorisnika.setBounds(10, 437, 131, 34);
 		contentPane.add(btnDetaljiKorisnika);
 
-//		JButton btnOsvezi = new JButton("Osvezi");
-//		btnOsvezi.addActionListener(new ActionListener() {
-//			public void actionPerformed(ActionEvent e) {
-//				Object[][] newData = getData();
-//		        defaultTableModel.setDataVector(newData, testCol);
-//
-//		        // Notify the table that the data has changed
-//		        defaultTableModel.fireTableDataChanged();
-//			}
-//		});
-//		btnOsvezi.setBounds(374, 443, 89, 23);
-//		contentPane.add(btnOsvezi);
+		//		JButton btnOsvezi = new JButton("Osvezi");
+		//		btnOsvezi.addActionListener(new ActionListener() {
+		//			public void actionPerformed(ActionEvent e) {
+		//				Object[][] newData = getData();
+		//		        defaultTableModel.setDataVector(newData, testCol);
+		//
+		//		        // Notify the table that the data has changed
+		//		        defaultTableModel.fireTableDataChanged();
+		//			}
+		//		});
+		//		btnOsvezi.setBounds(374, 443, 89, 23);
+		//		contentPane.add(btnOsvezi);
 
 	}
 
