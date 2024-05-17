@@ -17,8 +17,6 @@ public class DomZdravljaMain {
 		login.setVisible(true);
 
 		// Debagovanje
-//		LocalDateTime now = LocalDateTime.now();
-//		System.out.println(now.getDayOfMonth()+"."+now.getMonthValue()+"."+now.getYear()+" "+now.getHour()+":"+now.getMinute());
 		LocalDateTime now = LocalDateTime.now();
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
 		String DatumIVremeString = now.format(formatter);
