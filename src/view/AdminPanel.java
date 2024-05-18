@@ -163,6 +163,9 @@ public class AdminPanel extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanKorisnik == null) {
 					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanKorisnik == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+					JOptionPane.showMessageDialog(null, "Ne mozete izmeniti samog sebe!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
 				} else {
 					IzmenaKorisnika IzmenaKorisnika = new IzmenaKorisnika(); // Kreira klasu prozora
 
@@ -186,6 +189,9 @@ public class AdminPanel extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanKorisnik == null) { // Sprecava korisnika da zaboravi da selektuje entitet
 					JOptionPane.showMessageDialog(null, "Izaberite korisnika!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanKorisnik == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+					JOptionPane.showMessageDialog(null, "Ne mozete obrisati samog sebe!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
 				} else {
 					String[] dugmad = { "Da", "Ne" };
 					int PromptResult = JOptionPane.showOptionDialog(null,
