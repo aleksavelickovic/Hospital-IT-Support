@@ -79,7 +79,7 @@ public class AdminPanel extends JFrame {
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
 
 		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
-												// radi normalno?)
+		table.setDefaultEditor(Object.class, null);										// radi normalno?)
 												//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
@@ -114,7 +114,7 @@ public class AdminPanel extends JFrame {
 		DefaultTableModel defaultTableModelZkarton = new DefaultTableModel(dataZkarton, testColZkarton); // TableModel inicijalizuje podatke tabele
 
 		table2 = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
-		// radi normalno?)
+		table2.setDefaultEditor(Object.class, null);// radi normalno?)
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
@@ -283,12 +283,12 @@ public class AdminPanel extends JFrame {
 		btnObrisiZkarton.setBounds(465, 437, 180, 34);
 		contentPane.add(btnObrisiZkarton);
 
-		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(918, 500, 300, 14);
-		lblNewLabel.setText("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
+		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
+		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblNewLabel.setBounds(918, 500, 300, 14);
+//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
