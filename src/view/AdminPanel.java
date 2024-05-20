@@ -78,9 +78,9 @@ public class AdminPanel extends JFrame {
 
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
 
-		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
-		table.setDefaultEditor(Object.class, null);										// radi normalno?)
-												//		table.setModel(defaultTableModel);
+		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		table.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPane = new JScrollPane(table);
@@ -113,8 +113,8 @@ public class AdminPanel extends JFrame {
 		Object[][] dataZkarton = getDataZkarton();
 		DefaultTableModel defaultTableModelZkarton = new DefaultTableModel(dataZkarton, testColZkarton); // TableModel inicijalizuje podatke tabele
 
-		table2 = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad
-		table2.setDefaultEditor(Object.class, null);// radi normalno?)
+		table2 = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		table2.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
@@ -288,7 +288,7 @@ public class AdminPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblNewLabel.setBounds(918, 500, 300, 14);
-//		lblNewLabel.setText();
+		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
