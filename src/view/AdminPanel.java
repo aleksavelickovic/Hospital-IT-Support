@@ -63,7 +63,7 @@ public class AdminPanel extends JFrame {
 			}
 		});
 
-		setBounds(100, 100, 1244, 565);
+		setBounds(100, 100, 1244, 590);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -287,9 +287,26 @@ public class AdminPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(918, 500, 300, 14);
+		lblNewLabel.setBounds(798, 526, 300, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
+		
+		JButton btnNewButton = new JButton("Izlogujte se");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String[] dugmad = { "Da", "Ne" };
+				int PromptResult = JOptionPane.showOptionDialog(null,
+						"Da li ste sigurni da zelite da se odjavite sa sistema?", "Odjava",
+						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+				if (PromptResult == JOptionPane.YES_OPTION) {
+					dispose();
+					Login login = new Login();
+					login.setVisible(true);
+				}
+			}
+		});
+		btnNewButton.setBounds(1108, 522, 110, 23);
+		contentPane.add(btnNewButton);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {

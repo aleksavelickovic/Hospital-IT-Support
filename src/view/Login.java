@@ -112,7 +112,7 @@ public class Login extends JFrame {
 									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + "\nVasa uloga je: "
 									+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga(),
 							"Prijava Uspesna!", JOptionPane.INFORMATION_MESSAGE);
-					Login.this.dispose();
+					dispose(); //Login.this.dispose();
 					if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.ADMIN)) {
 						AdminPanel adminPanel = new AdminPanel();
 						adminPanel.setVisible(true);
