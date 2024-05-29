@@ -97,8 +97,8 @@ public class Login extends JFrame {
 		lblNewLabel_1.setBounds(10, 11, 381, 29);
 		contentPane.add(lblNewLabel_1);
 
-		JButton btnNewButton = new JButton("Prijava");
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnPrijava = new JButton("Prijava");
+		btnPrijava.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String korisnickoIme = korImeField.getText();
 				String lozinka = LozinkaField.getText();
@@ -128,8 +128,8 @@ public class Login extends JFrame {
 				}
 			}
 		});
-		btnNewButton.setBounds(64, 160, 114, 39);
-		contentPane.add(btnNewButton);
+		btnPrijava.setBounds(64, 160, 114, 39);
+		contentPane.add(btnPrijava);
 
 		btnOtkazi = new JButton("Otkazi");
 		btnOtkazi.addActionListener(new ActionListener() {
