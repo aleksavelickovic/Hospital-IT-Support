@@ -17,6 +17,7 @@ import java.awt.event.WindowListener;
 import java.awt.Color;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -130,7 +131,8 @@ public class Login extends JFrame {
 		});
 		btnPrijava.setBounds(64, 160, 114, 39);
 		contentPane.add(btnPrijava);
-
+		SwingUtilities.getRootPane(btnPrijava).setDefaultButton(btnPrijava); // Omogucava da se koristi enter za logovanje
+		//getRootPane vraca roditeljsku komponentu dugmeta za prijavu
 		btnOtkazi = new JButton("Otkazi");
 		btnOtkazi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
