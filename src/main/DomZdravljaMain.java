@@ -16,7 +16,7 @@ public class DomZdravljaMain {
 		Login login = new Login();
 		login.setVisible(true);
 
-		// Debagovanje test22
+		// Debagovanje test2222
 		LocalDateTime now = LocalDateTime.now();
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
 		String DatumIVremeString = now.format(formatter);
