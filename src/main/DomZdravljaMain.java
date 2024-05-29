@@ -16,7 +16,7 @@ public class DomZdravljaMain {
 		Login login = new Login();
 		login.setVisible(true);
 
-		// Debagovanje
+		// Debagovanje OVO JE TEST ZA GIT PULL
 		LocalDateTime now = LocalDateTime.now();
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm");
 		String DatumIVremeString = now.format(formatter);
