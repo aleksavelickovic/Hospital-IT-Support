@@ -198,7 +198,7 @@ public class AdminPanel extends JFrame {
 							"Da li ste sigurni da zelite da obrisete ovog korisnika?", "Brisanje",
 							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 					if (PromptResult == JOptionPane.YES_OPTION) {
-						if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) { // Alp je korisnik bio pacijent, moramo da obrisemo i njegov Zdravstveni Karton
+						if (selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) { // Ako je korisnik bio pacijent, moramo da obrisemo i njegov Zdravstveni Karton
 							for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
 									.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
 								Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
@@ -290,14 +290,14 @@ public class AdminPanel extends JFrame {
 		lblNewLabel.setBounds(798, 526, 300, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
-		
+
 		JButton btnNewButton = new JButton("Izlogujte se");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String[] dugmad = { "Da", "Ne" };
 				int PromptResult = JOptionPane.showOptionDialog(null,
-						"Da li ste sigurni da zelite da se odjavite sa sistema?", "Odjava",
-						JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+						"Da li ste sigurni da zelite da se odjavite sa sistema?", "Odjava", JOptionPane.DEFAULT_OPTION,
+						JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 				if (PromptResult == JOptionPane.YES_OPTION) {
 					dispose();
 					Login login = new Login();

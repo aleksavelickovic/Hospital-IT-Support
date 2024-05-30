@@ -145,7 +145,7 @@ public class Login extends JFrame {
 	}
 
 	public static void potvrdaZaOtkazLogina() { // Metoda samo pravi prompt za potvrdu otkaza logina
-		String[] dugmad = { "Da", "Ne" }; 
+		String[] dugmad = { "Da", "Ne" };
 		int PromptResult = JOptionPane.showOptionDialog(null, "Da li ste sigurni da zelite da otkazete prijavu?",
 				"Izlazak", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 		if (PromptResult == JOptionPane.YES_OPTION) {
