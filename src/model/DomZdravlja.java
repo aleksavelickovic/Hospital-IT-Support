@@ -41,7 +41,7 @@ public class DomZdravlja {
 			ucitajKorisnike();
 			ucitajTermine();
 			ucitajZdravstveneKartone();
-			// termine,...
+			// termine,.....
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
