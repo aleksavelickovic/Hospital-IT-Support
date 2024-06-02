@@ -35,8 +35,8 @@ public class AdminPanel extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JTable table;
-	private JTable table2;
+	private JTable tabelaKorisnici;
+	private JTable tabelaZKartoni;
 	private JScrollPane scrollPane;
 	private JScrollPane scrollPane2;
 	protected static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
@@ -78,29 +78,29 @@ public class AdminPanel extends JFrame {
 
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
 
-		table = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
-		table.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		tabelaKorisnici = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		tabelaKorisnici.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
-		scrollPane = new JScrollPane(table);
+		scrollPane = new JScrollPane(tabelaKorisnici);
 
 		scrollPane.setBounds(10, 40, 300, 386);
 
-		table.addMouseListener(new MouseAdapter() {
+		tabelaKorisnici.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanKorisnik = DomZdravlja.getKorisnici()
-						.get(Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0))); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
+						.get(Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0))); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
 				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
 		});
-		table.addKeyListener(new KeyAdapter() { // Nije konzistentno
+		tabelaKorisnici.addKeyListener(new KeyAdapter() { // Nije konzistentno
 			@Override
 			public void keyPressed(KeyEvent e) {
 				selektovanKorisnik = DomZdravlja.getKorisnici()
-						.get(Integer.parseInt((String) table.getValueAt(table.getSelectedRow(), 0)));
+						.get(Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0)));
 				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -113,20 +113,20 @@ public class AdminPanel extends JFrame {
 		Object[][] dataZkarton = getDataZkarton();
 		DefaultTableModel defaultTableModelZkarton = new DefaultTableModel(dataZkarton, testColZkarton); // TableModel inicijalizuje podatke tabele
 
-		table2 = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
-		table2.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		tabelaZKartoni = new JTable(defaultTableModelZkarton); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		tabelaZKartoni.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
-		scrollPane2 = new JScrollPane(table2);
+		scrollPane2 = new JScrollPane(tabelaZKartoni);
 
 		scrollPane2.setBounds(364, 40, 360, 386);
 
-		table2.addMouseListener(new MouseAdapter() {
+		tabelaZKartoni.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanZKarton = DomZdravlja.getZdravstvenikartoni()
-						.get(Integer.parseInt((String) table2.getValueAt(table2.getSelectedRow(), 0))); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
+						.get(Integer.parseInt((String) tabelaZKartoni.getValueAt(tabelaZKartoni.getSelectedRow(), 0))); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
 				System.out.println(selektovanZKarton); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -350,10 +350,10 @@ public class AdminPanel extends JFrame {
 	}
 
 	public JTable getTable() {
-		return table;
+		return tabelaKorisnici;
 	}
 
 	public void setTable(JTable table) {
-		this.table = table;
+		this.tabelaKorisnici = table;
 	}
 }

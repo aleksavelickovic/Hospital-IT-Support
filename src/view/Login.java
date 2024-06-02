@@ -131,6 +131,7 @@ public class Login extends JFrame {
 		});
 		btnPrijava.setBounds(64, 160, 114, 39);
 		contentPane.add(btnPrijava);
+		
 		SwingUtilities.getRootPane(btnPrijava).setDefaultButton(btnPrijava); // Omogucava da se koristi enter za logovanje
 		//getRootPane vraca roditeljsku komponentu dugmeta za prijavu
 		btnOtkazi = new JButton("Otkazi");
