@@ -156,61 +156,61 @@ public class IzmenaKorisnika extends JFrame {
 
 		JComboBox<Object> comboBoxPol = new JComboBox<Object>();
 		comboBoxPol.setModel(new DefaultComboBoxModel<Object>(new String[] { "MUSKI", "ZENSKI" }));
-		comboBoxPol.setSelectedIndex(AdminPanel.selektovanKorisnik.getPol().ordinal()); // Setuje selektovani pol na osnovu selektovanog korisnika
+		comboBoxPol.setSelectedIndex(AdminPanel.getSelektovanKorisnik().getPol().ordinal()); // Setuje selektovani pol na osnovu selektovanog korisnika
 		comboBoxPol.setBounds(204, 195, 109, 22);
 		contentPane.add(comboBoxPol);
 
 		JComboBox<Object> comboBoxUloga = new JComboBox<Object>();
 		comboBoxUloga.setModel(new DefaultComboBoxModel<Object>(new String[] { "ADMIN", "LEKAR", "PACIJENT" }));
-		comboBoxUloga.setSelectedIndex(AdminPanel.selektovanKorisnik.getUloga().ordinal()); // Setuje selektovanu ulogu na osnovu selektovanog korisnika
+		comboBoxUloga.setSelectedIndex(AdminPanel.getSelektovanKorisnik().getUloga().ordinal()); // Setuje selektovanu ulogu na osnovu selektovanog korisnika
 		comboBoxUloga.setBounds(204, 303, 109, 22);
 		contentPane.add(comboBoxUloga);
 		JButton btnPotvrdi = new JButton("Potvrdi");
 		btnPotvrdi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				AdminPanel.selektovanKorisnik.setKorisnickoIme(korImeField.getText()); // Setuje sve vrednosti selektovanog korisnika na osnovu unetih vrednosti u textField-ovima
-				AdminPanel.selektovanKorisnik.setLozinka(lozinkaField.getText());
-				AdminPanel.selektovanKorisnik.setIme(imeField.getText());
-				AdminPanel.selektovanKorisnik.setPrezime(prezimeField.getText());
-				AdminPanel.selektovanKorisnik.setJMBG(jmbgField.getText());
-				AdminPanel.selektovanKorisnik.setAdresa(adresaField.getText());
-				AdminPanel.selektovanKorisnik.setBroj(brojTelefonaField.getText());
-				AdminPanel.selektovanKorisnik.setPol(Pol.valueOf((String) comboBoxPol.getSelectedItem())); // Setuje pol selektovanog korisnika na osnovu selektovanog pola u comboBox-u
+				AdminPanel.getSelektovanKorisnik().setKorisnickoIme(korImeField.getText()); // Setuje sve vrednosti selektovanog korisnika na osnovu unetih vrednosti u textField-ovima
+				AdminPanel.getSelektovanKorisnik().setLozinka(lozinkaField.getText());
+				AdminPanel.getSelektovanKorisnik().setIme(imeField.getText());
+				AdminPanel.getSelektovanKorisnik().setPrezime(prezimeField.getText());
+				AdminPanel.getSelektovanKorisnik().setJMBG(jmbgField.getText());
+				AdminPanel.getSelektovanKorisnik().setAdresa(adresaField.getText());
+				AdminPanel.getSelektovanKorisnik().setBroj(brojTelefonaField.getText());
+				AdminPanel.getSelektovanKorisnik().setPol(Pol.valueOf((String) comboBoxPol.getSelectedItem())); // Setuje pol selektovanog korisnika na osnovu selektovanog pola u comboBox-u
 
 				// Ako je korisnik prethodno bio pacijent, potrebno je obrisati njegov zKarton:
 				if (comboBoxUloga.getSelectedIndex() != 2
-						&& AdminPanel.selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
+						&& AdminPanel.getSelektovanKorisnik().getUloga().compareTo(Uloga.PACIJENT) == 0) {
 					for (Iterator<Entry<Integer, ZdravstveniKarton>> it = DomZdravlja.getZdravstvenikartoni() // Iteriranje kroz hashMapu, it = iterator kroz zdravstvene kartone
 							.entrySet().iterator(); it.hasNext();) { // Uslov: it.hasNext provereava da li postoji naredni zKarton
 						Entry<Integer, ZdravstveniKarton> entry = it.next(); // Dobavlja naredni zKarton
 						ZdravstveniKarton zdravstveniKarton = entry.getValue(); // Postavlja zkarton na osnovu vrendosti iz entry-a
 
 						// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
-						if (zdravstveniKarton.getPacijent().getId() == AdminPanel.selektovanKorisnik.getId()) {
+						if (zdravstveniKarton.getPacijent().getId() == AdminPanel.getSelektovanKorisnik().getId()) {
 							// Obrisi zKarton iz mape
 							it.remove();
 						}
 
 					}
 				} else if (comboBoxUloga.getSelectedIndex() == 2
-						&& AdminPanel.selektovanKorisnik.getUloga().compareTo(Uloga.PACIJENT) != 0) { // Ako je korisnik prethodno bio nesto osim pacijenta, potrebno je napraviti novog pacijenta
+						&& AdminPanel.getSelektovanKorisnik().getUloga().compareTo(Uloga.PACIJENT) != 0) { // Ako je korisnik prethodno bio nesto osim pacijenta, potrebno je napraviti novog pacijenta
 
 					int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet());
-					Pacijent noviPacijent = new Pacijent(AdminPanel.selektovanKorisnik.getId(), // Novom pacijentu se ID kopira iz starog objekta
+					Pacijent noviPacijent = new Pacijent(AdminPanel.getSelektovanKorisnik().getId(), // Novom pacijentu se ID kopira iz starog objekta
 							korImeField.getText(), //                               A ostale vrednosti uzimamo iz textField-ova
 							lozinkaField.getText(), imeField.getText(), prezimeField.getText(), jmbgField.getText(),
 							Pol.valueOf((String) comboBoxPol.getSelectedItem()), adresaField.getText(),
 							brojTelefonaField.getText(), Uloga.PACIJENT,
-							AdminPanel.selektovanKorisnik.getDatumRegistracije(), null); // Inicijalno je zKarton null, jer se pravi novi zKarton
+							AdminPanel.getSelektovanKorisnik().getDatumRegistracije(), null); // Inicijalno je zKarton null, jer se pravi novi zKarton
 					ZdravstveniKarton noviZdravstveniKarton = new ZdravstveniKarton(poslednjiIdZKartoni + 1,
 							noviPacijent); // Pravimo novi zdravstveni karton za pacijenta
 					noviPacijent.setZdravstveniKarton(noviZdravstveniKarton); // Postavljamo zdravstveni karton pacijentu
 					DomZdravlja.getZdravstvenikartoni().put(poslednjiIdZKartoni + 1,
 							noviPacijent.getZdravstveniKarton()); // Dodajemo novi zdravstveni karton u listu zdravstvenih kartona
-					DomZdravlja.getKorisnici().replace(AdminPanel.selektovanKorisnik.getId(), noviPacijent); // Menjamo selektovanog korisnika sa novim pacijentom u HashMapi korisnika
+					DomZdravlja.getKorisnici().replace(AdminPanel.getSelektovanKorisnik().getId(), noviPacijent); // Menjamo selektovanog korisnika sa novim pacijentom u HashMapi korisnika
 				}
 
-				AdminPanel.selektovanKorisnik.setUloga(Uloga.valueOf((String) comboBoxUloga.getSelectedItem())); // Dok sam pisao ove komentare, shvatio sam da nisam siguran da li je ova linija potrebna
+				AdminPanel.getSelektovanKorisnik().setUloga(Uloga.valueOf((String) comboBoxUloga.getSelectedItem())); // Dok sam pisao ove komentare, shvatio sam da nisam siguran da li je ova linija potrebna
 				DomZdravlja.sacuvaj(); // Sacuvaj izmene
 				IzmenaKorisnika.this.dispose(); // Zatvori prozor
 

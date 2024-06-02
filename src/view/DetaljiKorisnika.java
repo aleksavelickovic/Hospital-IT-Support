@@ -36,57 +36,57 @@ public class DetaljiKorisnika extends JFrame {
 //		addWindowListener(new WindowAdapter() {  // PRVOBITNI NACIN, listener ne radi na nekim racunarima
 //			@Override
 //			public void windowOpened(WindowEvent e) {
-//				JLabel poljeZaID = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getId()));
+//				JLabel poljeZaID = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getId()));
 //				poljeZaID.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaID.setBounds(116, 47, 200, 14);
 //				contentPane.add(poljeZaID);
 //
-//				JLabel poljeZaKorIme = new JLabel(AdminPanel.selektovanKorisnik.getKorisnickoIme());
+//				JLabel poljeZaKorIme = new JLabel(AdminPanel.getSelektovanKorisnik().getKorisnickoIme());
 //				poljeZaKorIme.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaKorIme.setBounds(116, 93, 200, 14);
 //				contentPane.add(poljeZaKorIme);
 //
-//				JLabel poljeZaLozinku = new JLabel(AdminPanel.selektovanKorisnik.getLozinka());
+//				JLabel poljeZaLozinku = new JLabel(AdminPanel.getSelektovanKorisnik().getLozinka());
 //				poljeZaLozinku.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaLozinku.setBounds(116, 139, 200, 14);
 //				contentPane.add(poljeZaLozinku);
 //
-//				JLabel poljeZaIme = new JLabel(AdminPanel.selektovanKorisnik.getIme());
+//				JLabel poljeZaIme = new JLabel(AdminPanel.getSelektovanKorisnik().getIme());
 //				poljeZaIme.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaIme.setBounds(116, 190, 200, 14);
 //				contentPane.add(poljeZaIme);
 //
-//				JLabel poljeZaPrezime = new JLabel(AdminPanel.selektovanKorisnik.getPrezime());
+//				JLabel poljeZaPrezime = new JLabel(AdminPanel.getSelektovanKorisnik().getPrezime());
 //				poljeZaPrezime.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaPrezime.setBounds(116, 235, 200, 14);
 //				contentPane.add(poljeZaPrezime);
 //
-//				JLabel poljeZaJmbg = new JLabel(AdminPanel.selektovanKorisnik.getJMBG());
+//				JLabel poljeZaJmbg = new JLabel(AdminPanel.getSelektovanKorisnik().getJMBG());
 //				poljeZaJmbg.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaJmbg.setBounds(116, 283, 200, 14);
 //				contentPane.add(poljeZaJmbg);
 //
-//				JLabel poljeZaPol = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getPol()));
+//				JLabel poljeZaPol = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getPol()));
 //				poljeZaPol.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaPol.setBounds(116, 332, 200, 14);
 //				contentPane.add(poljeZaPol);
 //
-//				JLabel poljeZaAdresu = new JLabel(AdminPanel.selektovanKorisnik.getAdresa());
+//				JLabel poljeZaAdresu = new JLabel(AdminPanel.getSelektovanKorisnik().getAdresa());
 //				poljeZaAdresu.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaAdresu.setBounds(116, 382, 200, 14);
 //				contentPane.add(poljeZaAdresu);
 //
-//				JLabel poljeZaBroj = new JLabel(AdminPanel.selektovanKorisnik.getBroj());
+//				JLabel poljeZaBroj = new JLabel(AdminPanel.getSelektovanKorisnik().getBroj());
 //				poljeZaBroj.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaBroj.setBounds(116, 429, 200, 14);
 //				contentPane.add(poljeZaBroj);
 //
-//				JLabel poljeZaUlogu = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getUloga()));
+//				JLabel poljeZaUlogu = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getUloga()));
 //				poljeZaUlogu.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaUlogu.setBounds(116, 478, 200, 14);
 //				contentPane.add(poljeZaUlogu);
 //
-//				JLabel poljeZaDatum = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getDatumRegistracije()));
+//				JLabel poljeZaDatum = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getDatumRegistracije()));
 //				poljeZaDatum.setHorizontalAlignment(SwingConstants.CENTER);
 //				poljeZaDatum.setBounds(116, 530, 200, 14);
 //				contentPane.add(poljeZaDatum);
@@ -168,57 +168,57 @@ public class DetaljiKorisnika extends JFrame {
 		lblDatumRegistracije.setBounds(116, 491, 200, 37);
 		contentPane.add(lblDatumRegistracije);
 		
-		JLabel poljeZaID = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getId()));
+		JLabel poljeZaID = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getId()));
 		poljeZaID.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaID.setBounds(116, 47, 200, 14);
 		contentPane.add(poljeZaID);
 
-		JLabel poljeZaKorIme = new JLabel(AdminPanel.selektovanKorisnik.getKorisnickoIme());
+		JLabel poljeZaKorIme = new JLabel(AdminPanel.getSelektovanKorisnik().getKorisnickoIme());
 		poljeZaKorIme.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaKorIme.setBounds(116, 93, 200, 14);
 		contentPane.add(poljeZaKorIme);
 
-		JLabel poljeZaLozinku = new JLabel(AdminPanel.selektovanKorisnik.getLozinka());
+		JLabel poljeZaLozinku = new JLabel(AdminPanel.getSelektovanKorisnik().getLozinka());
 		poljeZaLozinku.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaLozinku.setBounds(116, 139, 200, 14);
 		contentPane.add(poljeZaLozinku);
 
-		JLabel poljeZaIme = new JLabel(AdminPanel.selektovanKorisnik.getIme());
+		JLabel poljeZaIme = new JLabel(AdminPanel.getSelektovanKorisnik().getIme());
 		poljeZaIme.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaIme.setBounds(116, 190, 200, 14);
 		contentPane.add(poljeZaIme);
 
-		JLabel poljeZaPrezime = new JLabel(AdminPanel.selektovanKorisnik.getPrezime());
+		JLabel poljeZaPrezime = new JLabel(AdminPanel.getSelektovanKorisnik().getPrezime());
 		poljeZaPrezime.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaPrezime.setBounds(116, 235, 200, 14);
 		contentPane.add(poljeZaPrezime);
 
-		JLabel poljeZaJmbg = new JLabel(AdminPanel.selektovanKorisnik.getJMBG());
+		JLabel poljeZaJmbg = new JLabel(AdminPanel.getSelektovanKorisnik().getJMBG());
 		poljeZaJmbg.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaJmbg.setBounds(116, 283, 200, 14);
 		contentPane.add(poljeZaJmbg);
 
-		JLabel poljeZaPol = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getPol()));
+		JLabel poljeZaPol = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getPol()));
 		poljeZaPol.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaPol.setBounds(116, 332, 200, 14);
 		contentPane.add(poljeZaPol);
 
-		JLabel poljeZaAdresu = new JLabel(AdminPanel.selektovanKorisnik.getAdresa());
+		JLabel poljeZaAdresu = new JLabel(AdminPanel.getSelektovanKorisnik().getAdresa());
 		poljeZaAdresu.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaAdresu.setBounds(116, 382, 200, 14);
 		contentPane.add(poljeZaAdresu);
 
-		JLabel poljeZaBroj = new JLabel(AdminPanel.selektovanKorisnik.getBroj());
+		JLabel poljeZaBroj = new JLabel(AdminPanel.getSelektovanKorisnik().getBroj());
 		poljeZaBroj.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaBroj.setBounds(116, 429, 200, 14);
 		contentPane.add(poljeZaBroj);
 
-		JLabel poljeZaUlogu = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getUloga()));
+		JLabel poljeZaUlogu = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getUloga()));
 		poljeZaUlogu.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaUlogu.setBounds(116, 478, 200, 14);
 		contentPane.add(poljeZaUlogu);
 
-		JLabel poljeZaDatum = new JLabel(String.valueOf(AdminPanel.selektovanKorisnik.getDatumRegistracije()));
+		JLabel poljeZaDatum = new JLabel(String.valueOf(AdminPanel.getSelektovanKorisnik().getDatumRegistracije()));
 		poljeZaDatum.setHorizontalAlignment(SwingConstants.CENTER);
 		poljeZaDatum.setBounds(116, 530, 200, 14);
 		contentPane.add(poljeZaDatum);
