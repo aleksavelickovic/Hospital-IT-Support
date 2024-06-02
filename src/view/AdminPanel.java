@@ -8,7 +8,6 @@ import java.awt.event.WindowListener;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -19,7 +18,6 @@ import model.DomZdravlja;
 import model.Korisnik;
 import model.Uloga;
 import model.ZdravstveniKarton;
-
 import javax.swing.JTable;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
