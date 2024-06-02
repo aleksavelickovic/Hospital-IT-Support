@@ -29,10 +29,6 @@ public class DomZdravlja {
 	private static final Map<Integer, Termin> termini = new HashMap<>();
 	private static final Map<Integer, ZdravstveniKarton> zdravstveniKartoni = new HashMap<>();
 
-	//	public static Uloga trenutnoUlogovanUloga = null;
-	//	public static String trenutnoUlogovanIme = null;
-	//	public static String trenutnoUlogovanPrezime = null;
-
 	private static Korisnik trenutnoUlogovanKorisnik = null; // Ovde se cuva vrednost trenutno ulogovanog korisnika, koristi se za prikazivanje podacima o istom (npr. poruka dobrodoslice)
 
 	public static void ucitaj() {

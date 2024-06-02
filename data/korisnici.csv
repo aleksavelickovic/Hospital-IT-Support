@@ -15,7 +15,7 @@
 16,filip,filip1,Filip,Filipovic,1808131805074,0,2600 Bulevar 17,+381786545,1,2024-05-28T13:24
 17,tamara,tamara1,Tamara,Tamaric,1808141805075,1,2700 Naselje 4,+381786546,0,2024-05-29T07:45
 19,dusan,dusan1,Dusan,Dusanovic,1808161805077,0,2900 Ulica 1,+381786548,0,2024-05-31T10:33
-20,milica,milica1,Milica,Milicic,356475254,0,3000 Bulevar 16,+381786549,2,2024-06-01T03:11
+20,milica,milica1,Milica,Milicic,356475254,1,3000 Bulevar 16,+381786549,2,2024-06-01T03:11
 21,leksa,leksa1,Aleckkkk,Velickovicccccc,3657563457,0,podunavskog 13,2345234,0,2024-06-02T17:29
 22,neko,neko123,Neko,nekic,3456757,0,neka 14,3452346,1,2024-05-16T20:48
 23,pera,pera2,Pera,Pericccc,1204001805061,0,Laze Nancica 23,+381786532,0,2024-05-16T20:48
@@ -58,7 +58,6 @@
 71,test,test1,Testiranje,Testic,3242342,0,Testovska 4,35234,1,2024-05-16T21:14
 73,alec,alec1,Alekc,Velic,325425,0,zgfsd,34532,0,2024-05-16T21:58
 74,sdfg,sdfg,sdfg,sdfg,23415,1,sdg,1345,0,2024-05-16T21:58
-76,aaaa,aaaa,aaa,aaa,1353125,0,aaa,145314,0,2024-05-16T22:08
 77,bbb,bbb,bbb,bbb,3525,1,fdgsdg,2564326,0,2024-05-16T22:08
 78,cdddd,ddd,ddd,ddd,1234,0,ddd134134,4325,0,2024-05-16T22:56
 80,admintest,admintest,admintest,admintest,23423423,1,admintest,234525,0,2024-05-16T23:08
