@@ -39,8 +39,8 @@ public class AdminPanel extends JFrame {
 	private JTable tabelaZKartoni;
 	private JScrollPane scrollPane;
 	private JScrollPane scrollPane2;
-	protected static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
-	protected static ZdravstveniKarton selektovanZKarton; // Cuvamo entitet koji korisnik izabere u tabeli Zdravstveni kartoni, pocetna vrednost null
+	private static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
+	private static ZdravstveniKarton selektovanZKarton; // Cuvamo entitet koji korisnik izabere u tabeli Zdravstveni kartoni, pocetna vrednost null
 
 	/**
 	 * Create the frame.
@@ -356,4 +356,22 @@ public class AdminPanel extends JFrame {
 	public void setTable(JTable table) {
 		this.tabelaKorisnici = table;
 	}
+
+	public static Korisnik getSelektovanKorisnik() {
+		return selektovanKorisnik;
+	}
+
+	public static void setSelektovanKorisnik(Korisnik selektovanKorisnik) {
+		AdminPanel.selektovanKorisnik = selektovanKorisnik;
+	}
+
+	public static ZdravstveniKarton getSelektovanZKarton() {
+		return selektovanZKarton;
+	}
+
+	public static void setSelektovanZKarton(ZdravstveniKarton selektovanZKarton) {
+		AdminPanel.selektovanZKarton = selektovanZKarton;
+	}
+	
+	
 }
