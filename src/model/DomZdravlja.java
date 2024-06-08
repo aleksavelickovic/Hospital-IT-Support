@@ -89,9 +89,11 @@ public class DomZdravlja {
 			int id = Integer.parseInt(info[0]);
 			LocalDateTime datum = LocalDateTime.parse(info[1]);
 			int idLekar = Integer.parseInt(info[2]);
+			Status status = Status.values()[Integer.parseInt(info[3])];
+			String opis = info[4];
 
 			Lekar lekar = (Lekar) korisnici.get(idLekar);
-			Termin termin = new Termin(id, datum, lekar);
+			Termin termin = new Termin(id, datum, lekar, status, opis);
 
 			termini.put(id, termin);
 		}

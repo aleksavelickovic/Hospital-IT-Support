@@ -16,6 +16,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Termin;
 import model.Uloga;
 import model.ZdravstveniKarton;
 import javax.swing.JTable;
@@ -35,10 +36,13 @@ public class AdminPanel extends JFrame {
 	private JPanel contentPane;
 	private JTable tabelaKorisnici;
 	private JTable tabelaZKartoni;
+	private JTable tabelaTermini;
 	private JScrollPane scrollPane;
 	private JScrollPane scrollPane2;
+	private JScrollPane scrollPane3;
 	private static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
 	private static ZdravstveniKarton selektovanZKarton; // Cuvamo entitet koji korisnik izabere u tabeli Zdravstveni kartoni, pocetna vrednost null
+	private static Termin selektovanTermin;
 
 	/**
 	 * Create the frame.
@@ -88,8 +92,8 @@ public class AdminPanel extends JFrame {
 		tabelaKorisnici.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
-				selektovanKorisnik = DomZdravlja.getKorisnici()
-						.get(Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0))); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
+				selektovanKorisnik = DomZdravlja.getKorisnici().get(
+						Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0))); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
 				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -97,8 +101,8 @@ public class AdminPanel extends JFrame {
 		tabelaKorisnici.addKeyListener(new KeyAdapter() { // Nije konzistentno
 			@Override
 			public void keyPressed(KeyEvent e) {
-				selektovanKorisnik = DomZdravlja.getKorisnici()
-						.get(Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0)));
+				selektovanKorisnik = DomZdravlja.getKorisnici().get(
+						Integer.parseInt((String) tabelaKorisnici.getValueAt(tabelaKorisnici.getSelectedRow(), 0)));
 				System.out.println(selektovanKorisnik); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -124,13 +128,40 @@ public class AdminPanel extends JFrame {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanZKarton = DomZdravlja.getZdravstvenikartoni()
-						.get(Integer.parseInt((String) tabelaZKartoni.getValueAt(tabelaZKartoni.getSelectedRow(), 0))); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
+						.get(tabelaZKartoni.getValueAt(tabelaZKartoni.getSelectedRow(), 0)); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
 				System.out.println(selektovanZKarton); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
 		});
 
 		contentPane.add(scrollPane2);
+
+		// TABELA ZA TERMINE
+
+		String[] ColTermini = new String[] { "ID", "Lekar", "Datum", "Status" }; // Redovi tabele Termini
+		Object[][] dataTermini = getDataTermini();
+		DefaultTableModel defaultTableModelTermini = new DefaultTableModel(dataTermini, ColTermini); // TableModel inicijalizuje podatke tabele
+
+		tabelaTermini = new JTable(defaultTableModelTermini); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		tabelaTermini.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		//		table.setModel(defaultTableModel);
+
+		//		table.setBackground(new Color(0, 0, 0));
+		scrollPane3 = new JScrollPane(tabelaTermini);
+
+		scrollPane3.setBounds(780, 40, 438, 386);
+
+		tabelaTermini.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				selektovanTermin = DomZdravlja.getTermini()
+						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
+				System.out.println(selektovanTermin); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+
+			}
+		});
+
+		contentPane.add(scrollPane3);
 
 		// AZURIRA TABELE NAKON BILO KOJE IZMENE
 		addWindowFocusListener(new WindowFocusListener() {
@@ -143,6 +174,10 @@ public class AdminPanel extends JFrame {
 
 				Object[][] newDataZkarton = getDataZkarton();
 				defaultTableModelZkarton.setDataVector(newDataZkarton, testColZkarton); // Inicijalizuj nove podatke
+				defaultTableModel.fireTableDataChanged();
+
+				Object[][] newDataTermini = getDataTermini();
+				defaultTableModelTermini.setDataVector(newDataTermini, ColTermini);
 				defaultTableModel.fireTableDataChanged();
 			}
 
@@ -305,11 +340,11 @@ public class AdminPanel extends JFrame {
 		});
 		btnNewButton.setBounds(1108, 522, 110, 23);
 		contentPane.add(btnNewButton);
-		
+
 		JLabel lblTermini = new JLabel("Termini");
 		lblTermini.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
-		lblTermini.setBounds(798, 11, 360, 18);
+		lblTermini.setBounds(780, 11, 438, 18);
 		contentPane.add(lblTermini);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
@@ -345,12 +380,27 @@ public class AdminPanel extends JFrame {
 		int i = 0; // Brojac
 		for (Map.Entry<Integer, ZdravstveniKarton> entry : DomZdravlja.getZdravstvenikartoni().entrySet()) { // Iterira kroz Hashmapu zdravstvenih kartona
 			ZdravstveniKarton zKarton = entry.getValue(); // Postavlja zKarton na osnovu vrednosti iz entry-a
-			data[i][0] = zKarton.toString().split(",")[0]; // Setuje podatke za svaki red u tabeli
+			data[i][0] = zKarton.getId(); // Setuje podatke za svaki red u tabeli                //Moze i zKarton.toString().split(",")[0];
 			data[i][1] = zKarton.getPacijent().getIme() + "  " + zKarton.getPacijent().getPrezime() + " (ID: "
 					+ zKarton.getPacijent().getId() + ")"; // Setuje 2 red na osnovu Imena, Prezimena i ID-ja pacijenta
 			i++; // Povecava brojac
 		}
 		return data; // Vraca podatke
+	}
+
+	private static Object[][] getDataTermini() {
+		Object[][] data = new Object[DomZdravlja.getTermini().size()][4];
+		int i = 0;
+		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+			Termin termin = entry.getValue();
+			data[i][0] = termin.getId();
+			data[i][1] = termin.getLekar().getIme() + " " + termin.getLekar().getPrezime() + " (ID: "
+					+ termin.getLekar().getId() + ")";
+			data[i][2] = termin.getDatum().toString();
+			data[i][3] = termin.getStatus();
+		}
+
+		return data;
 	}
 
 	public JTable getTable() {

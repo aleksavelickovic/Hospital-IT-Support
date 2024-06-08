@@ -4,20 +4,25 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Termin {
-	
-	private int id; 
-	private LocalDateTime datum;
+
+	private int id;
 	Lekar lekar;
-	
-	public Termin(int id, LocalDateTime datum, Lekar lekar) {
+	private LocalDateTime datum;
+	Status status;
+	String opis;
+
+	public Termin(int id, LocalDateTime datum, Lekar lekar, Status status, String opis) {
 		super();
 		this.id = id;
 		this.datum = datum;
+		this.status = status;
+		this.opis = opis;
 		// povezujemo termin i lekara
 		this.lekar = lekar;
 		// povezujemo lekara i termin
-		if(lekar != null)
+		if (lekar != null)
 			lekar.termini.add(this);
+
 	}
 
 	public int getId() {
@@ -42,13 +47,29 @@ public class Termin {
 
 	public void setLekar(Lekar lekar) {
 		this.lekar = lekar;
-		if(lekar != null)
+		if (lekar != null)
 			lekar.termini.add(this);
+	}
+
+	public Status getStatus() {
+		return status;
+	}
+
+	public void setStatus(Status status) {
+		this.status = status;
+	}
+
+	public String getOpis() {
+		return opis;
+	}
+
+	public void setOpis(String opis) {
+		this.opis = opis;
 	}
 
 	@Override
 	public String toString() {
-		return "Termin [id=" + id + ", datum=" + datum + ", lekar=" + lekar.getId() + "]";
+		return id + "," + lekar + "," + datum + "," + status + "," + opis;
 	}
 
 	@Override
@@ -66,6 +87,6 @@ public class Termin {
 			return false;
 		Termin other = (Termin) obj;
 		return id == other.id;
-	} 
-	
+	}
+
 }
