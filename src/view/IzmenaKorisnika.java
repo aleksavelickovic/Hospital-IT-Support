@@ -13,6 +13,7 @@ import model.ZdravstveniKarton;
 import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
@@ -218,6 +219,7 @@ public class IzmenaKorisnika extends JFrame {
 		});
 		btnPotvrdi.setBounds(175, 374, 109, 46);
 		contentPane.add(btnPotvrdi);
+		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi); // Omogucava pritisak na ENTER umesto na dugme
 
 	}
 }

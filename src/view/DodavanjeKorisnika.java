@@ -16,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.time.LocalDateTime;
@@ -159,8 +160,8 @@ public class DodavanjeKorisnika extends JFrame {
 		comboBoxUloga.setBounds(140, 310, 96, 22);
 		contentPane.add(comboBoxUloga);
 
-		JButton btnNewButton = new JButton("Dodaj");
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnPotvrdi = new JButton("Dodaj");
+		btnPotvrdi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				int poslednjiId = Collections.max(DomZdravlja.getKorisnici().keySet()); // Poslednji ID korisnika, koristimo ga da automatski dodelimo ID novom korisniku
 				int poslednjiIdZKartoni = Collections.max(DomZdravlja.getZdravstvenikartoni().keySet()); // Poslednji ID zdravstvenog kartona, koristimo ga da automatski dodelimo ID novom zdravstvenom kartonu
@@ -213,8 +214,9 @@ public class DodavanjeKorisnika extends JFrame {
 
 			}
 		});
-		btnNewButton.setBounds(162, 354, 89, 23);
-		contentPane.add(btnNewButton);
+		btnPotvrdi.setBounds(162, 354, 89, 23);
+		contentPane.add(btnPotvrdi);
+		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi); // Omogucava pritisak na ENTER umesto na dugme
 
 	}
 }
