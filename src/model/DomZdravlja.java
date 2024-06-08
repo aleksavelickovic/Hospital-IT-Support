@@ -87,7 +87,7 @@ public class DomZdravlja {
 			String info[] = linija.split(","); // Kreira liniju, splituje je i iz dobijenog niza parsira podatke o terminima
 
 			int id = Integer.parseInt(info[0]);
-			LocalDateTime datum = LocalDateTime.parse(info[1], DATE_TIME_FORMATTER);
+			LocalDateTime datum = LocalDateTime.parse(info[1]);
 			int idLekar = Integer.parseInt(info[2]);
 
 			Lekar lekar = (Lekar) korisnici.get(idLekar);

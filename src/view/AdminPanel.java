@@ -305,6 +305,12 @@ public class AdminPanel extends JFrame {
 		});
 		btnNewButton.setBounds(1108, 522, 110, 23);
 		contentPane.add(btnNewButton);
+		
+		JLabel lblTermini = new JLabel("Termini");
+		lblTermini.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
+		lblTermini.setBounds(798, 11, 360, 18);
+		contentPane.add(lblTermini);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {
@@ -370,6 +376,4 @@ public class AdminPanel extends JFrame {
 	public static void setSelektovanZKarton(ZdravstveniKarton selektovanZKarton) {
 		AdminPanel.selektovanZKarton = selektovanZKarton;
 	}
-	
-	
 }
