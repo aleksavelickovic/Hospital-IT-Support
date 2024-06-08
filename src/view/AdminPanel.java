@@ -37,9 +37,9 @@ public class AdminPanel extends JFrame {
 	private JTable tabelaKorisnici;
 	private JTable tabelaZKartoni;
 	private JTable tabelaTermini;
-	private JScrollPane scrollPane;
-	private JScrollPane scrollPane2;
-	private JScrollPane scrollPane3;
+	private JScrollPane scrollPaneKorisnici;
+	private JScrollPane scrollPaneZKartoni;
+	private JScrollPane scrollPaneTermini;
 	private static Korisnik selektovanKorisnik; // Cuvamo entitet koji korisnik izabere u tabeli korisnici, pocetna vrednost null
 	private static ZdravstveniKarton selektovanZKarton; // Cuvamo entitet koji korisnik izabere u tabeli Zdravstveni kartoni, pocetna vrednost null
 	private static Termin selektovanTermin;
@@ -85,9 +85,9 @@ public class AdminPanel extends JFrame {
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
-		scrollPane = new JScrollPane(tabelaKorisnici);
+		scrollPaneKorisnici = new JScrollPane(tabelaKorisnici);
 
-		scrollPane.setBounds(10, 40, 300, 386);
+		scrollPaneKorisnici.setBounds(10, 40, 300, 386);
 
 		tabelaKorisnici.addMouseListener(new MouseAdapter() {
 			@Override
@@ -107,7 +107,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		contentPane.add(scrollPane);
+		contentPane.add(scrollPaneKorisnici);
 
 		// TABELA ZA ZDRAVSTVENE KARTONE
 
@@ -120,9 +120,9 @@ public class AdminPanel extends JFrame {
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
-		scrollPane2 = new JScrollPane(tabelaZKartoni);
+		scrollPaneZKartoni = new JScrollPane(tabelaZKartoni);
 
-		scrollPane2.setBounds(364, 40, 360, 386);
+		scrollPaneZKartoni.setBounds(364, 40, 360, 386);
 
 		tabelaZKartoni.addMouseListener(new MouseAdapter() {
 			@Override
@@ -134,7 +134,7 @@ public class AdminPanel extends JFrame {
 			}
 		});
 
-		contentPane.add(scrollPane2);
+		contentPane.add(scrollPaneZKartoni);
 
 		// TABELA ZA TERMINE
 
@@ -147,21 +147,21 @@ public class AdminPanel extends JFrame {
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
-		scrollPane3 = new JScrollPane(tabelaTermini);
+		scrollPaneTermini = new JScrollPane(tabelaTermini);
 
-		scrollPane3.setBounds(780, 40, 438, 386);
+		scrollPaneTermini.setBounds(780, 40, 438, 386);
 
 		tabelaTermini.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanTermin = DomZdravlja.getTermini()
-						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanZKarton na zKarton sa onim ID-jem koji je u koloni na koju je kliknuto
+						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanTermin na Termin sa onim ID-jem koji je u koloni na koju je kliknuto
 				System.out.println(selektovanTermin); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
 		});
 
-		contentPane.add(scrollPane3);
+		contentPane.add(scrollPaneTermini);
 
 		// AZURIRA TABELE NAKON BILO KOJE IZMENE
 		addWindowFocusListener(new WindowFocusListener() {
@@ -347,6 +347,21 @@ public class AdminPanel extends JFrame {
 		lblTermini.setBounds(780, 11, 438, 18);
 		contentPane.add(lblTermini);
 
+		JButton btnPrikazi = new JButton("Prikazi opis terapije");
+		btnPrikazi.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
+					JOptionPane.showMessageDialog(null, "Izaberite Termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					OpisTerapije opisTerapije = new OpisTerapije();
+					opisTerapije.setVisible(true);
+				}
+
+			}
+		});
+		btnPrikazi.setBounds(918, 437, 180, 34);
+		contentPane.add(btnPrikazi);
+
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {
 		//			public void actionPerformed(ActionEvent e) {
@@ -398,6 +413,7 @@ public class AdminPanel extends JFrame {
 					+ termin.getLekar().getId() + ")";
 			data[i][2] = termin.getDatum().toString();
 			data[i][3] = termin.getStatus();
+			i++;
 		}
 
 		return data;
@@ -426,4 +442,13 @@ public class AdminPanel extends JFrame {
 	public static void setSelektovanZKarton(ZdravstveniKarton selektovanZKarton) {
 		AdminPanel.selektovanZKarton = selektovanZKarton;
 	}
+
+	public static Termin getSelektovanTermin() {
+		return selektovanTermin;
+	}
+
+	public static void setSelektovanTermin(Termin selektovanTermin) {
+		AdminPanel.selektovanTermin = selektovanTermin;
+	}
+
 }
