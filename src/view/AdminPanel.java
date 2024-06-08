@@ -327,7 +327,7 @@ public class AdminPanel extends JFrame {
 
 	}
 
-	public static Object[][] getData() {
+	private static Object[][] getData() {
 		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3]; // Kreira se niz objekata sa brojem kolona jednakim broju korisnika, a brojem redova 3
 		int i = 0; // Brojac
 		for (Map.Entry<Integer, Korisnik> entry : DomZdravlja.getKorisnici().entrySet()) { // Iterira kroz Hashmapu korisnika
@@ -340,7 +340,7 @@ public class AdminPanel extends JFrame {
 		return data; // Vraca podatke
 	}
 
-	public static Object[][] getDataZkarton() {
+	private static Object[][] getDataZkarton() {
 		Object[][] data = new Object[DomZdravlja.getZdravstvenikartoni().size()][2]; // Kreira se niz objekata sa brojem kolona jednakim broju zdravstvenih kartona, a brojem redova 2
 		int i = 0; // Brojac
 		for (Map.Entry<Integer, ZdravstveniKarton> entry : DomZdravlja.getZdravstvenikartoni().entrySet()) { // Iterira kroz Hashmapu zdravstvenih kartona
