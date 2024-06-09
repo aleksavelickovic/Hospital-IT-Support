@@ -31,6 +31,8 @@ public class DomZdravljaMain {
 		
 		int poslednjiIdTermini = Collections.max(DomZdravlja.getTermini().keySet());
 		System.out.println("Poslednji ID termina: " + poslednjiIdTermini);
+		
+		System.out.println(DomZdravlja.getTermini().get(DomZdravlja.getZdravstvenikartoni().get(8).idjeviTermina.get(0)).getOpis());
 
 	}
 

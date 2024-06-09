@@ -23,6 +23,7 @@ public class DomZdravlja {
 	private static final Path KORISNICI_PUTANJA = Paths.get(DATA_FOLDER, "korisnici.csv"); // Trazenje putanja na kojoj se csv fajlovi nalaze
 	private static final Path TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "termini.csv");
 	private static final Path ZDRAVSTVENI_KARTONI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoni.csv");
+	private static final Path ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoniTermini.csv");
 
 	// private static final List<Korisnik> korisniciLista = new ArrayList<>();
 	private static final Map<Integer, Korisnik> korisnici = new HashMap<>(); // Kreiranje HashMapa za entitete
@@ -41,6 +42,7 @@ public class DomZdravlja {
 			ucitajKorisnike();
 			ucitajTermine();
 			ucitajZdravstveneKartone();
+			ucitajZdravstveneKartoneTermine();
 			// termine,..
 		} catch (IOException e) {
 			e.printStackTrace();
@@ -115,6 +117,17 @@ public class DomZdravlja {
 			 * zdravstveniKarton = new ZdravstveniKarton(id, pacijent);
 			 * zdravstveniKartoniLista.add(zdravstveniKarton) } }
 			 */
+		}
+	}
+	
+	private static void ucitajZdravstveneKartoneTermine() throws IOException {
+		for (String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA)) {
+			String info[] = linija.split(",");
+			
+			int idZdravstvenogKartona = Integer.parseInt(info[0]);
+			int idTermina = Integer.parseInt(info[1]);
+			
+			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina);
 		}
 	}
 

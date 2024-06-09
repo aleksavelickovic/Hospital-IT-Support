@@ -1,15 +1,18 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class ZdravstveniKarton {
 
 	private int id;
 	Pacijent pacijent;
+	public ArrayList<Integer> idjeviTermina;
 
 	public ZdravstveniKarton(int id, Pacijent pacijent) {
 		super();
 		this.id = id;
+		this.idjeviTermina = new ArrayList<Integer>();
 		// zdravstveni karton povezan sa pacijentom
 		this.pacijent = pacijent;
 		// pacijent povezan sa zdravstvenim kartonom
