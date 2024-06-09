@@ -359,8 +359,16 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikazi.setBounds(918, 437, 180, 34);
+		btnPrikazi.setBounds(921, 437, 156, 34);
 		contentPane.add(btnPrikazi);
+		
+		JButton btnIzmeniTermin = new JButton("Izmeni termin");
+		btnIzmeniTermin.setBounds(780, 437, 131, 34);
+		contentPane.add(btnIzmeniTermin);
+		
+		JButton btnObrisiTermin = new JButton("Obrisi termin");
+		btnObrisiTermin.setBounds(1087, 437, 131, 34);
+		contentPane.add(btnObrisiTermin);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {
@@ -450,5 +458,4 @@ public class AdminPanel extends JFrame {
 	public static void setSelektovanTermin(Termin selektovanTermin) {
 		AdminPanel.selektovanTermin = selektovanTermin;
 	}
-
 }
