@@ -18,6 +18,7 @@ import java.util.List;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
+import javax.swing.ComboBoxModel;
 
 public class IzmenaTermina extends JFrame {
 
@@ -55,10 +56,21 @@ public class IzmenaTermina extends JFrame {
 		contentPane.add(lblLekar);
 		
 			
-		JComboBox comboBox = new JComboBox(new DefaultComboBoxModel<>(lekari.toArray(new String[0])));
-		comboBox.setBounds(150, 16, 130, 22);
-		comboBox.setSelectedIndex(lekari.indexOf(AdminPanel.getSelektovanTermin().getLekar().getIme() + " " + AdminPanel.getSelektovanTermin().getLekar().getPrezime()));
-		contentPane.add(comboBox);
+		JComboBox<Object> comboBoxLekar = new JComboBox<Object>(new DefaultComboBoxModel<>(lekari.toArray(new String[0])));
+		comboBoxLekar.setBounds(150, 16, 156, 22);
+		comboBoxLekar.setSelectedIndex(lekari.indexOf(AdminPanel.getSelektovanTermin().getLekar().getIme() + " " + AdminPanel.getSelektovanTermin().getLekar().getPrezime()));
+		contentPane.add(comboBoxLekar);
+		
+		JLabel lblStatus = new JLabel("Status:");
+		lblStatus.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblStatus.setFont(new Font("Tahoma", Font.BOLD, 18));
+		lblStatus.setBounds(10, 49, 130, 27);
+		contentPane.add(lblStatus);
+		
+		JComboBox<Object> comboBoxStatus = new JComboBox<Object>(new DefaultComboBoxModel<Object>(new String[] {"SLOBODAN", "ZAKAZAN", "OTKAZAN"}));
+		comboBoxStatus.setSelectedIndex(AdminPanel.getSelektovanTermin().getStatus().ordinal());
+		comboBoxStatus.setBounds(150, 54, 156, 22);
+		contentPane.add(comboBoxStatus);
 	}
 	
 	
