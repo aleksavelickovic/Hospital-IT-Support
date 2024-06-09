@@ -324,8 +324,8 @@ public class AdminPanel extends JFrame {
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
-		JButton btnNewButton = new JButton("Izlogujte se");
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnLogout = new JButton("Izlogujte se");
+		btnLogout.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String[] dugmad = { "Da", "Ne" };
 				int PromptResult = JOptionPane.showOptionDialog(null,
@@ -338,8 +338,8 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnNewButton.setBounds(1108, 522, 110, 23);
-		contentPane.add(btnNewButton);
+		btnLogout.setBounds(1108, 522, 110, 23);
+		contentPane.add(btnLogout);
 
 		JLabel lblTermini = new JLabel("Termini");
 		lblTermini.setHorizontalAlignment(SwingConstants.CENTER);
@@ -347,8 +347,8 @@ public class AdminPanel extends JFrame {
 		lblTermini.setBounds(780, 11, 438, 18);
 		contentPane.add(lblTermini);
 
-		JButton btnPrikazi = new JButton("Prikazi opis terapije");
-		btnPrikazi.addActionListener(new ActionListener() {
+		JButton btnPrikaziOpisTerapije = new JButton("Prikazi opis terapije");
+		btnPrikaziOpisTerapije.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
 					JOptionPane.showMessageDialog(null, "Izaberite Termin!", "Greska", JOptionPane.ERROR_MESSAGE);
@@ -359,14 +359,31 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikazi.setBounds(921, 437, 156, 34);
-		contentPane.add(btnPrikazi);
-		
+		btnPrikaziOpisTerapije.setBounds(921, 437, 156, 34);
+		contentPane.add(btnPrikaziOpisTerapije);
+
 		JButton btnIzmeniTermin = new JButton("Izmeni termin");
 		btnIzmeniTermin.setBounds(780, 437, 131, 34);
 		contentPane.add(btnIzmeniTermin);
-		
+
 		JButton btnObrisiTermin = new JButton("Obrisi termin");
+		btnObrisiTermin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				// TODO Logika za brisanje termina
+				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
+					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					String[] dugmad = { "Da", "Ne" };
+					int PromptResult = JOptionPane.showOptionDialog(null,
+							"Da li ste sigurni da zelite da obrisete ovaj termin?", "Brisanje",
+							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+					if (PromptResult == JOptionPane.YES_OPTION) {
+						DomZdravlja.getTermini().remove(selektovanTermin.getId());
+						DomZdravlja.sacuvaj();
+					}
+				}
+			}
+		});
 		btnObrisiTermin.setBounds(1087, 437, 131, 34);
 		contentPane.add(btnObrisiTermin);
 

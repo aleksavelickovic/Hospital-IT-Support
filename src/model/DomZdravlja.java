@@ -122,6 +122,7 @@ public class DomZdravlja {
 		try {
 			sacuvajKorisnike();
 			sacuvajZdravstveneKartone();
+			sacuvajTermine();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -168,6 +169,17 @@ public class DomZdravlja {
 			linije.add(linija);
 		}
 		Files.write(ZDRAVSTVENI_KARTONI_PUTANJA, linije);
+	}
+
+	private static void sacuvajTermine() throws IOException {
+		List<String> linije = new ArrayList<>();
+		for (Termin termin : termini.values()) {
+			String linija = String.join(",", String.valueOf(termin.getId()), termin.getDatum().toString(),
+					String.valueOf(termin.getLekar().getId()), String.valueOf(termin.getStatus().ordinal()) , termin.getOpis());
+			linije.add(linija);
+		}
+		Files.write(TERMINI_PUTANJA, linije);
+
 	}
 
 	public static Map<Integer, Korisnik> getKorisnici() {
