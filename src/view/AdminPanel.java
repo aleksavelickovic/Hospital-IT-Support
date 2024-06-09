@@ -363,6 +363,12 @@ public class AdminPanel extends JFrame {
 		contentPane.add(btnPrikaziOpisTerapije);
 
 		JButton btnIzmeniTermin = new JButton("Izmeni termin");
+		btnIzmeniTermin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				IzmenaTermina izmenaTermina = new IzmenaTermina();
+				izmenaTermina.setVisible(true);
+			}
+		});
 		btnIzmeniTermin.setBounds(780, 437, 131, 34);
 		contentPane.add(btnIzmeniTermin);
 

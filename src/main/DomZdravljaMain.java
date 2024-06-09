@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Collections;
 
 import model.DomZdravlja;
+import model.ZdravstveniKarton;
 import view.Login;
 
 public class DomZdravljaMain {
@@ -33,6 +34,12 @@ public class DomZdravljaMain {
 		System.out.println("Poslednji ID termina: " + poslednjiIdTermini);
 		
 		System.out.println(DomZdravlja.getTermini().get(DomZdravlja.getZdravstvenikartoni().get(8).idjeviTermina.get(0)).getOpis());
+		
+		for(ZdravstveniKarton zkarton : DomZdravlja.getZdravstvenikartoni().values()) { // TODO Ovako pristupas zdravstvenom kartonu "Preko pacijenta"
+			if(zkarton.getPacijent().getId() == 12) {
+				System.out.println(DomZdravlja.getTermini().get(zkarton.idjeviTermina.get(0)).getOpis());
+			}
+		}
 
 	}
 
