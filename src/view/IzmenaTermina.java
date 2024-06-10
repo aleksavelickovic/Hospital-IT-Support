@@ -6,6 +6,7 @@ import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Lekar;
 import model.Pol;
 import model.Uloga;
 
@@ -57,7 +58,7 @@ public class IzmenaTermina extends JFrame {
 
 		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
 			if (korisnik.getUloga().compareTo(Uloga.LEKAR) == 0) {
-				lekari.add(korisnik.getIme() + " " + korisnik.getPrezime());
+				lekari.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime());
 			}
 		}
 
@@ -88,7 +89,8 @@ public class IzmenaTermina extends JFrame {
 		JComboBox<Object> comboBoxLekar = new JComboBox<Object>(
 				new DefaultComboBoxModel<>(lekari.toArray(new String[0])));
 		comboBoxLekar.setBounds(150, 16, 156, 22);
-		comboBoxLekar.setSelectedIndex(lekari.indexOf(AdminPanel.getSelektovanTermin().getLekar().getIme() + " "
+		comboBoxLekar.setSelectedIndex(lekari.indexOf(AdminPanel.getSelektovanTermin().getLekar().getId() + " "
+				+ AdminPanel.getSelektovanTermin().getLekar().getIme() + " "
 				+ AdminPanel.getSelektovanTermin().getLekar().getPrezime()));
 		contentPane.add(comboBoxLekar);
 
@@ -135,7 +137,9 @@ public class IzmenaTermina extends JFrame {
 				if (napraviDatum().isBefore(LocalDateTime.now())) {
 					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
-				} else {//				AdminPanel.getSelektovanTermin().setLekar();
+				} else {
+					AdminPanel.getSelektovanTermin().setLekar((Lekar) DomZdravlja.getKorisnici()
+							.get(Integer.parseInt(comboBoxLekar.getSelectedItem().toString().split(" ")[0])));
 					AdminPanel.getSelektovanTermin()
 							.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
 					AdminPanel.getSelektovanTermin().setOpis(textArea.getText());
