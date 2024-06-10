@@ -6,6 +6,7 @@ import javax.swing.border.EmptyBorder;
 
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Pol;
 import model.Uloga;
 
 import javax.swing.JLabel;
@@ -13,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.lang.reflect.Array;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Iterator;
@@ -28,8 +30,12 @@ import com.toedter.calendar.JMonthChooser;
 import com.toedter.calendar.JYearChooser;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.io.ObjectInputFilter.Status;
 import java.awt.event.ActionEvent;
 import com.toedter.calendar.JCalendar;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.JTextArea;
 
 public class IzmenaTermina extends JFrame {
 
@@ -38,6 +44,9 @@ public class IzmenaTermina extends JFrame {
 	private static JMonthChooser monthChooser;
 	private static JDayChooser dayChooser;
 	private static JYearChooser yearChooser;
+	private static JSpinner spinnerSati;
+	private static JSpinner spinnerMinuti;
+	private static JTextArea textArea;
 
 	/**
 	 * Create the frame.
@@ -45,7 +54,6 @@ public class IzmenaTermina extends JFrame {
 	public IzmenaTermina() {
 
 		List<String> lekari = new ArrayList<String>();
-		;
 
 		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
 			if (korisnik.getUloga().compareTo(Uloga.LEKAR) == 0) {
@@ -53,9 +61,17 @@ public class IzmenaTermina extends JFrame {
 			}
 		}
 
+		String infoOGodini = AdminPanel.getSelektovanTermin().getDatum().toString().substring(0, 4);
+		String infoOMesecu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(5, 7);
+		String infoODanu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(8, 10);
+		String infoOSatu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(11, 13);
+		String infoOMinutu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(14, 16);
+		//System.out.println(infoOSatu);
+		//System.out.println(infoOMinutu);
+
 		setTitle("Izmena termina");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 450, 361);
+		setBounds(100, 100, 450, 561);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -97,42 +113,100 @@ public class IzmenaTermina extends JFrame {
 		monthChooser = new JMonthChooser();
 		monthChooser.setBounds(150, 94, 124, 20);
 		monthChooser.setLocale(new Locale("sr", "RS"));
+		monthChooser.setMonth(Integer.parseInt(infoOMesecu) - 1);
 		contentPane.add(monthChooser);
 
 		dayChooser = new JDayChooser();
 		dayChooser.setBounds(150, 125, 182, 133);
 		dayChooser.setLocale(new Locale("sr", "RS"));
+		dayChooser.setDay(Integer.parseInt(infoODanu));
 		contentPane.add(dayChooser);
 
 		yearChooser = new JYearChooser();
 		yearChooser.setBounds(284, 94, 48, 20);
 		yearChooser.setLocale(new Locale("sr", "RS"));
+		yearChooser.setYear(Integer.parseInt(infoOGodini));
+		//		yearChooser.setValue(Integer.parseInt(infoOGodini));
 		contentPane.add(yearChooser);
 
 		JButton btnPotvrdi = new JButton("Potvrdi");
 		btnPotvrdi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				String datum = napraviDatum();
-				JOptionPane.showMessageDialog(null, datum, "Datum", JOptionPane.INFORMATION_MESSAGE);
+				if (napraviDatum().isBefore(LocalDateTime.now())) {
+					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				} else {//				AdminPanel.getSelektovanTermin().setLekar();
+					AdminPanel.getSelektovanTermin()
+							.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
+					AdminPanel.getSelektovanTermin().setOpis(textArea.getText());
+					AdminPanel.getSelektovanTermin().setDatum(napraviDatum());
+					DomZdravlja.sacuvaj();
+					dispose();
+				}
+
 			}
 		});
-		btnPotvrdi.setBounds(163, 288, 89, 23);
+		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
+
+		JLabel lblVreme = new JLabel("Vreme:");
+		lblVreme.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblVreme.setFont(new Font("Tahoma", Font.BOLD, 18));
+		lblVreme.setBounds(10, 269, 130, 27);
+		contentPane.add(lblVreme);
+
+		spinnerSati = new JSpinner();
+		spinnerSati.setModel(new SpinnerNumberModel(0, 0, 23, 1));
+		spinnerSati.setBounds(150, 275, 48, 20);
+		spinnerSati.setValue(Integer.parseInt(infoOSatu));
+		contentPane.add(spinnerSati);
+
+		JLabel lblNewLabel = new JLabel("Sati");
+		lblNewLabel.setBounds(202, 278, 26, 14);
+		contentPane.add(lblNewLabel);
+
+		spinnerMinuti = new JSpinner();
+		spinnerMinuti.setModel(new SpinnerNumberModel(0, 0, 59, 1));
+		spinnerMinuti.setBounds(238, 275, 48, 20);
+		spinnerMinuti.setValue(Integer.parseInt(infoOMinutu));
+		contentPane.add(spinnerMinuti);
+
+		JLabel lblMinuta = new JLabel("Minuta");
+		lblMinuta.setBounds(290, 278, 42, 14);
+		contentPane.add(lblMinuta);
+
+		JLabel lblOpisTerapije = new JLabel("Opis terapije:");
+		lblOpisTerapije.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblOpisTerapije.setFont(new Font("Tahoma", Font.BOLD, 18));
+		lblOpisTerapije.setBounds(10, 307, 130, 27);
+		contentPane.add(lblOpisTerapije);
+
+		textArea = new JTextArea();
+		textArea.setBounds(150, 311, 274, 156);
+		textArea.setText(AdminPanel.getSelektovanTermin().getOpis());
+		contentPane.add(textArea);
 
 	}
 
-	private static String napraviDatum() {
+	private static LocalDateTime napraviDatum() {
 		int godina = yearChooser.getYear();
 		String mesec = "" + Integer.parseInt(String.valueOf(monthChooser.getMonth() + 1));
 		String dan = "" + dayChooser.getDay();
+		String sat = "" + spinnerSati.getValue();
+		String minut = "" + spinnerMinuti.getValue();
 		if (monthChooser.getMonth() + 1 < 10) {
 			mesec = "0" + mesec;
 		}
 		if (dayChooser.getDay() < 10) {
 			dan = "0" + dan;
 		}
-		String datum = godina + "-" + mesec + "-" + dan;
-		return datum;
+		if (Integer.parseInt(spinnerSati.getValue().toString()) < 10) {
+			sat = "0" + sat;
+		}
+		if (Integer.parseInt(spinnerMinuti.getValue().toString()) < 10) {
+			minut = "0" + minut;
+		}
+		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut;
+		return LocalDateTime.parse(datum);
 	}
-
 }
