@@ -5,6 +5,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -16,6 +17,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Pacijent;
 import model.Termin;
 import model.Uloga;
 import model.ZdravstveniKarton;
@@ -48,6 +50,12 @@ public class AdminPanel extends JFrame {
 	 * Create the frame.
 	 */
 	public AdminPanel() {
+
+		//		DomZdravlja.getKorisnici().clear();
+		//		DomZdravlja.getTermini().clear();
+		//		DomZdravlja.getZdravstvenikartoni().clear();
+		//		DomZdravlja.getZdravstvenikartonitermini().clear();
+		//		DomZdravlja.ucitaj();
 
 		setTitle("Dom Zdravlja - Administratorski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Prepustamo handling operacije windowlistener-u
@@ -179,8 +187,7 @@ public class AdminPanel extends JFrame {
 				Object[][] newDataTermini = getDataTermini();
 				defaultTableModelTermini.setDataVector(newDataTermini, ColTermini);
 				defaultTableModel.fireTableDataChanged();
-				
-				DomZdravlja.ucitaj(); //TODO memory leak
+
 			}
 
 			public void windowLostFocus(WindowEvent e) {
@@ -387,7 +394,8 @@ public class AdminPanel extends JFrame {
 							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 					if (PromptResult == JOptionPane.YES_OPTION) {
 						DomZdravlja.getTermini().remove(selektovanTermin.getId());
-						DomZdravlja.getZdravstvenikartonitermini().remove("17" + "|" + getSelektovanTermin().getId());
+						System.out.println(DomZdravlja.getZdravstvenikartonitermini()
+								.remove(dobaviIDZKartona() + "|" + getSelektovanTermin().getId()));
 						DomZdravlja.sacuvaj();
 					}
 				}
@@ -395,7 +403,7 @@ public class AdminPanel extends JFrame {
 		});
 		btnObrisiTermin.setBounds(1087, 437, 131, 34);
 		contentPane.add(btnObrisiTermin);
-		
+
 		JButton btnPrikaziListuTermina = new JButton("Prikazi listu termina");
 		btnPrikaziListuTermina.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -461,6 +469,27 @@ public class AdminPanel extends JFrame {
 		}
 
 		return data;
+	}
+
+	private static int dobaviIDZKartona() {
+		ArrayList<Pacijent> pacijenti = new ArrayList<Pacijent>();
+		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
+			if (korisnik.getUloga() == Uloga.PACIJENT) {
+				pacijenti.add((Pacijent) korisnik);
+			}
+
+			for (Pacijent pacijent : pacijenti) {
+				ZdravstveniKarton zKarton = pacijent.getZdravstveniKarton();
+				if (zKarton != null) {
+					for (int idtermina : zKarton.getIdjeviTermina()) {
+						if (idtermina == selektovanTermin.getId()) {
+							return zKarton.getId();
+						}
+					}
+				}
+			}
+		}
+		return 0;
 	}
 
 	public JTable getTable() {

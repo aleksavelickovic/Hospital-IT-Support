@@ -107,8 +107,7 @@ public class ListaTermina extends JDialog {
 						AdminPanel.getSelektovanZKarton().idjeviTermina.remove(
 								AdminPanel.getSelektovanZKarton().idjeviTermina.indexOf(selektovanTermin.getId()));
 						System.out.println(DomZdravlja.getZdravstvenikartonitermini()
-								.remove(AdminPanel.getSelektovanZKarton().getId() + "|"
-										+ selektovanTermin.getId()));
+								.remove(AdminPanel.getSelektovanZKarton().getId() + "|" + selektovanTermin.getId()));
 						DomZdravlja.sacuvaj();
 					}
 
@@ -126,12 +125,15 @@ public class ListaTermina extends JDialog {
 		int i = 0; // Brojac
 		for (int id : AdminPanel.getSelektovanZKarton().getIdjeviTermina()) { // Iterira kroz Hashmapu korisnika
 			//			Korisnik korisnik = entry.getValue(); // Postavlja korisnika na osnovu vrednosti iz entry-a
-			data[i][0] = DomZdravlja.getTermini().get(id).getId(); // Setuje podatke za svaki red u tabeli
-			data[i][1] = DomZdravlja.getTermini().get(id).getDatum();
-			data[i][2] = DomZdravlja.getTermini().get(id).getLekar().getIme() + " "
-					+ DomZdravlja.getTermini().get(id).getLekar().getPrezime();
-			data[i][3] = DomZdravlja.getTermini().get(id).getStatus();
-			i++; // Povecava brojac
+			if (DomZdravlja.getTermini().get(id) != null) {
+				data[i][0] = DomZdravlja.getTermini().get(id).getId(); // Setuje podatke za svaki red u tabeli
+				data[i][1] = DomZdravlja.getTermini().get(id).getDatum();
+				data[i][2] = DomZdravlja.getTermini().get(id).getLekar().getIme() + " "
+						+ DomZdravlja.getTermini().get(id).getLekar().getPrezime();
+				data[i][3] = DomZdravlja.getTermini().get(id).getStatus();
+				i++;
+			}
+			// Povecava brojac
 		}
 		return data; // Vraca podatke
 	}

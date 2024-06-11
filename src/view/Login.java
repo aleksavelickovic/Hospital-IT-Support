@@ -51,6 +51,13 @@ public class Login extends JFrame {
 	 * Create the frame.
 	 */
 	public Login() {
+		
+		DomZdravlja.getKorisnici().clear();
+		DomZdravlja.getTermini().clear();
+		DomZdravlja.getZdravstvenikartoni().clear();
+		DomZdravlja.getZdravstvenikartonitermini().clear();
+		DomZdravlja.ucitaj();
+		
 		setResizable(false);
 		setTitle("Prijava na sistem");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);

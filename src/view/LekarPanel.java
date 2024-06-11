@@ -39,6 +39,13 @@ public class LekarPanel extends JFrame {
 	 * Create the frame.
 	 */
 	public LekarPanel() {
+		
+//		DomZdravlja.getKorisnici().clear();
+//		DomZdravlja.getTermini().clear();
+//		DomZdravlja.getZdravstvenikartoni().clear();
+//		DomZdravlja.getZdravstvenikartonitermini().clear();
+//		DomZdravlja.ucitaj();
+		
 		setTitle("Dom Zdravlja - Lekarski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener((WindowListener) new WindowAdapter() {
@@ -53,7 +60,7 @@ public class LekarPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 984, 652);
+		setBounds(100, 100, 492, 652);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -97,14 +104,14 @@ public class LekarPanel extends JFrame {
 
 		scrollPane = new JScrollPane(tabelaTermini);
 
-		scrollPane.setBounds(10, 50, 452, 427);
+		scrollPane.setBounds(10, 50, 456, 427);
 
 		contentPane.add(scrollPane);
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(538, 583, 300, 14);
+		lblNewLabel.setBounds(10, 583, 300, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
@@ -123,7 +130,7 @@ public class LekarPanel extends JFrame {
 			}
 		});
 
-		btnLogout.setBounds(848, 579, 110, 23);
+		btnLogout.setBounds(320, 579, 110, 23);
 		contentPane.add(btnLogout);
 
 		JLabel lblNewLabel1 = new JLabel("Vasi termini");
@@ -139,8 +146,20 @@ public class LekarPanel extends JFrame {
 				dodavanjeTerminaLekar.setVisible(true);
 			}
 		});
-		btnNapraviTermin.setBounds(10, 488, 163, 41);
+		btnNapraviTermin.setBounds(10, 531, 225, 41);
 		contentPane.add(btnNapraviTermin);
+		
+		JButton btnZakazi = new JButton("Zakazi");
+		btnZakazi.setBounds(10, 488, 225, 41);
+		contentPane.add(btnZakazi);
+		
+		JButton btnOtkazi = new JButton("Otkazi");
+		btnOtkazi.setBounds(245, 488, 221, 41);
+		contentPane.add(btnOtkazi);
+		
+		JButton btnIzmeniTermin = new JButton("Izmeni Termin");
+		btnIzmeniTermin.setBounds(245, 531, 221, 41);
+		contentPane.add(btnIzmeniTermin);
 
 	}
 

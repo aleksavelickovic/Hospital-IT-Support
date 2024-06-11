@@ -13,7 +13,7 @@ public class DomZdravljaMain {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
-		DomZdravlja.ucitaj();
+//		DomZdravlja.ucitaj();
 		Login login = new Login();
 		login.setVisible(true);
 
