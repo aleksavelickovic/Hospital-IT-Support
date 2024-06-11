@@ -179,6 +179,8 @@ public class AdminPanel extends JFrame {
 				Object[][] newDataTermini = getDataTermini();
 				defaultTableModelTermini.setDataVector(newDataTermini, ColTermini);
 				defaultTableModel.fireTableDataChanged();
+				
+				DomZdravlja.ucitaj(); //TODO memory leak
 			}
 
 			public void windowLostFocus(WindowEvent e) {
@@ -385,6 +387,7 @@ public class AdminPanel extends JFrame {
 							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 					if (PromptResult == JOptionPane.YES_OPTION) {
 						DomZdravlja.getTermini().remove(selektovanTermin.getId());
+						DomZdravlja.getZdravstvenikartonitermini().remove("17" + "|" + getSelektovanTermin().getId());
 						DomZdravlja.sacuvaj();
 					}
 				}

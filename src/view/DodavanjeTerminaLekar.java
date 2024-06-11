@@ -7,9 +7,11 @@ import javax.swing.border.EmptyBorder;
 import model.DomZdravlja;
 import model.Korisnik;
 import model.Lekar;
+import model.Pacijent;
 import model.Status;
 import model.Termin;
 import model.Uloga;
+import model.ZdravstveniKarton;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -43,6 +45,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 	private static JSpinner spinnerSati;
 	private static JSpinner spinnerMinuti;
 	private static JTextArea textArea;
+	private static JComboBox<Object> comboBoxPacijent;
 
 	/**
 	 * Create the frame.
@@ -74,8 +77,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 		lblLekar.setBounds(10, 11, 130, 27);
 		contentPane.add(lblLekar);
 
-		JComboBox<Object> comboBoxPacijent = new JComboBox<Object>(
-				new DefaultComboBoxModel<>(pacijenti.toArray(new String[0])));
+		comboBoxPacijent = new JComboBox<Object>(new DefaultComboBoxModel<>(pacijenti.toArray(new String[0])));
 		comboBoxPacijent.setBounds(150, 16, 156, 22);
 		comboBoxPacijent.setSelectedIndex(0);
 		contentPane.add(comboBoxPacijent);
@@ -152,6 +154,14 @@ public class DodavanjeTerminaLekar extends JFrame {
 					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
 					DomZdravlja.sacuvaj();
 					dispose();
+				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN") == false) {
+					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(),
+							(Lekar) DomZdravlja.getTrenutnoUlogovanKorisnik(), Status.ZAKAZAN, textArea.getText());
+					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
+					DomZdravlja.getZdravstvenikartonitermini().add(dobaviPacijenta().getZdravstveniKarton().getId()
+							+ "|" + Integer.parseInt(String.valueOf(poslednjiIdTermini + 1)));
+					DomZdravlja.sacuvaj();
+					dispose();
 				}
 
 			}
@@ -181,4 +191,10 @@ public class DodavanjeTerminaLekar extends JFrame {
 		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut;
 		return LocalDateTime.parse(datum);
 	}
+
+	private static Pacijent dobaviPacijenta() {
+		return (Pacijent) DomZdravlja.getKorisnici()
+				.get(Integer.parseInt(comboBoxPacijent.getSelectedItem().toString().split(" ")[0]));
+	}
+
 }
