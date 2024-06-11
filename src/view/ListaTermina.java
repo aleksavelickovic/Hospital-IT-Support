@@ -16,6 +16,8 @@ import java.util.Map;
 
 import javax.swing.JTable;
 import javax.swing.JButton;
+import javax.swing.JDialog;
+
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -24,7 +26,7 @@ import java.awt.event.WindowFocusListener;
 import java.time.LocalDateTime;
 import java.awt.event.ActionEvent;
 
-public class ListaTermina extends JFrame {
+public class ListaTermina extends JDialog {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
@@ -42,6 +44,7 @@ public class ListaTermina extends JFrame {
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 514, 514);
 		setLocationRelativeTo(null);
+		setModal(true);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 
