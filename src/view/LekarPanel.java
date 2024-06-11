@@ -8,6 +8,7 @@ import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.awt.event.WindowListener;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -20,6 +21,7 @@ import javax.swing.table.DefaultTableModel;
 
 import model.DomZdravlja;
 import model.Korisnik;
+import model.Status;
 import model.Termin;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -39,13 +41,13 @@ public class LekarPanel extends JFrame {
 	 * Create the frame.
 	 */
 	public LekarPanel() {
-		
-//		DomZdravlja.getKorisnici().clear();
-//		DomZdravlja.getTermini().clear();
-//		DomZdravlja.getZdravstvenikartoni().clear();
-//		DomZdravlja.getZdravstvenikartonitermini().clear();
-//		DomZdravlja.ucitaj();
-		
+
+		//		DomZdravlja.getKorisnici().clear();
+		//		DomZdravlja.getTermini().clear();
+		//		DomZdravlja.getZdravstvenikartoni().clear();
+		//		DomZdravlja.getZdravstvenikartonitermini().clear();
+		//		DomZdravlja.ucitaj();
+
 		setTitle("Dom Zdravlja - Lekarski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener((WindowListener) new WindowAdapter() {
@@ -60,7 +62,7 @@ public class LekarPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 492, 652);
+		setBounds(100, 100, 646, 652);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -148,18 +150,82 @@ public class LekarPanel extends JFrame {
 		});
 		btnNapraviTermin.setBounds(10, 531, 225, 41);
 		contentPane.add(btnNapraviTermin);
-		
+
 		JButton btnZakazi = new JButton("Zakazi");
+		btnZakazi.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selektovanTermin == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanTermin.getStatus() == Status.SLOBODAN
+						&& selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
+					selektovanTermin.setStatus(Status.ZAKAZAN);
+					DomZdravlja.sacuvaj();
+					Object[][] newData = getData();
+					defaultTableModel.setDataVector(newData, testCol);
+					defaultTableModel.fireTableDataChanged();
+				} else {
+					JOptionPane.showMessageDialog(null,
+							"Moguce je zakazati samo slobodan termin ciji datum nije prosao!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+
+				}
+			}
+		});
 		btnZakazi.setBounds(10, 488, 225, 41);
 		contentPane.add(btnZakazi);
-		
+
 		JButton btnOtkazi = new JButton("Otkazi");
+		btnOtkazi.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selektovanTermin == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanTermin.getStatus() == Status.ZAKAZAN
+						&& selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
+					selektovanTermin.setStatus(Status.OTKAZAN);
+					DomZdravlja.sacuvaj();
+					Object[][] newData = getData();
+					defaultTableModel.setDataVector(newData, testCol);
+					defaultTableModel.fireTableDataChanged();
+				} else {
+					JOptionPane.showMessageDialog(null,
+							"Moguce je otkazati samo zakazan termin ciji datum nije prosao!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+
+				}
+			}
+		});
 		btnOtkazi.setBounds(245, 488, 221, 41);
 		contentPane.add(btnOtkazi);
-		
+
 		JButton btnIzmeniTermin = new JButton("Izmeni Termin");
+		btnIzmeniTermin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selektovanTermin == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanTermin.getDatum().isBefore(LocalDateTime.now())) {
+					JOptionPane.showMessageDialog(null, "Moguce je izmeniti samo termin ciji datum nije prosao!",
+							"Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					IzmenaTerminaLekar izmenaTerminaLekar = new IzmenaTerminaLekar();
+					izmenaTerminaLekar.setVisible(true);
+				}
+			}
+		});
 		btnIzmeniTermin.setBounds(245, 531, 221, 41);
 		contentPane.add(btnIzmeniTermin);
+		
+		JButton btnNewButton = new JButton("Sortiraj uzlazno");
+		btnNewButton.setBounds(476, 79, 144, 23);
+		contentPane.add(btnNewButton);
+		
+		JButton btnSortirajSilazno = new JButton("Sortiraj silazno");
+		btnSortirajSilazno.setBounds(476, 113, 144, 23);
+		contentPane.add(btnSortirajSilazno);
+		
+		JLabel lblNewLabel_1 = new JLabel("Sortiranje po datumu:");
+		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_1.setBounds(476, 57, 144, 14);
+		contentPane.add(lblNewLabel_1);
 
 	}
 

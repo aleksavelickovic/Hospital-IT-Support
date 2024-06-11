@@ -46,6 +46,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 	private static JSpinner spinnerMinuti;
 	private static JTextArea textArea;
 	private static JComboBox<Object> comboBoxPacijent;
+	private JLabel lblNewLabel_1;
 
 	/**
 	 * Create the frame.
@@ -74,11 +75,11 @@ public class DodavanjeTerminaLekar extends JFrame {
 		JLabel lblLekar = new JLabel("Pacijent:");
 		lblLekar.setFont(new Font("Tahoma", Font.BOLD, 18));
 		lblLekar.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblLekar.setBounds(10, 11, 130, 27);
+		lblLekar.setBounds(10, 49, 130, 27);
 		contentPane.add(lblLekar);
 
 		comboBoxPacijent = new JComboBox<Object>(new DefaultComboBoxModel<>(pacijenti.toArray(new String[0])));
-		comboBoxPacijent.setBounds(150, 16, 156, 22);
+		comboBoxPacijent.setBounds(150, 54, 156, 22);
 		comboBoxPacijent.setSelectedIndex(0);
 		contentPane.add(comboBoxPacijent);
 
@@ -168,6 +169,12 @@ public class DodavanjeTerminaLekar extends JFrame {
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
+		
+		lblNewLabel_1 = new JLabel("Dodavanje termina");
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));
+		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_1.setBounds(10, 11, 414, 27);
+		contentPane.add(lblNewLabel_1);
 	}
 
 	private static LocalDateTime napraviDatum() {
