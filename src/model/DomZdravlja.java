@@ -23,12 +23,14 @@ public class DomZdravlja {
 	private static final Path KORISNICI_PUTANJA = Paths.get(DATA_FOLDER, "korisnici.csv"); // Trazenje putanja na kojoj se csv fajlovi nalaze
 	private static final Path TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "termini.csv");
 	private static final Path ZDRAVSTVENI_KARTONI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoni.csv");
-	private static final Path ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA = Paths.get(DATA_FOLDER, "zdravstveniKartoniTermini.csv");
+	private static final Path ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA = Paths.get(DATA_FOLDER,
+			"zdravstveniKartoniTermini.csv");
 
 	// private static final List<Korisnik> korisniciLista = new ArrayList<>();
 	private static final Map<Integer, Korisnik> korisnici = new HashMap<>(); // Kreiranje HashMapa za entitete
 	private static final Map<Integer, Termin> termini = new HashMap<>();
 	private static final Map<Integer, ZdravstveniKarton> zdravstveniKartoni = new HashMap<>();
+	private static ArrayList<String> zdravstveniKartoniTermini = new ArrayList<String>();
 
 	//	public static Uloga trenutnoUlogovanUloga = null;
 	//	public static String trenutnoUlogovanIme = null;
@@ -119,16 +121,18 @@ public class DomZdravlja {
 			 */
 		}
 	}
-	
+
 	private static void ucitajZdravstveneKartoneTermine() throws IOException {
 		for (String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA)) {
-			String info[] = linija.split(",");
-			
+			String info[] = linija.split("\\|");
+
 			int idZdravstvenogKartona = Integer.parseInt(info[0]);
 			int idTermina = Integer.parseInt(info[1]);
-			
+
 			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina);
+			zdravstveniKartoniTermini.add(linija);
 		}
+		System.err.println(zdravstveniKartoniTermini);
 	}
 
 	public static void sacuvaj() {
@@ -136,6 +140,7 @@ public class DomZdravlja {
 			sacuvajKorisnike();
 			sacuvajZdravstveneKartone();
 			sacuvajTermine();
+			sacuvajZdravstveneKartoneTermine();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -188,11 +193,16 @@ public class DomZdravlja {
 		List<String> linije = new ArrayList<>();
 		for (Termin termin : termini.values()) {
 			String linija = String.join(",", String.valueOf(termin.getId()), termin.getDatum().toString(),
-					String.valueOf(termin.getLekar().getId()), String.valueOf(termin.getStatus().ordinal()) , termin.getOpis());
+					String.valueOf(termin.getLekar().getId()), String.valueOf(termin.getStatus().ordinal()),
+					termin.getOpis());
 			linije.add(linija);
 		}
 		Files.write(TERMINI_PUTANJA, linije);
 
+	}
+
+	private static void sacuvajZdravstveneKartoneTermine() throws IOException {
+		Files.write(ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA, zdravstveniKartoniTermini);
 	}
 
 	public static Map<Integer, Korisnik> getKorisnici() {
@@ -213,6 +223,10 @@ public class DomZdravlja {
 
 	public static void setTrenutnoUlogovanKorisnik(Korisnik trenutnoUlogovanKorisnik) {
 		DomZdravlja.trenutnoUlogovanKorisnik = trenutnoUlogovanKorisnik;
+	}
+
+	public static ArrayList<String> getZdravstvenikartonitermini() {
+		return zdravstveniKartoniTermini;
 	}
 
 	public static boolean ulogujSe(String kIme, String lozinka) { // Vraca true ako se korisnikovo Korisnicko ime i lozinka poklapaju, u suprotnom vraca false

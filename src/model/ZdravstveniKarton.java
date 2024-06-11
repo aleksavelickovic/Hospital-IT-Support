@@ -35,6 +35,15 @@ public class ZdravstveniKarton {
 	public void setPacijent(Pacijent pacijent) {
 		this.pacijent = pacijent;
 	}
+	
+
+	public ArrayList<Integer> getIdjeviTermina() {
+		return idjeviTermina;
+	}
+
+	public void setIdjeviTermina(ArrayList<Integer> idjeviTermina) {
+		this.idjeviTermina = idjeviTermina;
+	}
 
 	@Override
 	public String toString() {

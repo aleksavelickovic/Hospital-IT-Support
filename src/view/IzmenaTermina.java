@@ -131,27 +131,6 @@ public class IzmenaTermina extends JFrame {
 		//		yearChooser.setValue(Integer.parseInt(infoOGodini));
 		contentPane.add(yearChooser);
 
-		JButton btnPotvrdi = new JButton("Potvrdi");
-		btnPotvrdi.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (napraviDatum().isBefore(LocalDateTime.now())) {
-					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
-							JOptionPane.ERROR_MESSAGE);
-				} else {
-					AdminPanel.getSelektovanTermin().setLekar((Lekar) DomZdravlja.getKorisnici()
-							.get(Integer.parseInt(comboBoxLekar.getSelectedItem().toString().split(" ")[0])));
-					AdminPanel.getSelektovanTermin()
-							.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
-					AdminPanel.getSelektovanTermin().setOpis(textArea.getText());
-					AdminPanel.getSelektovanTermin().setDatum(napraviDatum());
-					DomZdravlja.sacuvaj();
-					dispose();
-				}
-
-			}
-		});
-		btnPotvrdi.setBounds(160, 478, 111, 33);
-		contentPane.add(btnPotvrdi);
 
 		JLabel lblVreme = new JLabel("Vreme:");
 		lblVreme.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -190,6 +169,27 @@ public class IzmenaTermina extends JFrame {
 		textArea.setText(AdminPanel.getSelektovanTermin().getOpis());
 		contentPane.add(textArea);
 
+		JButton btnPotvrdi = new JButton("Potvrdi");
+		btnPotvrdi.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (napraviDatum().isBefore(LocalDateTime.now())) {
+					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				} else {
+					AdminPanel.getSelektovanTermin().setLekar((Lekar) DomZdravlja.getKorisnici()
+							.get(Integer.parseInt(comboBoxLekar.getSelectedItem().toString().split(" ")[0])));
+					AdminPanel.getSelektovanTermin()
+					.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
+					AdminPanel.getSelektovanTermin().setOpis(textArea.getText());
+					AdminPanel.getSelektovanTermin().setDatum(napraviDatum());
+					DomZdravlja.sacuvaj();
+					dispose();
+				}
+				
+			}
+		});
+		btnPotvrdi.setBounds(160, 478, 111, 33);
+		contentPane.add(btnPotvrdi);
 	}
 
 	private static LocalDateTime napraviDatum() {

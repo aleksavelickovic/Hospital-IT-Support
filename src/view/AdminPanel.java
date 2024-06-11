@@ -313,7 +313,7 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnObrisiZkarton.setBounds(465, 437, 180, 34);
+		btnObrisiZkarton.setBounds(454, 480, 180, 34);
 		contentPane.add(btnObrisiZkarton);
 
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
@@ -392,6 +392,16 @@ public class AdminPanel extends JFrame {
 		});
 		btnObrisiTermin.setBounds(1087, 437, 131, 34);
 		contentPane.add(btnObrisiTermin);
+		
+		JButton btnPrikaziListuTermina = new JButton("Prikazi listu termina");
+		btnPrikaziListuTermina.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ListaTermina listaTermina = new ListaTermina();
+				listaTermina.setVisible(true);
+			}
+		});
+		btnPrikaziListuTermina.setBounds(454, 437, 180, 34);
+		contentPane.add(btnPrikaziListuTermina);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
 		//		btnOsvezi.addActionListener(new ActionListener() {
