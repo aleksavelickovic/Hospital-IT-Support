@@ -132,7 +132,7 @@ public class DomZdravlja {
 			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina);
 			zdravstveniKartoniTermini.add(linija);
 		}
-		System.err.println(zdravstveniKartoniTermini);
+		System.out.println(zdravstveniKartoniTermini);
 	}
 
 	public static void sacuvaj() {

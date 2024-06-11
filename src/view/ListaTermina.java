@@ -30,8 +30,7 @@ public class ListaTermina extends JFrame {
 	private JPanel contentPane;
 	private JScrollPane scrollPane;
 	private JTable tabelaTermini;
-	private JButton btnNewButton;
-	private JButton btnDodajTermin;
+	private JButton btnIzbacivanje;
 	private static Termin selektovanTermin = null;
 
 	/**
@@ -88,8 +87,8 @@ public class ListaTermina extends JFrame {
 
 		contentPane.add(scrollPane);
 
-		btnNewButton = new JButton("Izbaci termin iz kartona");
-		btnNewButton.addActionListener(new ActionListener() {
+		btnIzbacivanje = new JButton("Izbaci termin iz kartona");
+		btnIzbacivanje.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
 					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
@@ -114,12 +113,8 @@ public class ListaTermina extends JFrame {
 
 			}
 		});
-		btnNewButton.setBounds(55, 418, 186, 36);
-		contentPane.add(btnNewButton);
-
-		btnDodajTermin = new JButton("Dodaj termin");
-		btnDodajTermin.setBounds(251, 418, 186, 36);
-		contentPane.add(btnDodajTermin);
+		btnIzbacivanje.setBounds(151, 418, 186, 36);
+		contentPane.add(btnIzbacivanje);
 
 	}
 
