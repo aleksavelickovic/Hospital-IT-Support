@@ -110,8 +110,8 @@ public class LekarPanel extends JFrame {
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
-		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(10, 583, 300, 14);
+		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel.setBounds(41, 583, 259, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
@@ -130,7 +130,7 @@ public class LekarPanel extends JFrame {
 			}
 		});
 
-		btnLogout.setBounds(320, 579, 110, 23);
+		btnLogout.setBounds(310, 579, 110, 23);
 		contentPane.add(btnLogout);
 
 		JLabel lblNewLabel1 = new JLabel("Vasi termini");
