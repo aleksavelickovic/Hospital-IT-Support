@@ -1,0 +1,183 @@
+package view;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowFocusListener;
+import java.awt.event.WindowListener;
+import java.util.Map;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+
+import model.DomZdravlja;
+import model.Korisnik;
+import model.Termin;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import java.awt.Font;
+import javax.swing.SwingConstants;
+
+public class LekarPanel extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+	private JTable tabelaTermini;
+	private JScrollPane scrollPane;
+	private static Termin selektovanTermin;
+
+	/**
+	 * Create the frame.
+	 */
+	public LekarPanel() {
+		setTitle("Dom Zdravlja - Lekarski panel");
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		addWindowListener((WindowListener) new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent we) { // Pitamo korisnika da li je siguran da zeli da zatvori aplikaciju
+				String[] dugmad = { "Da", "Ne" }; // Objekat(niz) koji sadrzi dugmad za opcije, postavljamo ga u konstruktor
+				int PromptResult = JOptionPane.showOptionDialog(null,
+						"Da li ste sigurni da zelite da zatvorite aplikaciju?", "Izlazak", JOptionPane.DEFAULT_OPTION,
+						JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+				if (PromptResult == JOptionPane.YES_OPTION) {
+					System.exit(0);
+				}
+			}
+		});
+		setBounds(100, 100, 984, 652);
+		setLocationRelativeTo(null);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		contentPane.setLayout(null);
+
+		setContentPane(contentPane);
+
+		String[] testCol = new String[] { "ID", "Datum", "Status" }; // Redovi tabele korisnici
+		Object[][] data = getData();
+
+		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
+
+		tabelaTermini = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		tabelaTermini.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		//		table.setModel(defaultTableModel);
+
+		//		table.setBackground(new Color(0, 0, 0));
+		tabelaTermini.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				selektovanTermin = DomZdravlja.getTermini()
+						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
+				System.out.println(selektovanTermin); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+
+			}
+		});
+
+		addWindowFocusListener(new WindowFocusListener() {
+			public void windowGainedFocus(WindowEvent e) {
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+
+				// Obavesti tabelu da su podaci izmenjeni
+				defaultTableModel.fireTableDataChanged();
+
+			}
+
+			public void windowLostFocus(WindowEvent e) {
+			}
+		});
+
+		scrollPane = new JScrollPane(tabelaTermini);
+
+		scrollPane.setBounds(10, 50, 452, 427);
+
+		contentPane.add(scrollPane);
+		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
+				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
+				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
+		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblNewLabel.setBounds(538, 583, 300, 14);
+		//		lblNewLabel.setText();
+		contentPane.add(lblNewLabel);
+
+		JButton btnLogout = new JButton("Izlogujte se");
+		btnLogout.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				String[] dugmad = { "Da", "Ne" };
+				int PromptResult = JOptionPane.showOptionDialog(null,
+						"Da li ste sigurni da zelite da se odjavite sa sistema?", "Odjava", JOptionPane.DEFAULT_OPTION,
+						JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+				if (PromptResult == JOptionPane.YES_OPTION) {
+					dispose();
+					Login login = new Login();
+					login.setVisible(true);
+				}
+			}
+		});
+
+		btnLogout.setBounds(848, 579, 110, 23);
+		contentPane.add(btnLogout);
+
+		JLabel lblNewLabel1 = new JLabel("Vasi termini");
+		lblNewLabel1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel1.setFont(new Font("Tahoma", Font.BOLD, 25));
+		lblNewLabel1.setBounds(10, 11, 452, 28);
+		contentPane.add(lblNewLabel1);
+
+		JButton btnNapraviTermin = new JButton("Napravi termin");
+		btnNapraviTermin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				DodavanjeTerminaLekar dodavanjeTerminaLekar = new DodavanjeTerminaLekar();
+				dodavanjeTerminaLekar.setVisible(true);
+			}
+		});
+		btnNapraviTermin.setBounds(10, 488, 163, 41);
+		contentPane.add(btnNapraviTermin);
+
+	}
+
+	private static int getSizee() {
+		int size = 0;
+		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+			Termin termin = entry.getValue();
+			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+				size++;
+			}
+		}
+
+		return size;
+	}
+
+	private static Object[][] getData() {
+		Object[][] data = new Object[getSizee()][3];
+		int i = 0; // Brojac
+		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+
+			Termin termin = entry.getValue();
+			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+				data[i][0] = termin.getId();
+				data[i][1] = termin.getDatum();
+				data[i][2] = termin.getStatus();
+				i++; // Povecava brojac
+			}
+
+		}
+		return data; // Vraca podatke
+	}
+
+	public static Termin getSelektovanTermin() {
+		return selektovanTermin;
+	}
+
+	public static void setSelektovanTermin(Termin selektovanTermin) {
+		LekarPanel.selektovanTermin = selektovanTermin;
+	}
+}

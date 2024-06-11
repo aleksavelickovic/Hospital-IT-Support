@@ -118,9 +118,10 @@ public class Login extends JFrame {
 						AdminPanel adminPanel = new AdminPanel();
 						adminPanel.setVisible(true);
 					} else if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.LEKAR)) {
-						System.out.println("LEKAR je logovan"); // TODO dodati prozore za lekara i pacijenta
+						LekarPanel lekarPanel = new LekarPanel();
+						lekarPanel.setVisible(true);
 					} else if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.PACIJENT)) {
-						System.out.println("PACIJENT je logovan");
+						System.out.println("PACIJENT je logovan"); // TODO dodati prozore za pacijenta
 					}
 
 				} else {
