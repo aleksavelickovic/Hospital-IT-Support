@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -300,13 +301,15 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_1_1_1.setBounds(476, 223, 198, 29);
 		contentPane.add(lblNewLabel_1_1_1);
 		
-		JMonthChooser monthChooser = new JMonthChooser();
-		monthChooser.setBounds(476, 263, 113, 20);
-		contentPane.add(monthChooser);
+		JMonthChooser monthChooserOd = new JMonthChooser();
+		monthChooserOd.setBounds(476, 263, 113, 20);
+		monthChooserOd.setLocale(new Locale("sr", "RS"));
+		contentPane.add(monthChooserOd);
 		
-		JYearChooser yearChooser = new JYearChooser();
-		yearChooser.setBounds(599, 263, 75, 20);
-		contentPane.add(yearChooser);
+		JYearChooser yearChooserOd = new JYearChooser();
+		yearChooserOd.setBounds(599, 263, 75, 20);
+		yearChooserOd.setLocale(new Locale("sr", "RS"));
+		contentPane.add(yearChooserOd);
 		
 		JLabel lblNewLabel_2 = new JLabel("Sati:");
 		lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 10));
@@ -314,9 +317,9 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_2.setBounds(476, 460, 30, 14);
 		contentPane.add(lblNewLabel_2);
 		
-		JSpinner spinner = new JSpinner();
-		spinner.setBounds(516, 457, 59, 20);
-		contentPane.add(spinner);
+		JSpinner spinnerSatiOd = new JSpinner();
+		spinnerSatiOd.setBounds(516, 457, 59, 20);
+		contentPane.add(spinnerSatiOd);
 		
 		JLabel lblNewLabel_2_1 = new JLabel("Minuta:");
 		lblNewLabel_2_1.setFont(new Font("Tahoma", Font.PLAIN, 10));
@@ -324,9 +327,9 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_2_1.setBounds(575, 460, 45, 14);
 		contentPane.add(lblNewLabel_2_1);
 		
-		JSpinner spinner_1 = new JSpinner();
-		spinner_1.setBounds(615, 457, 59, 20);
-		contentPane.add(spinner_1);
+		JSpinner spinnerMinutiOd = new JSpinner();
+		spinnerMinutiOd.setBounds(615, 457, 59, 20);
+		contentPane.add(spinnerMinutiOd);
 		
 		JLabel lblNewLabel_1_1_1_1 = new JLabel("Do:");
 		lblNewLabel_1_1_1_1.setFont(new Font("Tahoma", Font.PLAIN, 15));
@@ -334,9 +337,10 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_1_1_1_1.setBounds(706, 223, 198, 29);
 		contentPane.add(lblNewLabel_1_1_1_1);
 		
-		JMonthChooser monthChooser_1 = new JMonthChooser();
-		monthChooser_1.setBounds(706, 263, 113, 20);
-		contentPane.add(monthChooser_1);
+		JMonthChooser monthChooserDo = new JMonthChooser();
+		monthChooserDo.setBounds(706, 263, 113, 20);
+		monthChooserDo.setLocale(new Locale("sr", "RS"));
+		contentPane.add(monthChooserDo);
 		
 		JLabel lblNewLabel_2_2 = new JLabel("Sati:");
 		lblNewLabel_2_2.setFont(new Font("Tahoma", Font.PLAIN, 10));
@@ -344,9 +348,9 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_2_2.setBounds(706, 460, 30, 14);
 		contentPane.add(lblNewLabel_2_2);
 		
-		JSpinner spinner_2 = new JSpinner();
-		spinner_2.setBounds(746, 457, 59, 20);
-		contentPane.add(spinner_2);
+		JSpinner spinnerSatiDo = new JSpinner();
+		spinnerSatiDo.setBounds(746, 457, 59, 20);
+		contentPane.add(spinnerSatiDo);
 		
 		JLabel lblNewLabel_2_1_1 = new JLabel("Minuta:");
 		lblNewLabel_2_1_1.setFont(new Font("Tahoma", Font.PLAIN, 10));
@@ -354,9 +358,9 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_2_1_1.setBounds(805, 460, 45, 14);
 		contentPane.add(lblNewLabel_2_1_1);
 		
-		JSpinner spinner_1_1 = new JSpinner();
-		spinner_1_1.setBounds(845, 457, 59, 20);
-		contentPane.add(spinner_1_1);
+		JSpinner spinnerMinutiDo = new JSpinner();
+		spinnerMinutiDo.setBounds(845, 457, 59, 20);
+		contentPane.add(spinnerMinutiDo);
 		
 		JButton btnPrikaziIzvestajeU = new JButton("Prikazi izvestaj o terminima u datom periodu");
 		btnPrikaziIzvestajeU.setBounds(540, 488, 324, 41);
@@ -366,17 +370,20 @@ public class LekarPanel extends JFrame {
 		btnResetujIzborPerioda.setBounds(540, 531, 324, 41);
 		contentPane.add(btnResetujIzborPerioda);
 		
-		JDayChooser dayChooser = new JDayChooser();
-		dayChooser.setBounds(476, 294, 198, 155);
-		contentPane.add(dayChooser);
+		JDayChooser dayChooserOd = new JDayChooser();
+		dayChooserOd.setBounds(476, 294, 198, 155);
+		dayChooserOd.setLocale(new Locale("sr", "RS"));
+		contentPane.add(dayChooserOd);
 		
-		JDayChooser dayChooser_1 = new JDayChooser();
-		dayChooser_1.setBounds(706, 294, 198, 155);
-		contentPane.add(dayChooser_1);
+		JDayChooser dayChooserDo = new JDayChooser();
+		dayChooserDo.setBounds(706, 294, 198, 155);
+		dayChooserDo.setLocale(new Locale("sr", "RS"));
+		contentPane.add(dayChooserDo);
 		
-		JYearChooser yearChooser_2 = new JYearChooser();
-		yearChooser_2.setBounds(829, 263, 75, 20);
-		contentPane.add(yearChooser_2);
+		JYearChooser yearChooserDo = new JYearChooser();
+		yearChooserDo.setBounds(829, 263, 75, 20);
+		yearChooserDo.setLocale(new Locale("sr", "RS"));
+		contentPane.add(yearChooserDo);
 		
 		JLabel lblNewLabel_1_2_1 = new JLabel("Trenutni datum:");
 		lblNewLabel_1_2_1.setHorizontalAlignment(SwingConstants.CENTER);
