@@ -32,6 +32,8 @@ import javax.swing.JOptionPane;
 
 import java.awt.Font;
 import javax.swing.SwingConstants;
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
 
 public class LekarPanel extends JFrame {
 
@@ -42,6 +44,7 @@ public class LekarPanel extends JFrame {
 	private static Termin selektovanTermin;
 	public static ArrayList<Termin> listaTermina = getArray();
 	private static char sortiranje = '0';
+	private static String statusZaPrikazivanje = "SVI STATUSI";
 
 	/**
 	 * Create the frame.
@@ -98,25 +101,12 @@ public class LekarPanel extends JFrame {
 
 		addWindowFocusListener(new WindowFocusListener() {
 			public void windowGainedFocus(WindowEvent e) {
-				if (sortiranje == '1') {
-					Object[][] newData = getDataSortedAscending();
-					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
-					// Obavesti tabelu da su podaci izmenjeni
-					defaultTableModel.fireTableDataChanged();
-				} else if (sortiranje == '2') {
-					Object[][] newData = getDataSortedDescending();
-					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
-					// Obavesti tabelu da su podaci izmenjeni
-					defaultTableModel.fireTableDataChanged();
-				} else {
-					Object[][] newData = getData();
-					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
-
-					// Obavesti tabelu da su podaci izmenjeni
-					defaultTableModel.fireTableDataChanged();
-				}
+				// Obavesti tabelu da su podaci izmenjeni
+				defaultTableModel.fireTableDataChanged();
 
 			}
 
@@ -237,39 +227,66 @@ public class LekarPanel extends JFrame {
 		JButton btnNewButton = new JButton("Sortiraj uzlazno");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				Object[][] newData = getDataSortedAscending();
+				sortiranje = '1';
+				Object[][] newData = getData();
 				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
 				// Obavesti tabelu da su podaci izmenjeni
 				defaultTableModel.fireTableDataChanged();
-				sortiranje = '1';
 
 				//				JOptionPane.showMessageDialog(null, "Termini su sortirani po uzlaznom poretku", "Sortiranje",
 				//						JOptionPane.INFORMATION_MESSAGE);
 
 			}
 		});
-		btnNewButton.setBounds(476, 79, 144, 23);
+		btnNewButton.setBounds(476, 97, 144, 23);
 		contentPane.add(btnNewButton);
 
 		JButton btnSortirajSilazno = new JButton("Sortiraj silazno");
 		btnSortirajSilazno.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				Object[][] newData = getDataSortedDescending();
+				sortiranje = '2';
+				Object[][] newData = getData();
 				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
 				// Obavesti tabelu da su podaci izmenjeni
 				defaultTableModel.fireTableDataChanged();
-				sortiranje = '2';
 			}
 		});
-		btnSortirajSilazno.setBounds(476, 113, 144, 23);
+		btnSortirajSilazno.setBounds(476, 131, 144, 23);
 		contentPane.add(btnSortirajSilazno);
 
 		JLabel lblNewLabel_1 = new JLabel("Sortiranje po datumu:");
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(476, 57, 144, 14);
+		lblNewLabel_1.setBounds(476, 75, 144, 14);
 		contentPane.add(lblNewLabel_1);
+
+		JLabel lblNewLabel_1_1 = new JLabel("Filtriranje po statusu:");
+		lblNewLabel_1_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_1_1.setBounds(476, 165, 144, 14);
+		contentPane.add(lblNewLabel_1_1);
+
+		JComboBox<String> comboBox = new JComboBox<String>();
+		comboBox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				statusZaPrikazivanje = comboBox.getSelectedItem().toString();
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol);
+				defaultTableModel.fireTableDataChanged();
+			}
+		});
+		comboBox.setModel(
+				new DefaultComboBoxModel<String>(new String[] { "SLOBODAN", "ZAKAZAN", "OTKAZAN", "SVI STATUSI" }));
+		comboBox.setSelectedIndex(3);
+		comboBox.setBounds(476, 190, 144, 22);
+		contentPane.add(comboBox);
+
+		JLabel lblNewLabel_1_2 = new JLabel("Izvestaji:");
+		lblNewLabel_1_2.setVerticalAlignment(SwingConstants.TOP);
+		lblNewLabel_1_2.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNewLabel_1_2.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_1_2.setBounds(476, 51, 144, 23);
+		contentPane.add(lblNewLabel_1_2);
 
 	}
 
@@ -286,20 +303,27 @@ public class LekarPanel extends JFrame {
 	}
 
 	private static Object[][] getData() {
-		Object[][] data = new Object[getSizee()][3];
-		int i = 0; // Brojac
-		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+		if (sortiranje == '1') {
+			return getDataSortedAscending();
+		} else if (sortiranje == '2') {
+			return getDataSortedDescending();
+		} else {
+			Object[][] data = new Object[getSizee()][3];
+			int i = 0; // Brojac
+			for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
-			Termin termin = entry.getValue();
-			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
-				data[i][0] = termin.getId();
-				data[i][1] = termin.getDatum();
-				data[i][2] = termin.getStatus();
-				i++; // Povecava brojac
+				Termin termin = entry.getValue();
+				if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+					data[i][0] = termin.getId();
+					data[i][1] = termin.getDatum();
+					data[i][2] = termin.getStatus();
+					i++; // Povecava brojac
+				}
+
 			}
-
+			return data;
 		}
-		return data; // Vraca podatke
+
 	}
 
 	private static Object[][] getDataSortedAscending() {
