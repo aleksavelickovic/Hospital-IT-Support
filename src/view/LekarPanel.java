@@ -10,7 +10,6 @@ import java.awt.event.WindowFocusListener;
 import java.awt.event.WindowListener;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Locale;
@@ -21,12 +20,10 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import model.DomZdravlja;
-import model.Korisnik;
 import model.Status;
 import model.Termin;
 import javax.swing.JLabel;
@@ -38,7 +35,6 @@ import javax.swing.JComboBox;
 import javax.swing.DefaultComboBoxModel;
 import com.toedter.calendar.JMonthChooser;
 import com.toedter.calendar.JYearChooser;
-import com.toedter.calendar.JCalendar;
 import javax.swing.JSpinner;
 import com.toedter.calendar.JDayChooser;
 import javax.swing.SpinnerNumberModel;
@@ -61,7 +57,7 @@ public class LekarPanel extends JFrame {
 	private static JYearChooser yearChooserDo;
 	private static JSpinner spinnerSatiDo;
 	private static JSpinner spinnerMinutiDo;
-	public static ArrayList<Termin> listaTermina = getArray();
+	public static ArrayList<Termin> listaTermina;
 	private static char sortiranje = '0';
 	private static String statusZaPrikazivanje = "SVI STATUSI";
 	private static int kalendarAktivan = 0;
@@ -76,7 +72,8 @@ public class LekarPanel extends JFrame {
 		//		DomZdravlja.getZdravstvenikartoni().clear();
 		//		DomZdravlja.getZdravstvenikartonitermini().clear();
 		//		DomZdravlja.ucitaj();
-
+		//		ArrayList<Termin> listaTermina = getArray();
+		listaTermina = getArray();
 		LocalDateTime sada = LocalDateTime.now();
 
 		setTitle("Dom Zdravlja - Lekarski panel");
@@ -93,7 +90,7 @@ public class LekarPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 979, 652);
+		setBounds(100, 100, 934, 652);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -145,7 +142,7 @@ public class LekarPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel.setBounds(574, 583, 259, 14);
+		lblNewLabel.setBounds(525, 587, 259, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
@@ -164,7 +161,7 @@ public class LekarPanel extends JFrame {
 			}
 		});
 
-		btnLogout.setBounds(843, 579, 110, 23);
+		btnLogout.setBounds(794, 583, 110, 23);
 		contentPane.add(btnLogout);
 
 		JLabel lblNewLabel1 = new JLabel("Vasi termini");
@@ -499,7 +496,7 @@ public class LekarPanel extends JFrame {
 						}
 
 					}
-				} else {
+				} else if ((statusZaPrikazivanje.equals("SVI STATUSI") == true)) {
 					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
 						Termin termin = entry.getValue();
@@ -517,7 +514,7 @@ public class LekarPanel extends JFrame {
 				}
 
 				return data;
-			} else {
+			} else if (kalendarAktivan == 0) {
 				Object[][] data = new Object[getSizee()][3];
 				int i = 0; // Brojac
 				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
@@ -533,7 +530,7 @@ public class LekarPanel extends JFrame {
 						}
 
 					}
-				} else {
+				} else if (statusZaPrikazivanje.equals("SVI STATUSI") == true) {
 					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
 						Termin termin = entry.getValue();
@@ -550,6 +547,7 @@ public class LekarPanel extends JFrame {
 				return data;
 			}
 		}
+		return null;
 
 	}
 
@@ -576,7 +574,7 @@ public class LekarPanel extends JFrame {
 					}
 
 				}
-			} else {
+			} else if (statusZaPrikazivanje.equals("SVI STATUSI") == true) {
 				for (Termin termin : listaTermina) {
 					if (termin.getDatum().isAfter(napraviDatumOd()) && termin.getDatum().isBefore(napraviDatumDo())) {
 						data[i][0] = termin.getId();
@@ -603,7 +601,7 @@ public class LekarPanel extends JFrame {
 					}
 
 				}
-			} else {
+			} else if (statusZaPrikazivanje.equals("SVI STATUSI") == true) {
 				for (Termin termin : listaTermina) {
 
 					data[i][0] = termin.getId();
@@ -642,7 +640,7 @@ public class LekarPanel extends JFrame {
 					}
 
 				}
-			} else {
+			} else if (statusZaPrikazivanje.equals("SVI STATUSI") == true) {
 				for (Termin termin : listaTermina) {
 					if (termin.getDatum().isAfter(napraviDatumOd()) && termin.getDatum().isBefore(napraviDatumDo())) {
 						data[i][0] = termin.getId();
@@ -668,7 +666,7 @@ public class LekarPanel extends JFrame {
 					}
 
 				}
-			} else {
+			} else if (statusZaPrikazivanje.equals("SVI STATUSI") == true) {
 				for (Termin termin : listaTermina) {
 					data[i][0] = termin.getId();
 					data[i][1] = termin.getDatum();
