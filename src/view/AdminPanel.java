@@ -374,8 +374,13 @@ public class AdminPanel extends JFrame {
 		JButton btnIzmeniTermin = new JButton("Izmeni termin");
 		btnIzmeniTermin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				IzmenaTermina izmenaTermina = new IzmenaTermina();
-				izmenaTermina.setVisible(true);
+				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
+					JOptionPane.showMessageDialog(null, "Izaberite Termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else {
+					IzmenaTermina izmenaTermina = new IzmenaTermina();
+					izmenaTermina.setVisible(true);
+				}
+
 			}
 		});
 		btnIzmeniTermin.setBounds(780, 437, 131, 34);
@@ -407,8 +412,14 @@ public class AdminPanel extends JFrame {
 		JButton btnPrikaziListuTermina = new JButton("Prikazi listu termina");
 		btnPrikaziListuTermina.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				ListaTermina listaTermina = new ListaTermina();
-				listaTermina.setVisible(true);
+				if (selektovanZKarton == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite zdravstveni karton!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				} else {
+					ListaTermina listaTermina = new ListaTermina();
+					listaTermina.setVisible(true);
+				}
+
 			}
 		});
 		btnPrikaziListuTermina.setBounds(454, 437, 180, 34);
