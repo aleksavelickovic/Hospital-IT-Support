@@ -51,13 +51,13 @@ public class Login extends JFrame {
 	 * Create the frame.
 	 */
 	public Login() {
-		
+
 		DomZdravlja.getKorisnici().clear();
 		DomZdravlja.getTermini().clear();
 		DomZdravlja.getZdravstvenikartoni().clear();
 		DomZdravlja.getZdravstvenikartonitermini().clear();
 		DomZdravlja.ucitaj();
-		
+
 		setResizable(false);
 		setTitle("Prijava na sistem");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -128,7 +128,8 @@ public class Login extends JFrame {
 						LekarPanel lekarPanel = new LekarPanel();
 						lekarPanel.setVisible(true);
 					} else if (DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga().equals(Uloga.PACIJENT)) {
-						System.out.println("PACIJENT je logovan"); // TODO dodati prozore za pacijenta
+						PacijentPanel pacijentPanel = new PacijentPanel();
+						pacijentPanel.setVisible(true);
 					}
 
 				} else {
@@ -139,7 +140,7 @@ public class Login extends JFrame {
 		});
 		btnPrijava.setBounds(64, 160, 114, 39);
 		contentPane.add(btnPrijava);
-		
+
 		SwingUtilities.getRootPane(btnPrijava).setDefaultButton(btnPrijava); // Omogucava da se koristi enter za logovanje
 		//getRootPane vraca roditeljsku komponentu dugmeta za prijavu
 		btnOtkazi = new JButton("Otkazi");
