@@ -21,6 +21,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
@@ -40,6 +41,7 @@ import com.toedter.calendar.JYearChooser;
 import com.toedter.calendar.JCalendar;
 import javax.swing.JSpinner;
 import com.toedter.calendar.JDayChooser;
+import javax.swing.SpinnerNumberModel;
 
 public class LekarPanel extends JFrame {
 
@@ -49,9 +51,20 @@ public class LekarPanel extends JFrame {
 	private JScrollPane scrollPane;
 	private static JComboBox<String> comboBox;
 	private static Termin selektovanTermin;
+	private static JMonthChooser monthChooserOd;
+	private static JDayChooser dayChooserOd;
+	private static JYearChooser yearChooserOd;
+	private static JSpinner spinnerSatiOd;
+	private static JSpinner spinnerMinutiOd;
+	private static JMonthChooser monthChooserDo;
+	private static JDayChooser dayChooserDo;
+	private static JYearChooser yearChooserDo;
+	private static JSpinner spinnerSatiDo;
+	private static JSpinner spinnerMinutiDo;
 	public static ArrayList<Termin> listaTermina = getArray();
 	private static char sortiranje = '0';
 	private static String statusZaPrikazivanje = "SVI STATUSI";
+	private static int kalendarAktivan = 0;
 
 	/**
 	 * Create the frame.
@@ -63,6 +76,8 @@ public class LekarPanel extends JFrame {
 		//		DomZdravlja.getZdravstvenikartoni().clear();
 		//		DomZdravlja.getZdravstvenikartonitermini().clear();
 		//		DomZdravlja.ucitaj();
+
+		LocalDateTime sada = LocalDateTime.now();
 
 		setTitle("Dom Zdravlja - Lekarski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -294,116 +309,150 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_1_2.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_2.setBounds(476, 51, 198, 23);
 		contentPane.add(lblNewLabel_1_2);
-		
+
 		JLabel lblNewLabel_1_1_1 = new JLabel("Od:");
 		lblNewLabel_1_1_1.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblNewLabel_1_1_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_1_1.setBounds(476, 223, 198, 29);
 		contentPane.add(lblNewLabel_1_1_1);
-		
-		JMonthChooser monthChooserOd = new JMonthChooser();
+
+		monthChooserOd = new JMonthChooser();
 		monthChooserOd.setBounds(476, 263, 113, 20);
 		monthChooserOd.setLocale(new Locale("sr", "RS"));
 		contentPane.add(monthChooserOd);
-		
-		JYearChooser yearChooserOd = new JYearChooser();
+
+		yearChooserOd = new JYearChooser();
 		yearChooserOd.setBounds(599, 263, 75, 20);
 		yearChooserOd.setLocale(new Locale("sr", "RS"));
 		contentPane.add(yearChooserOd);
-		
+
 		JLabel lblNewLabel_2 = new JLabel("Sati:");
 		lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		lblNewLabel_2.setHorizontalAlignment(SwingConstants.LEFT);
 		lblNewLabel_2.setBounds(476, 460, 30, 14);
 		contentPane.add(lblNewLabel_2);
-		
-		JSpinner spinnerSatiOd = new JSpinner();
+
+		spinnerSatiOd = new JSpinner();
+		spinnerSatiOd.setModel(new SpinnerNumberModel(0, 0, 23, 1));
 		spinnerSatiOd.setBounds(516, 457, 59, 20);
+		spinnerSatiOd.setValue(sada.getHour());
 		contentPane.add(spinnerSatiOd);
-		
+
 		JLabel lblNewLabel_2_1 = new JLabel("Minuta:");
 		lblNewLabel_2_1.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		lblNewLabel_2_1.setHorizontalAlignment(SwingConstants.LEFT);
 		lblNewLabel_2_1.setBounds(575, 460, 45, 14);
 		contentPane.add(lblNewLabel_2_1);
-		
-		JSpinner spinnerMinutiOd = new JSpinner();
+
+		spinnerMinutiOd = new JSpinner();
+		spinnerMinutiOd.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 		spinnerMinutiOd.setBounds(615, 457, 59, 20);
+		spinnerMinutiOd.setValue(sada.getMinute());
 		contentPane.add(spinnerMinutiOd);
-		
+
 		JLabel lblNewLabel_1_1_1_1 = new JLabel("Do:");
 		lblNewLabel_1_1_1_1.setFont(new Font("Tahoma", Font.PLAIN, 15));
 		lblNewLabel_1_1_1_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_1_1_1.setBounds(706, 223, 198, 29);
 		contentPane.add(lblNewLabel_1_1_1_1);
-		
-		JMonthChooser monthChooserDo = new JMonthChooser();
+
+		monthChooserDo = new JMonthChooser();
 		monthChooserDo.setBounds(706, 263, 113, 20);
 		monthChooserDo.setLocale(new Locale("sr", "RS"));
 		contentPane.add(monthChooserDo);
-		
+
 		JLabel lblNewLabel_2_2 = new JLabel("Sati:");
 		lblNewLabel_2_2.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		lblNewLabel_2_2.setHorizontalAlignment(SwingConstants.LEFT);
 		lblNewLabel_2_2.setBounds(706, 460, 30, 14);
 		contentPane.add(lblNewLabel_2_2);
-		
-		JSpinner spinnerSatiDo = new JSpinner();
+
+		spinnerSatiDo = new JSpinner();
+		spinnerSatiDo.setModel(new SpinnerNumberModel(0, 0, 23, 1));
 		spinnerSatiDo.setBounds(746, 457, 59, 20);
+		spinnerSatiDo.setValue(sada.getHour());
 		contentPane.add(spinnerSatiDo);
-		
+
 		JLabel lblNewLabel_2_1_1 = new JLabel("Minuta:");
 		lblNewLabel_2_1_1.setFont(new Font("Tahoma", Font.PLAIN, 10));
 		lblNewLabel_2_1_1.setHorizontalAlignment(SwingConstants.LEFT);
 		lblNewLabel_2_1_1.setBounds(805, 460, 45, 14);
 		contentPane.add(lblNewLabel_2_1_1);
-		
-		JSpinner spinnerMinutiDo = new JSpinner();
+
+		spinnerMinutiDo = new JSpinner();
+		spinnerMinutiDo.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 		spinnerMinutiDo.setBounds(845, 457, 59, 20);
+		spinnerMinutiDo.setValue(sada.getMinute());
 		contentPane.add(spinnerMinutiDo);
-		
+
 		JButton btnPrikaziIzvestajeU = new JButton("Prikazi izvestaj o terminima u datom periodu");
+		btnPrikaziIzvestajeU.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				kalendarAktivan = 1;
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol);
+				defaultTableModel.fireTableDataChanged();
+			}
+		});
 		btnPrikaziIzvestajeU.setBounds(540, 488, 324, 41);
 		contentPane.add(btnPrikaziIzvestajeU);
-		
+
 		JButton btnResetujIzborPerioda = new JButton("Resetuj izbor perioda");
+		btnResetujIzborPerioda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				kalendarAktivan = 0;
+				Object[][] newData = getData();
+				defaultTableModel.setDataVector(newData, testCol);
+				defaultTableModel.fireTableDataChanged();
+				monthChooserOd.setMonth(sada.getMonthValue() - 1);
+				dayChooserOd.setDay(sada.getDayOfMonth());
+				yearChooserOd.setYear(sada.getYear());
+				spinnerSatiOd.setValue(sada.getHour());
+				spinnerMinutiOd.setValue(sada.getMinute());
+				monthChooserDo.setMonth(sada.getMonthValue() - 1);
+				dayChooserDo.setDay(sada.getDayOfMonth());
+				yearChooserDo.setYear(sada.getYear());
+				spinnerSatiDo.setValue(sada.getHour());
+				spinnerMinutiDo.setValue(sada.getMinute());
+			}
+		});
 		btnResetujIzborPerioda.setBounds(540, 531, 324, 41);
 		contentPane.add(btnResetujIzborPerioda);
-		
-		JDayChooser dayChooserOd = new JDayChooser();
+
+		dayChooserOd = new JDayChooser();
 		dayChooserOd.setBounds(476, 294, 198, 155);
 		dayChooserOd.setLocale(new Locale("sr", "RS"));
 		contentPane.add(dayChooserOd);
-		
-		JDayChooser dayChooserDo = new JDayChooser();
+
+		dayChooserDo = new JDayChooser();
 		dayChooserDo.setBounds(706, 294, 198, 155);
 		dayChooserDo.setLocale(new Locale("sr", "RS"));
 		contentPane.add(dayChooserDo);
-		
-		JYearChooser yearChooserDo = new JYearChooser();
+
+		yearChooserDo = new JYearChooser();
 		yearChooserDo.setBounds(829, 263, 75, 20);
 		yearChooserDo.setLocale(new Locale("sr", "RS"));
 		contentPane.add(yearChooserDo);
-		
+
 		JLabel lblNewLabel_1_2_1 = new JLabel("Trenutni datum:");
 		lblNewLabel_1_2_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_2_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1_2_1.setBounds(706, 50, 198, 39);
 		contentPane.add(lblNewLabel_1_2_1);
-		
+
 		JLabel lblNewLabel_1_2_1_1 = new JLabel("Trenutno vreme:");
 		lblNewLabel_1_2_1_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_2_1_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1_2_1_1.setBounds(706, 135, 198, 44);
 		contentPane.add(lblNewLabel_1_2_1_1);
-		
+
 		JLabel lblNewLabel_1_2_1_2 = new JLabel(LocalDateTime.now().toString().substring(0, 10));
 		lblNewLabel_1_2_1_2.setVerticalAlignment(SwingConstants.TOP);
 		lblNewLabel_1_2_1_2.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_2_1_2.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1_2_1_2.setBounds(706, 97, 198, 23);
 		contentPane.add(lblNewLabel_1_2_1_2);
-		
+
 		JLabel lblNewLabel_1_2_1_2_1 = new JLabel(LocalDateTime.now().toString().substring(11, 16));
 		lblNewLabel_1_2_1_2_1.setVerticalAlignment(SwingConstants.TOP);
 		lblNewLabel_1_2_1_2_1.setHorizontalAlignment(SwingConstants.CENTER);
@@ -431,36 +480,75 @@ public class LekarPanel extends JFrame {
 		} else if (sortiranje == '2') {
 			return getDataSortedDescending();
 		} else {
-			Object[][] data = new Object[getSizee()][3];
-			int i = 0; // Brojac
-			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
-				for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+			if (kalendarAktivan == 1) {
+				Object[][] data = new Object[getSizee()][3];
+				int i = 0; // Brojac
+				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
-					Termin termin = entry.getValue();
-					if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()
-							&& termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
-						data[i][0] = termin.getId();
-						data[i][1] = termin.getDatum();
-						data[i][2] = termin.getStatus();
-						i++; // Povecava brojac
+						Termin termin = entry.getValue();
+						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()
+								&& termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+							if (termin.getDatum().isAfter(napraviDatumOd())
+									&& termin.getDatum().isBefore(napraviDatumDo())) {
+								data[i][0] = termin.getId();
+								data[i][1] = termin.getDatum();
+								data[i][2] = termin.getStatus();
+								i++;
+							}
+						}
+
 					}
+				} else {
+					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
+						Termin termin = entry.getValue();
+						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+							if (termin.getDatum().isAfter(napraviDatumOd())
+									&& termin.getDatum().isBefore(napraviDatumDo())) {
+								data[i][0] = termin.getId();
+								data[i][1] = termin.getDatum();
+								data[i][2] = termin.getStatus();
+								i++;
+							}
+						}
+
+					}
 				}
+
+				return data;
 			} else {
-				for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+				Object[][] data = new Object[getSizee()][3];
+				int i = 0; // Brojac
+				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
-					Termin termin = entry.getValue();
-					if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
-						data[i][0] = termin.getId();
-						data[i][1] = termin.getDatum();
-						data[i][2] = termin.getStatus();
-						i++; // Povecava brojac
+						Termin termin = entry.getValue();
+						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()
+								&& termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+							data[i][0] = termin.getId();
+							data[i][1] = termin.getDatum();
+							data[i][2] = termin.getStatus();
+							i++; // Povecava brojac
+						}
+
 					}
+				} else {
+					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
+						Termin termin = entry.getValue();
+						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+							data[i][0] = termin.getId();
+							data[i][1] = termin.getDatum();
+							data[i][2] = termin.getStatus();
+							i++; // Povecava brojac
+						}
+
+					}
 				}
-			}
 
-			return data;
+				return data;
+			}
 		}
 
 	}
@@ -472,28 +560,62 @@ public class LekarPanel extends JFrame {
 				return t1.getDatum().compareTo(t2.getDatum());
 			}
 		});
-		Object[][] data = new Object[getSizee()][3];
-		int i = 0; // Brojac
-		if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
-			for (Termin termin : listaTermina) {
-				if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+		if (kalendarAktivan == 1) {
+			Object[][] data = new Object[getSizee()][3];
+			int i = 0; // Brojac
+			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+				for (Termin termin : listaTermina) {
+					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+						if (termin.getDatum().isAfter(napraviDatumOd())
+								&& termin.getDatum().isBefore(napraviDatumDo())) {
+							data[i][0] = termin.getId();
+							data[i][1] = termin.getDatum();
+							data[i][2] = termin.getStatus();
+							i++;
+						}
+					}
+
+				}
+			} else {
+				for (Termin termin : listaTermina) {
+					if (termin.getDatum().isAfter(napraviDatumOd()) && termin.getDatum().isBefore(napraviDatumDo())) {
+						data[i][0] = termin.getId();
+						data[i][1] = termin.getDatum();
+						data[i][2] = termin.getStatus();
+						i++;
+					}
+
+				}
+			}
+			return data;
+		} else {
+			Object[][] data = new Object[getSizee()][3];
+			int i = 0; // Brojac
+			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+				for (Termin termin : listaTermina) {
+					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+
+						data[i][0] = termin.getId();
+						data[i][1] = termin.getDatum();
+						data[i][2] = termin.getStatus();
+						i++;
+
+					}
+
+				}
+			} else {
+				for (Termin termin : listaTermina) {
+
 					data[i][0] = termin.getId();
 					data[i][1] = termin.getDatum();
 					data[i][2] = termin.getStatus();
 					i++;
+
 				}
-
 			}
-		} else {
-			for (Termin termin : listaTermina) {
-				data[i][0] = termin.getId();
-				data[i][1] = termin.getDatum();
-				data[i][2] = termin.getStatus();
-				i++;
-
-			}
+			return data;
 		}
-		return data; // Vraca podatke
+
 	}
 
 	private static Object[][] getDataSortedDescending() {
@@ -503,29 +625,61 @@ public class LekarPanel extends JFrame {
 				return t2.getDatum().compareTo(t1.getDatum());
 			}
 		});
-		Object[][] data = new Object[getSizee()][3];
-		int i = 0;
-		if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
-			for (Termin termin : listaTermina) {
-				if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+		if (kalendarAktivan == 1) {
+			Object[][] data = new Object[getSizee()][3];
+			int i = 0;
+			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+				for (Termin termin : listaTermina) {
+					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+						if (termin.getDatum().isAfter(napraviDatumOd())
+								&& termin.getDatum().isBefore(napraviDatumDo())) {
+							data[i][0] = termin.getId();
+							data[i][1] = termin.getDatum();
+							data[i][2] = termin.getStatus();
+							i++;
+						}
+
+					}
+
+				}
+			} else {
+				for (Termin termin : listaTermina) {
+					if (termin.getDatum().isAfter(napraviDatumOd()) && termin.getDatum().isBefore(napraviDatumDo())) {
+						data[i][0] = termin.getId();
+						data[i][1] = termin.getDatum();
+						data[i][2] = termin.getStatus();
+						i++;
+					}
+
+				}
+			}
+
+			return data; // Vraca podatke
+		} else {
+			Object[][] data = new Object[getSizee()][3];
+			int i = 0;
+			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+				for (Termin termin : listaTermina) {
+					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
+						data[i][0] = termin.getId();
+						data[i][1] = termin.getDatum();
+						data[i][2] = termin.getStatus();
+						i++;
+					}
+
+				}
+			} else {
+				for (Termin termin : listaTermina) {
 					data[i][0] = termin.getId();
 					data[i][1] = termin.getDatum();
 					data[i][2] = termin.getStatus();
 					i++;
+
 				}
-
 			}
-		} else {
-			for (Termin termin : listaTermina) {
-				data[i][0] = termin.getId();
-				data[i][1] = termin.getDatum();
-				data[i][2] = termin.getStatus();
-				i++;
 
-			}
+			return data;
 		}
-
-		return data; // Vraca podatke
 	}
 
 	private static ArrayList<Termin> getArray() {
@@ -537,6 +691,50 @@ public class LekarPanel extends JFrame {
 			}
 		}
 		return listaDatuma;
+	}
+
+	private static LocalDateTime napraviDatumOd() {
+		int godina = yearChooserOd.getYear();
+		String mesec = "" + Integer.parseInt(String.valueOf(monthChooserOd.getMonth() + 1));
+		String dan = "" + dayChooserOd.getDay();
+		String sat = "" + spinnerSatiOd.getValue();
+		String minut = "" + spinnerMinutiOd.getValue();
+		if (monthChooserOd.getMonth() + 1 < 10) {
+			mesec = "0" + mesec;
+		}
+		if (dayChooserOd.getDay() < 10) {
+			dan = "0" + dan;
+		}
+		if (Integer.parseInt(spinnerSatiOd.getValue().toString()) < 10) {
+			sat = "0" + sat;
+		}
+		if (Integer.parseInt(spinnerMinutiOd.getValue().toString()) < 10) {
+			minut = "0" + minut;
+		}
+		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut;
+		return LocalDateTime.parse(datum);
+	}
+
+	private static LocalDateTime napraviDatumDo() {
+		int godina = yearChooserDo.getYear();
+		String mesec = "" + Integer.parseInt(String.valueOf(monthChooserDo.getMonth() + 1));
+		String dan = "" + dayChooserDo.getDay();
+		String sat = "" + spinnerSatiDo.getValue();
+		String minut = "" + spinnerMinutiDo.getValue();
+		if (monthChooserDo.getMonth() + 1 < 10) {
+			mesec = "0" + mesec;
+		}
+		if (dayChooserDo.getDay() < 10) {
+			dan = "0" + dan;
+		}
+		if (Integer.parseInt(spinnerSatiDo.getValue().toString()) < 10) {
+			sat = "0" + sat;
+		}
+		if (Integer.parseInt(spinnerMinutiDo.getValue().toString()) < 10) {
+			minut = "0" + minut;
+		}
+		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut;
+		return LocalDateTime.parse(datum);
 	}
 
 	public static Termin getSelektovanTermin() {
