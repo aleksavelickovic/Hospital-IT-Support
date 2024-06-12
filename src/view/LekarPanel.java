@@ -458,7 +458,7 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_1_2_1.setBounds(706, 50, 198, 39);
 		contentPane.add(lblNewLabel_1_2_1);
 
-		JLabel lblNewLabel_1_2_1_1 = new JLabel("Trenutno vreme:");
+		JLabel lblNewLabel_1_2_1_1 = new JLabel("Vreme logovanja:");
 		lblNewLabel_1_2_1_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1_2_1_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1_2_1_1.setBounds(706, 135, 198, 44);
