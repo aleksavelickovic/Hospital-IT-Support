@@ -153,6 +153,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(),
 							(Lekar) DomZdravlja.getTrenutnoUlogovanKorisnik(), Status.SLOBODAN, textArea.getText());
 					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
+					LekarPanel.listaTermina.add(noviTermin);
 					DomZdravlja.sacuvaj();
 					dispose();
 				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN") == false) {
@@ -161,6 +162,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
 					DomZdravlja.getZdravstvenikartonitermini().add(dobaviPacijenta().getZdravstveniKarton().getId()
 							+ "|" + Integer.parseInt(String.valueOf(poslednjiIdTermini + 1)));
+					LekarPanel.listaTermina.add(noviTermin);
 					DomZdravlja.sacuvaj();
 					dispose();
 				}

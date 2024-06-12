@@ -9,6 +9,10 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.awt.event.WindowListener;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Map;
 
 import javax.swing.JButton;
@@ -36,6 +40,8 @@ public class LekarPanel extends JFrame {
 	private JTable tabelaTermini;
 	private JScrollPane scrollPane;
 	private static Termin selektovanTermin;
+	public static ArrayList<Termin> listaTermina = getArray();
+	private static char sortiranje = '0';
 
 	/**
 	 * Create the frame.
@@ -92,11 +98,25 @@ public class LekarPanel extends JFrame {
 
 		addWindowFocusListener(new WindowFocusListener() {
 			public void windowGainedFocus(WindowEvent e) {
-				Object[][] newData = getData();
-				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+				if (sortiranje == '1') {
+					Object[][] newData = getDataSortedAscending();
+					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
-				// Obavesti tabelu da su podaci izmenjeni
-				defaultTableModel.fireTableDataChanged();
+					// Obavesti tabelu da su podaci izmenjeni
+					defaultTableModel.fireTableDataChanged();
+				} else if (sortiranje == '2') {
+					Object[][] newData = getDataSortedDescending();
+					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+
+					// Obavesti tabelu da su podaci izmenjeni
+					defaultTableModel.fireTableDataChanged();
+				} else {
+					Object[][] newData = getData();
+					defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+
+					// Obavesti tabelu da su podaci izmenjeni
+					defaultTableModel.fireTableDataChanged();
+				}
 
 			}
 
@@ -213,15 +233,39 @@ public class LekarPanel extends JFrame {
 		});
 		btnIzmeniTermin.setBounds(245, 531, 221, 41);
 		contentPane.add(btnIzmeniTermin);
-		
+
 		JButton btnNewButton = new JButton("Sortiraj uzlazno");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Object[][] newData = getDataSortedAscending();
+				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+
+				// Obavesti tabelu da su podaci izmenjeni
+				defaultTableModel.fireTableDataChanged();
+				sortiranje = '1';
+
+				//				JOptionPane.showMessageDialog(null, "Termini su sortirani po uzlaznom poretku", "Sortiranje",
+				//						JOptionPane.INFORMATION_MESSAGE);
+
+			}
+		});
 		btnNewButton.setBounds(476, 79, 144, 23);
 		contentPane.add(btnNewButton);
-		
+
 		JButton btnSortirajSilazno = new JButton("Sortiraj silazno");
+		btnSortirajSilazno.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Object[][] newData = getDataSortedDescending();
+				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
+
+				// Obavesti tabelu da su podaci izmenjeni
+				defaultTableModel.fireTableDataChanged();
+				sortiranje = '2';
+			}
+		});
 		btnSortirajSilazno.setBounds(476, 113, 144, 23);
 		contentPane.add(btnSortirajSilazno);
-		
+
 		JLabel lblNewLabel_1 = new JLabel("Sortiranje po datumu:");
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1.setBounds(476, 57, 144, 14);
@@ -256,6 +300,63 @@ public class LekarPanel extends JFrame {
 
 		}
 		return data; // Vraca podatke
+	}
+
+	private static Object[][] getDataSortedAscending() {
+		Collections.sort(listaTermina, new Comparator<Termin>() {
+			@Override
+			public int compare(Termin t1, Termin t2) {
+				return t1.getDatum().compareTo(t2.getDatum());
+			}
+		});
+		Object[][] data = new Object[getSizee()][3];
+		int i = 0; // Brojac
+		for (Termin termin : listaTermina) {
+
+			//			Termin termin = entry.getValue();
+			//			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+			data[i][0] = termin.getId();
+			data[i][1] = termin.getDatum();
+			data[i][2] = termin.getStatus();
+			i++; // Povecava brojac
+			//			}
+
+		}
+		return data; // Vraca podatke
+	}
+
+	private static Object[][] getDataSortedDescending() {
+		Collections.sort(listaTermina, new Comparator<Termin>() {
+			@Override
+			public int compare(Termin t1, Termin t2) {
+				return t2.getDatum().compareTo(t1.getDatum());
+			}
+		});
+		Object[][] data = new Object[getSizee()][3];
+		int i = 0; // Brojac
+		for (Termin termin : listaTermina) {
+
+			//			Termin termin = entry.getValue();
+			//			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+			data[i][0] = termin.getId();
+			data[i][1] = termin.getDatum();
+			data[i][2] = termin.getStatus();
+			i++; // Povecava brojac
+			//			}
+
+		}
+		return data; // Vraca podatke
+	}
+
+	private static ArrayList<Termin> getArray() {
+		ArrayList<Termin> listaDatuma = new ArrayList<Termin>();
+		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
+			Termin termin = entry.getValue();
+			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+				listaDatuma.add(termin);
+			}
+		}
+		return listaDatuma;
 	}
 
 	public static Termin getSelektovanTermin() {
