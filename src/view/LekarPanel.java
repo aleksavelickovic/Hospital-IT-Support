@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -24,8 +25,12 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import model.DomZdravlja;
+import model.Korisnik;
+import model.Pacijent;
 import model.Status;
 import model.Termin;
+import model.Uloga;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -46,6 +51,7 @@ public class LekarPanel extends JFrame {
 	private JTable tabelaTermini;
 	private JScrollPane scrollPane;
 	private static JComboBox<String> comboBox;
+	private static JComboBox<String> comboBoxPacijenti;
 	private static Termin selektovanTermin;
 	private static JMonthChooser monthChooserOd;
 	private static JDayChooser dayChooserOd;
@@ -76,6 +82,13 @@ public class LekarPanel extends JFrame {
 		listaTermina = getArray();
 		LocalDateTime sada = LocalDateTime.now();
 
+		List<String> pacijenti = new ArrayList<String>();
+		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
+			if (korisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
+				pacijenti.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime());
+			}
+		}
+
 		setTitle("Dom Zdravlja - Lekarski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener((WindowListener) new WindowAdapter() {
@@ -90,7 +103,7 @@ public class LekarPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 934, 652);
+		setBounds(100, 100, 934, 663);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -142,7 +155,7 @@ public class LekarPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel.setBounds(525, 587, 259, 14);
+		lblNewLabel.setBounds(525, 596, 259, 14);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
@@ -161,7 +174,7 @@ public class LekarPanel extends JFrame {
 			}
 		});
 
-		btnLogout.setBounds(794, 583, 110, 23);
+		btnLogout.setBounds(794, 592, 110, 23);
 		contentPane.add(btnLogout);
 
 		JLabel lblNewLabel1 = new JLabel("Vasi termini");
@@ -177,16 +190,21 @@ public class LekarPanel extends JFrame {
 				dodavanjeTerminaLekar.setVisible(true);
 			}
 		});
-		btnNapraviTermin.setBounds(10, 531, 225, 41);
+		btnNapraviTermin.setBounds(10, 574, 456, 41);
 		contentPane.add(btnNapraviTermin);
 
-		JButton btnZakazi = new JButton("Zakazi");
+		JButton btnZakazi = new JButton("Zakazi za pacijenta:");
 		btnZakazi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanTermin == null) {
 					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
 				} else if (selektovanTermin.getStatus() == Status.SLOBODAN
 						&& selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
+					//TODO zakazi za pacijenta
+					DomZdravlja.getZdravstvenikartonitermini()
+							.add(((Pacijent) DomZdravlja.getKorisnici().get(
+									Integer.parseInt(comboBoxPacijenti.getSelectedItem().toString().split(" ")[0])))
+									.getZdravstveniKarton().getId() + "|" + selektovanTermin.getId());
 					selektovanTermin.setStatus(Status.ZAKAZAN);
 					DomZdravlja.sacuvaj();
 					Object[][] newData = getData();
@@ -234,6 +252,9 @@ public class LekarPanel extends JFrame {
 				} else if (selektovanTermin.getDatum().isBefore(LocalDateTime.now())) {
 					JOptionPane.showMessageDialog(null, "Moguce je izmeniti samo termin ciji datum nije prosao!",
 							"Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanTermin.getStatus() != Status.SLOBODAN) {
+					JOptionPane.showMessageDialog(null, "Moguce je izmeniti samo slobodan termin!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
 				} else {
 					IzmenaTerminaLekar izmenaTerminaLekar = new IzmenaTerminaLekar();
 					izmenaTerminaLekar.setVisible(true);
@@ -456,6 +477,10 @@ public class LekarPanel extends JFrame {
 		lblNewLabel_1_2_1_2_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1_2_1_2_1.setBounds(706, 190, 198, 23);
 		contentPane.add(lblNewLabel_1_2_1_2_1);
+
+		comboBoxPacijenti = new JComboBox<String>(new DefaultComboBoxModel<>(pacijenti.toArray(new String[0])));
+		comboBoxPacijenti.setBounds(10, 531, 225, 41);
+		contentPane.add(comboBoxPacijenti);
 
 	}
 
