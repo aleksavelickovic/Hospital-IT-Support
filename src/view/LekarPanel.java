@@ -706,14 +706,14 @@ public class LekarPanel extends JFrame {
 	}
 
 	private static ArrayList<Termin> getArray() {
-		ArrayList<Termin> listaDatuma = new ArrayList<Termin>();
+		ArrayList<Termin> listaTermina = new ArrayList<Termin>();
 		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 			Termin termin = entry.getValue();
 			if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
-				listaDatuma.add(termin);
+				listaTermina.add(termin);
 			}
 		}
-		return listaDatuma;
+		return listaTermina;
 	}
 
 	private static LocalDateTime napraviDatumOd() {
