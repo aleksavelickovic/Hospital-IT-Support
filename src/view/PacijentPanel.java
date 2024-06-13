@@ -3,6 +3,7 @@ package view;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 import javax.swing.JFrame;
@@ -14,6 +15,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import model.DomZdravlja;
+import model.Pacijent;
 import model.Status;
 import model.Termin;
 
@@ -29,6 +31,8 @@ import com.toedter.calendar.JDayChooser;
 import com.toedter.calendar.JMonthChooser;
 import com.toedter.calendar.JYearChooser;
 import javax.swing.JTree;
+import java.awt.Component;
+import javax.swing.table.TableModel;
 
 public class PacijentPanel extends JFrame {
 
@@ -37,6 +41,10 @@ public class PacijentPanel extends JFrame {
 	private JTable tabelaSlobodniTermini;
 	private JScrollPane scrollPaneSlobodniTermini;
 	private static Termin selektovanSlobodanTermin = null;
+	private JTable tabelaLicniTermini;
+	private JScrollPane scrollPaneLicniTermini;
+	private static Termin selektovanLicniTermin = null;
+
 	private JLabel lblSlobodniTermini;
 
 	/**
@@ -61,7 +69,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 1166, 603);
+		setBounds(100, 100, 1166, 569);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -73,7 +81,7 @@ public class PacijentPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " - "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(726, 534, 282, 14);
+		lblNewLabel.setBounds(729, 500, 282, 14);
 		contentPane.add(lblNewLabel);
 
 		JButton btnLogout = new JButton("Izlogujte se");
@@ -90,7 +98,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		btnLogout.setBounds(1018, 530, 122, 23);
+		btnLogout.setBounds(1021, 496, 122, 23);
 		contentPane.add(btnLogout);
 
 		String[] ColTermini = new String[] { "ID", "Lekar", "Datum", "Opis terapije" }; // Redovi tabele Termini
@@ -104,7 +112,7 @@ public class PacijentPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneSlobodniTermini = new JScrollPane(tabelaSlobodniTermini);
 
-		scrollPaneSlobodniTermini.setBounds(513, 58, 438, 386);
+		scrollPaneSlobodniTermini.setBounds(491, 58, 460, 386);
 
 		tabelaSlobodniTermini.addMouseListener(new MouseAdapter() {
 			@Override
@@ -117,37 +125,90 @@ public class PacijentPanel extends JFrame {
 		});
 		contentPane.add(scrollPaneSlobodniTermini);
 
+		String[] ColLicniTermini = new String[] { "ID", "Lekar", "Datum", "Opis terapije", "Status" }; // Redovi tabele Termini
+		Object[][] dataLicniTermini = getDataLicniTermini();
+		DefaultTableModel defaultTableModelLicniTermini = new DefaultTableModel(dataLicniTermini, ColLicniTermini); // TableModel inicijalizuje podatke tabele
+
+		tabelaLicniTermini = new JTable(defaultTableModelLicniTermini); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
+		tabelaLicniTermini.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		//		table.setModel(defaultTableModel);
+
+		//		table.setBackground(new Color(0, 0, 0));
+		scrollPaneLicniTermini = new JScrollPane(tabelaLicniTermini);
+
+		scrollPaneLicniTermini.setBounds(10, 58, 460, 386);
+
+		tabelaLicniTermini.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				selektovanLicniTermin = DomZdravlja.getTermini()
+						.get(tabelaLicniTermini.getValueAt(tabelaLicniTermini.getSelectedRow(), 0)); // Setuje selektovanTermin na Termin sa onim ID-jem koji je u koloni na koju je kliknuto
+				System.out.println(selektovanLicniTermin); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
+
+			}
+		});
+		contentPane.add(scrollPaneLicniTermini);
+
 		lblSlobodniTermini = new JLabel("Slobodni temini");
 		lblSlobodniTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
 		lblSlobodniTermini.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSlobodniTermini.setBounds(513, 11, 438, 36);
+		lblSlobodniTermini.setBounds(491, 11, 460, 36);
 		contentPane.add(lblSlobodniTermini);
-		
+
 		JDayChooser dayChooser = new JDayChooser();
 		dayChooser.setBounds(961, 176, 182, 133);
 		contentPane.add(dayChooser);
-		
+
 		JMonthChooser monthChooser = new JMonthChooser();
 		monthChooser.setBounds(961, 145, 124, 20);
 		contentPane.add(monthChooser);
-		
+
 		JYearChooser yearChooser = new JYearChooser();
 		yearChooser.setBounds(1095, 145, 48, 20);
 		contentPane.add(yearChooser);
-		
+
 		JLabel lblNewLabel_1 = new JLabel("Prikazi termine za dan:");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_1.setBounds(961, 109, 182, 25);
 		contentPane.add(lblNewLabel_1);
-		
+
 		JButton btnNewButton = new JButton("Prikazi");
 		btnNewButton.setBounds(971, 320, 169, 46);
 		contentPane.add(btnNewButton);
-		
+
 		JButton btnNewButton_1 = new JButton("Zakazi termin");
 		btnNewButton_1.setBounds(612, 455, 251, 36);
 		contentPane.add(btnNewButton_1);
+
+		JLabel lblVasiTemini = new JLabel("Vasi temini");
+		lblVasiTemini.setHorizontalAlignment(SwingConstants.CENTER);
+		lblVasiTemini.setFont(new Font("Tahoma", Font.BOLD, 25));
+		lblVasiTemini.setBounds(10, 11, 460, 36);
+		contentPane.add(lblVasiTemini);
+
+		JButton btnNewButton_1_1 = new JButton("Otkazi termin");
+		btnNewButton_1_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (selektovanLicniTermin == null) {
+					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
+				} else if (selektovanLicniTermin.getStatus() == Status.ZAKAZAN
+						&& selektovanLicniTermin.getDatum().isAfter(LocalDateTime.now())) {
+					selektovanLicniTermin.setStatus(Status.OTKAZAN);
+					DomZdravlja.sacuvaj();
+					Object[][] newData = getDataLicniTermini();
+					defaultTableModelLicniTermini.setDataVector(newData, ColLicniTermini);
+					defaultTableModelLicniTermini.fireTableDataChanged();
+				} else {
+					JOptionPane.showMessageDialog(null,
+							"Moguce je otkazati samo zakazan termin ciji datum nije prosao!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+
+				}
+			}
+		});
+		btnNewButton_1_1.setBounds(110, 455, 251, 36);
+		contentPane.add(btnNewButton_1_1);
 	}
 
 	//TODO funkcije
@@ -170,6 +231,28 @@ public class PacijentPanel extends JFrame {
 		return data;
 	}
 
+	private static Object[][] getDataLicniTermini() {
+		Object[][] data = new Object[(int) ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
+				.getIdjeviTermina().size()][5];
+		int i = 0;
+		for (int id : ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
+				.getIdjeviTermina()) {
+			Termin termin = DomZdravlja.getTermini().get(id);
+			//			if (termin.getStatus() == Status.SLOBODAN) {
+			data[i][0] = termin.getId();
+			data[i][1] = termin.getLekar().getIme() + " " + termin.getLekar().getPrezime() + " (ID: "
+					+ termin.getLekar().getId() + ")";
+			data[i][2] = termin.getDatum().toString();
+			data[i][3] = termin.getOpis();
+			data[i][4] = termin.getStatus();
+			i++;
+			//			}
+
+		}
+
+		return data;
+	}
+
 	private static int brojSlobodnihTermina() {
 		int broj = 0;
 		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
@@ -180,4 +263,14 @@ public class PacijentPanel extends JFrame {
 		}
 		return broj;
 	}
+
+	//	private static int brojLicnihTermina() {
+	//		int broj = 0;
+	//		for (int id : () {
+	//
+	//			broj++;
+	//
+	//		}
+	//		return broj;
+	//	}
 }
