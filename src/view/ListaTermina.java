@@ -87,7 +87,8 @@ public class ListaTermina extends JDialog {
 		scrollPane = new JScrollPane(tabelaTermini);
 
 		scrollPane.setBounds(10, 11, 478, 396);
-
+		
+		tabelaTermini.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPane);
 
 		btnIzbacivanje = new JButton("Izbaci termin iz kartona");

@@ -115,6 +115,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
+		tabelaKorisnici.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPaneKorisnici);
 
 		// TABELA ZA ZDRAVSTVENE KARTONE
@@ -141,7 +142,8 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-
+		
+		tabelaZKartoni.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPaneZKartoni);
 
 		// TABELA ZA TERMINE
@@ -168,7 +170,8 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-
+		
+		tabelaTermini.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPaneTermini);
 
 		// AZURIRA TABELE NAKON BILO KOJE IZMENE

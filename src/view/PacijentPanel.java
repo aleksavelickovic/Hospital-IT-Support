@@ -97,7 +97,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 1450, 569);
+		setBounds(100, 100, 1450, 569); // NE POVECAVAJ VISE SIRINU
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -109,7 +109,7 @@ public class PacijentPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " - "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(1013, 513, 282, 14);
+		lblNewLabel.setBounds(1013, 506, 282, 14);
 		contentPane.add(lblNewLabel);
 
 		JButton btnLogout = new JButton("Izlogujte se");
@@ -126,7 +126,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		btnLogout.setBounds(1305, 509, 122, 23);
+		btnLogout.setBounds(1305, 502, 122, 23);
 		contentPane.add(btnLogout);
 
 		String[] ColTermini = new String[] { "ID", "Lekar", "Datum", "Opis terapije" }; // Redovi tabele Termini
