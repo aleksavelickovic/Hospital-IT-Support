@@ -42,6 +42,10 @@ import java.awt.Font;
 import com.toedter.calendar.JDayChooser;
 import com.toedter.calendar.JMonthChooser;
 import com.toedter.calendar.JYearChooser;
+import javax.swing.JComboBox;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.DefaultComboBoxModel;
 
 public class PacijentPanel extends JFrame {
 
@@ -63,6 +67,10 @@ public class PacijentPanel extends JFrame {
 	private JLabel lblSlobodniTermini;
 	private JLabel lblNewLabel_2;
 	private JButton btnNewButton_3;
+	private JLabel lblNewLabel_3;
+	private JLabel lblNewLabel_4;
+	private JLabel lblNewLabel_4_2;
+	private JTextField textField;
 
 	/**
 	 * Launch the application.
@@ -348,14 +356,82 @@ public class PacijentPanel extends JFrame {
 				//				defaultTableModelLicniTermini.fireTableDataChanged();
 
 				dispose(); // TODO ovo radi, jos nisam siguran da li je bug-free.
-				@SuppressWarnings("unused")
 				Login login = new Login();
+				login.dispose();
 				PacijentPanel pacijentPanel = new PacijentPanel();
 				pacijentPanel.setVisible(true);
 			}
 		});
 		btnNewButton_3.setBounds(764, 462, 120, 23);
 		contentPane.add(btnNewButton_3);
+		
+		lblNewLabel_3 = new JLabel("Filtriranje");
+		lblNewLabel_3.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_3.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblNewLabel_3.setBounds(10, 58, 182, 23);
+		contentPane.add(lblNewLabel_3);
+		
+		lblNewLabel_4 = new JLabel("po lekaru:");
+		lblNewLabel_4.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4.setBounds(10, 92, 182, 21);
+		contentPane.add(lblNewLabel_4);
+		
+		JComboBox comboBox = new JComboBox();
+		comboBox.setBounds(10, 124, 182, 22);
+		contentPane.add(comboBox);
+		
+		JLabel lblNewLabel_4_1 = new JLabel("po statusu:");
+		lblNewLabel_4_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_1.setBounds(10, 157, 182, 21);
+		contentPane.add(lblNewLabel_4_1);
+		
+		JComboBox comboBox_1 = new JComboBox();
+		comboBox_1.setModel(new DefaultComboBoxModel(new String[] {"ZAKAZAN", "OTKAZAN"}));
+		comboBox_1.setSelectedIndex(0);
+		comboBox_1.setBounds(10, 189, 182, 22);
+		contentPane.add(comboBox_1);
+		
+		lblNewLabel_4_2 = new JLabel("po datumu:");
+		lblNewLabel_4_2.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_2.setBounds(10, 222, 182, 21);
+		contentPane.add(lblNewLabel_4_2);
+		
+		JDayChooser dayChooser_1 = new JDayChooser();
+		dayChooser_1.setLocale(new Locale("sr", "RS"));
+		dayChooser_1.setBounds(10, 285, 182, 133);
+		contentPane.add(dayChooser_1);
+		
+		JMonthChooser monthChooser_1 = new JMonthChooser();
+		monthChooser_1.setLocale(new Locale("sr", "RS"));
+		monthChooser_1.setBounds(10, 254, 124, 20);
+		contentPane.add(monthChooser_1);
+		
+		JYearChooser yearChooser_1 = new JYearChooser();
+		yearChooser_1.setLocale(new Locale("sr", "RS"));
+		yearChooser_1.setBounds(144, 254, 48, 20);
+		contentPane.add(yearChooser_1);
+		
+		JButton btnNewButton_3_1 = new JButton("Prikazi za izabrani datum");
+		btnNewButton_3_1.setBounds(10, 421, 182, 23);
+		contentPane.add(btnNewButton_3_1);
+		
+		JLabel lblNewLabel_4_2_1 = new JLabel("Pretraga po opisu:");
+		lblNewLabel_4_2_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_2_1.setBounds(10, 449, 182, 21);
+		contentPane.add(lblNewLabel_4_2_1);
+		
+		textField = new JTextField();
+		textField.setBounds(10, 471, 182, 20);
+		contentPane.add(textField);
+		textField.setColumns(10);
+		
+		JButton btnNewButton_4 = new JButton("Pretrazi");
+		btnNewButton_4.setBounds(60, 496, 89, 23);
+		contentPane.add(btnNewButton_4);
 	}
 
 	//TODO funkcije
