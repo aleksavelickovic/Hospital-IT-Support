@@ -97,7 +97,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		setBounds(100, 100, 1487, 569);
+		setBounds(100, 100, 1450, 569);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -109,7 +109,7 @@ public class PacijentPanel extends JFrame {
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " - "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(1047, 500, 282, 14);
+		lblNewLabel.setBounds(1013, 513, 282, 14);
 		contentPane.add(lblNewLabel);
 
 		JButton btnLogout = new JButton("Izlogujte se");
@@ -126,7 +126,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		btnLogout.setBounds(1339, 496, 122, 23);
+		btnLogout.setBounds(1305, 509, 122, 23);
 		contentPane.add(btnLogout);
 
 		String[] ColTermini = new String[] { "ID", "Lekar", "Datum", "Opis terapije" }; // Redovi tabele Termini
@@ -140,7 +140,7 @@ public class PacijentPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneSlobodniTermini = new JScrollPane(tabelaSlobodniTermini);
 
-		scrollPaneSlobodniTermini.setBounds(775, 58, 494, 386);
+		scrollPaneSlobodniTermini.setBounds(775, 58, 460, 386);
 
 		tabelaSlobodniTermini.addMouseListener(new MouseAdapter() {
 			@Override
@@ -219,28 +219,28 @@ public class PacijentPanel extends JFrame {
 		contentPane.add(lblSlobodniTermini);
 
 		dayChooser = new JDayChooser();
-		dayChooser.setBounds(1279, 177, 182, 133);
+		dayChooser.setBounds(1245, 178, 182, 133);
 		dayChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(dayChooser);
 
 		monthChooser = new JMonthChooser();
-		monthChooser.setBounds(1279, 146, 124, 20);
+		monthChooser.setBounds(1245, 147, 124, 20);
 		monthChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(monthChooser);
 
 		yearChooser = new JYearChooser();
-		yearChooser.setBounds(1413, 146, 48, 20);
+		yearChooser.setBounds(1379, 147, 48, 20);
 		yearChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(yearChooser);
 
 		JLabel lblNewLabel_1 = new JLabel("Prikazi termine za dan:");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(1279, 110, 182, 25);
+		lblNewLabel_1.setBounds(1245, 111, 182, 25);
 		contentPane.add(lblNewLabel_1);
 
 		JButton btnNewButton = new JButton("Prikazi");
-		btnNewButton.setBounds(1289, 321, 170, 46);
+		btnNewButton.setBounds(1255, 322, 170, 46);
 		contentPane.add(btnNewButton);
 
 		JButton btnNewButton_1 = new JButton("Zakazi termin");
