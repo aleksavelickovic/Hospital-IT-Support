@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -16,8 +17,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.RowFilter;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 
 import model.DomZdravlja;
 import model.Korisnik;
@@ -57,6 +61,8 @@ public class PacijentPanel extends JFrame {
 	private DefaultTableModel defaultTableModelLicniTermini;
 	private static JLabel lblNajviseZakazanihLekara;
 	private JLabel lblSlobodniTermini;
+	private JLabel lblNewLabel_2;
+	private JButton btnNewButton_3;
 
 	/**
 	 * Launch the application.
@@ -161,7 +167,42 @@ public class PacijentPanel extends JFrame {
 
 			}
 		});
+
+		// Omogućavanje automatskog kreiranja RowSorter za tabelu
+		tabelaLicniTermini.setAutoCreateRowSorter(true);
+
+		//		// Create a TableRowSorter and set it to the table
+		//		TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+		//		tabelaLicniTermini.setRowSorter(sorter);
+		//
+		//		// Create a RowFilter and set it to the sorter
+		//		String tekstZaFilter = "ZAKAZAN"; // replace with your filter text
+		//		RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 4); // filter by columns 1, 2, 3, 4
+		//		sorter.setRowFilter(rf);
+
 		contentPane.add(scrollPaneLicniTermini);
+
+		//		// Kreiranje TableRowSorter objekta
+		//		TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+		//
+		//		// Postavljanje TableRowSorter objekta za tabelu
+		//		tabelaLicniTermini.setRowSorter(sorter);
+		//
+		//		// Kreiranje više RowFilter objekata
+		//		String textForFiltering1 = "ZAKAZAN"; // Tekst za filtriranje za prvi filter
+		//		String textForFiltering2 = "OTKAZAN"; // Tekst za filtriranje za drugi filter
+		//
+		//		RowFilter<TableModel, Object> rf1 = RowFilter.regexFilter(textForFiltering1, 1, 2, 3, 4); // Filtriranje po kolonama 1, 2, 3, 4
+		//		RowFilter<TableModel, Object> rf2 = RowFilter.regexFilter(textForFiltering2, 1, 2, 3, 4); // Filtriranje po kolonama 1, 2, 3, 4
+		//
+		//		// Kombinovanje filtera
+		//		List<RowFilter<TableModel, Object>> filters = new ArrayList<RowFilter<TableModel, Object>>();
+		//		filters.add(rf1);
+		//		filters.add(rf2);
+		//		RowFilter<TableModel, Object> compoundRowFilter = RowFilter.andFilter(filters); // Možete koristiti andFilter ili orFilter
+		//
+		//		// Primena filtera na sorter
+		//		sorter.setRowFilter(compoundRowFilter);
 
 		lblSlobodniTermini = new JLabel("Slobodni temini");
 		lblSlobodniTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
@@ -228,7 +269,7 @@ public class PacijentPanel extends JFrame {
 				}
 			}
 		});
-		btnNewButton_1.setBounds(693, 455, 258, 36);
+		btnNewButton_1.setBounds(693, 455, 282, 36);
 		contentPane.add(btnNewButton_1);
 
 		JLabel lblVasiTemini = new JLabel("Vasi temini");
@@ -264,6 +305,57 @@ public class PacijentPanel extends JFrame {
 		lblNajviseZakazanihLekara.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNajviseZakazanihLekara.setBounds(10, 500, 554, 14);
 		contentPane.add(lblNajviseZakazanihLekara);
+
+		lblNewLabel_2 = new JLabel("Klikom na polje u zaglavlju mozete sortirati tabelu po istom");
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 9));
+		lblNewLabel_2.setBounds(10, 41, 554, 14);
+		contentPane.add(lblNewLabel_2);
+
+		JButton btnNewButton_2 = new JButton("Prikazi zakazane");
+		btnNewButton_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				// Kreiraj RowSorter i Postavi ga na tabelu
+				TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+				tabelaLicniTermini.setRowSorter(sorter);
+
+				// Kreiraj RowFilter i podesi njegov teks
+				String tekstZaFilter = "ZAKAZAN";
+				RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 4); // indices = kolone za filtriranje
+				sorter.setRowFilter(rf);
+			}
+		});
+		btnNewButton_2.setBounds(10, 455, 126, 36);
+		contentPane.add(btnNewButton_2);
+
+		JButton btnNewButton_2_1 = new JButton("Prikazi otkazane");
+		btnNewButton_2_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+				tabelaLicniTermini.setRowSorter(sorter);
+				String tekstZaFilter = "OTKAZAN";
+				RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 4); // indices = kolone za filtriranje
+				sorter.setRowFilter(rf);
+			}
+		});
+		btnNewButton_2_1.setBounds(438, 455, 126, 36);
+		contentPane.add(btnNewButton_2_1);
+
+		btnNewButton_3 = new JButton("<-- Prikazi sve");
+		btnNewButton_3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				//				Object[][] newData = getDataLicniTermini(); // TODO ne radi (verovatno zato sto tekst za filtriranje ostaje)
+				//				defaultTableModelLicniTermini.setDataVector(newData, ColLicniTermini);
+				//				defaultTableModelLicniTermini.fireTableDataChanged();
+
+				dispose(); // TODO ovo radi, jos nisam siguran da li je bug-free.
+				@SuppressWarnings("unused")
+				Login login = new Login();
+				PacijentPanel pacijentPanel = new PacijentPanel();
+				pacijentPanel.setVisible(true);
+			}
+		});
+		btnNewButton_3.setBounds(563, 462, 120, 23);
+		contentPane.add(btnNewButton_3);
 	}
 
 	//TODO funkcije
@@ -369,20 +461,4 @@ public class PacijentPanel extends JFrame {
 		}
 
 	}
-
-	//	private static String najviseZakazanihLekara() {
-	//		ArrayList<Korisnik> lekari = new ArrayList<Korisnik>();
-	//		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
-	//			if (korisnik.getUloga() == Uloga.LEKAR) {
-	//				lekari.add(korisnik);
-	//			}
-	//		}
-	//		for (int id : ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
-	//				.getIdjeviTermina()) {
-	//			Termin termin = DomZdravlja.getTermini().get(id);
-	//
-	//		}
-	//		return null;
-	//
-	//	}
 }
