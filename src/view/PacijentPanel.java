@@ -46,6 +46,10 @@ import javax.swing.JComboBox;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.DefaultComboBoxModel;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeEvent;
+import java.awt.event.ItemListener;
+import java.awt.event.ItemEvent;
 
 public class PacijentPanel extends JFrame {
 
@@ -60,6 +64,9 @@ public class PacijentPanel extends JFrame {
 	private static JDayChooser dayChooser;
 	private static JMonthChooser monthChooser;
 	private static JYearChooser yearChooser;
+	private static JDayChooser dayChooserLicni;
+	private static JMonthChooser monthChooserLicni;
+	private static JYearChooser yearChooserLicni;
 	public static ArrayList<Termin> listaSlobodnihTermina;
 	private DefaultTableModel defaultTableModelTermini;
 	private DefaultTableModel defaultTableModelLicniTermini;
@@ -71,6 +78,7 @@ public class PacijentPanel extends JFrame {
 	private JLabel lblNewLabel_4;
 	private JLabel lblNewLabel_4_2;
 	private JTextField textField;
+	private JButton btnResetujFilterZa;
 
 	/**
 	 * Launch the application.
@@ -82,6 +90,13 @@ public class PacijentPanel extends JFrame {
 	public PacijentPanel() {
 
 		listaSlobodnihTermina = getArray();
+
+		List<String> lekari = new ArrayList<String>();
+		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
+			if (korisnik.getUloga().compareTo(Uloga.LEKAR) == 0) {
+				lekari.add(korisnik.getIme() + " " + korisnik.getPrezime());
+			}
+		}
 
 		setTitle("Dom Zdravlja");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -219,28 +234,35 @@ public class PacijentPanel extends JFrame {
 		contentPane.add(lblSlobodniTermini);
 
 		dayChooser = new JDayChooser();
-		dayChooser.setBounds(1245, 178, 182, 133);
+		dayChooser.setBounds(1245, 159, 182, 133);
 		dayChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(dayChooser);
 
 		monthChooser = new JMonthChooser();
-		monthChooser.setBounds(1245, 147, 124, 20);
+		monthChooser.setBounds(1245, 128, 124, 20);
 		monthChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(monthChooser);
 
 		yearChooser = new JYearChooser();
-		yearChooser.setBounds(1379, 147, 48, 20);
+		yearChooser.setBounds(1379, 128, 48, 20);
 		yearChooser.setLocale(new Locale("sr", "RS"));
 		contentPane.add(yearChooser);
 
 		JLabel lblNewLabel_1 = new JLabel("Prikazi termine za dan:");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(1245, 111, 182, 25);
+		lblNewLabel_1.setBounds(1245, 92, 182, 25);
 		contentPane.add(lblNewLabel_1);
 
 		JButton btnNewButton = new JButton("Prikazi");
-		btnNewButton.setBounds(1255, 322, 170, 46);
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Object[][] newData2 = getDataSlobodniTerminiZaDan();
+				defaultTableModelTermini.setDataVector(newData2, ColTermini);
+				defaultTableModelTermini.fireTableDataChanged();
+			}
+		});
+		btnNewButton.setBounds(1245, 303, 182, 46);
 		contentPane.add(btnNewButton);
 
 		JButton btnNewButton_1 = new JButton("Zakazi termin");
@@ -319,42 +341,134 @@ public class PacijentPanel extends JFrame {
 		lblNewLabel_2.setBounds(211, 41, 554, 14);
 		contentPane.add(lblNewLabel_2);
 
-		JButton btnNewButton_2 = new JButton("Prikazi zakazane");
-		btnNewButton_2.addActionListener(new ActionListener() {
+		//		btnNewButton_3 = new JButton("<-- Prikazi sve");
+		//		btnNewButton_3.addActionListener(new ActionListener() {
+		//			public void actionPerformed(ActionEvent e) {
+		//				//				Object[][] newData = getDataLicniTermini(); // TODO ne radi (verovatno zato sto tekst za filtriranje ostaje)
+		//				//				defaultTableModelLicniTermini.setDataVector(newData, ColLicniTermini);
+		//				//				defaultTableModelLicniTermini.fireTableDataChanged();
+		//
+		//				dispose(); // TODO ovo radi, jos nisam siguran da li je bug-free.
+		//				Login login = new Login();
+		//				login.dispose();
+		//				PacijentPanel pacijentPanel = new PacijentPanel();
+		//				pacijentPanel.setVisible(true);
+		//			}
+		//		});
+		//		btnNewButton_3.setBounds(764, 462, 120, 23);
+		//		contentPane.add(btnNewButton_3);
+
+		lblNewLabel_3 = new JLabel("Filtriranje");
+		lblNewLabel_3.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_3.setFont(new Font("Tahoma", Font.BOLD, 16));
+		lblNewLabel_3.setBounds(10, 58, 89, 23);
+		contentPane.add(lblNewLabel_3);
+
+		lblNewLabel_4 = new JLabel("po lekaru:");
+		lblNewLabel_4.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4.setBounds(10, 92, 182, 21);
+		contentPane.add(lblNewLabel_4);
+
+		JComboBox<String> comboBox = new JComboBox<String>(new DefaultComboBoxModel<>(lekari.toArray(new String[0])));
+		comboBox.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				// Kreiraj RowSorter i Postavi ga na tabelu
 				TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
 				tabelaLicniTermini.setRowSorter(sorter);
+				String tekstZaFilter = comboBox.getSelectedItem().toString();
+				RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 1); // indices = kolone za filtriranje
+				sorter.setRowFilter(rf);
+			}
+		});
+		//		comboBox.setModel(new DefaultComboBoxModel<String>(lekari.toArray(new String())));
+		comboBox.setBounds(10, 124, 182, 22);
+		contentPane.add(comboBox);
 
-				// Kreiraj RowFilter i podesi njegov teks
-				String tekstZaFilter = "ZAKAZAN";
+		JLabel lblNewLabel_4_1 = new JLabel("po statusu:");
+		lblNewLabel_4_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_1.setBounds(10, 157, 182, 21);
+		contentPane.add(lblNewLabel_4_1);
+
+		JComboBox<String> comboBox_1 = new JComboBox<String>();
+		comboBox_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+				tabelaLicniTermini.setRowSorter(sorter);
+				String tekstZaFilter = comboBox_1.getSelectedItem().toString();
 				RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 4); // indices = kolone za filtriranje
 				sorter.setRowFilter(rf);
 			}
 		});
-		btnNewButton_2.setBounds(211, 455, 126, 36);
-		contentPane.add(btnNewButton_2);
+		comboBox_1.setModel(new DefaultComboBoxModel<String>(new String[] { "ZAKAZAN", "OTKAZAN" }));
+		comboBox_1.setBounds(10, 189, 182, 22);
+		contentPane.add(comboBox_1);
 
-		JButton btnNewButton_2_1 = new JButton("Prikazi otkazane");
-		btnNewButton_2_1.addActionListener(new ActionListener() {
+		lblNewLabel_4_2 = new JLabel("po datumu:");
+		lblNewLabel_4_2.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_2.setBounds(10, 222, 182, 21);
+		contentPane.add(lblNewLabel_4_2);
+
+		dayChooserLicni = new JDayChooser();
+		dayChooserLicni.setLocale(new Locale("sr", "RS"));
+		dayChooserLicni.setBounds(10, 285, 182, 133);
+		contentPane.add(dayChooserLicni);
+
+		monthChooserLicni = new JMonthChooser();
+		monthChooserLicni.setLocale(new Locale("sr", "RS"));
+		monthChooserLicni.setBounds(10, 254, 124, 20);
+		contentPane.add(monthChooserLicni);
+
+		yearChooserLicni = new JYearChooser();
+		yearChooserLicni.setLocale(new Locale("sr", "RS"));
+		yearChooserLicni.setBounds(144, 254, 48, 20);
+		contentPane.add(yearChooserLicni);
+
+		JButton btnNewButton_3_1 = new JButton("Prikazi za izabrani datum");
+		btnNewButton_3_1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
-				tabelaLicniTermini.setRowSorter(sorter);
-				String tekstZaFilter = "OTKAZAN";
-				RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 4); // indices = kolone za filtriranje
-				sorter.setRowFilter(rf);
+				Object[][] newData2 = getDataLicniTerminiZaDan();
+				defaultTableModelLicniTermini.setDataVector(newData2, ColLicniTermini);
+				defaultTableModelLicniTermini.fireTableDataChanged();
 			}
 		});
-		btnNewButton_2_1.setBounds(639, 455, 126, 36);
-		contentPane.add(btnNewButton_2_1);
+		btnNewButton_3_1.setBounds(10, 421, 182, 23);
+		contentPane.add(btnNewButton_3_1);
 
-		btnNewButton_3 = new JButton("<-- Prikazi sve");
-		btnNewButton_3.addActionListener(new ActionListener() {
+		JLabel lblNewLabel_4_2_1 = new JLabel("Pretraga po opisu:");
+		lblNewLabel_4_2_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_4_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
+		lblNewLabel_4_2_1.setBounds(10, 449, 182, 21);
+		contentPane.add(lblNewLabel_4_2_1);
+
+		textField = new JTextField();
+		textField.setBounds(10, 471, 182, 20);
+		contentPane.add(textField);
+		textField.setColumns(10);
+
+		JButton btnZaPretragu = new JButton("Pretrazi");
+		btnZaPretragu.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				//				Object[][] newData = getDataLicniTermini(); // TODO ne radi (verovatno zato sto tekst za filtriranje ostaje)
-				//				defaultTableModelLicniTermini.setDataVector(newData, ColLicniTermini);
-				//				defaultTableModelLicniTermini.fireTableDataChanged();
+				if (textField.getText().equals("")) {
+					JOptionPane.showMessageDialog(null, "Unesite tekst za pretragu!", "Greska",
+							JOptionPane.ERROR_MESSAGE);
+				} else {
+					TableRowSorter<TableModel> sorter = new TableRowSorter<>(tabelaLicniTermini.getModel());
+					tabelaLicniTermini.setRowSorter(sorter);
+					String tekstZaFilter = textField.getText();
+					RowFilter<TableModel, Object> rf = RowFilter.regexFilter(tekstZaFilter, 3); // indices = kolone za filtriranje
+					sorter.setRowFilter(rf);
+				}
 
+			}
+		});
+		btnZaPretragu.setBounds(60, 496, 89, 23);
+		contentPane.add(btnZaPretragu);
+
+		JButton btnResetujFiltere = new JButton("Resetuj");
+		btnResetujFiltere.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
 				dispose(); // TODO ovo radi, jos nisam siguran da li je bug-free.
 				Login login = new Login();
 				login.dispose();
@@ -362,76 +476,23 @@ public class PacijentPanel extends JFrame {
 				pacijentPanel.setVisible(true);
 			}
 		});
-		btnNewButton_3.setBounds(764, 462, 120, 23);
-		contentPane.add(btnNewButton_3);
-		
-		lblNewLabel_3 = new JLabel("Filtriranje");
-		lblNewLabel_3.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_3.setFont(new Font("Tahoma", Font.BOLD, 16));
-		lblNewLabel_3.setBounds(10, 58, 182, 23);
-		contentPane.add(lblNewLabel_3);
-		
-		lblNewLabel_4 = new JLabel("po lekaru:");
-		lblNewLabel_4.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel_4.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_4.setBounds(10, 92, 182, 21);
-		contentPane.add(lblNewLabel_4);
-		
-		JComboBox<String> comboBox = new JComboBox<String>();
-		comboBox.setBounds(10, 124, 182, 22);
-		contentPane.add(comboBox);
-		
-		JLabel lblNewLabel_4_1 = new JLabel("po statusu:");
-		lblNewLabel_4_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_4_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel_4_1.setBounds(10, 157, 182, 21);
-		contentPane.add(lblNewLabel_4_1);
-		
-		JComboBox<String> comboBox_1 = new JComboBox<String>();
-		comboBox_1.setModel(new DefaultComboBoxModel<String>(new String[] {"ZAKAZAN", "OTKAZAN"}));
-		comboBox_1.setSelectedIndex(0);
-		comboBox_1.setBounds(10, 189, 182, 22);
-		contentPane.add(comboBox_1);
-		
-		lblNewLabel_4_2 = new JLabel("po datumu:");
-		lblNewLabel_4_2.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_4_2.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel_4_2.setBounds(10, 222, 182, 21);
-		contentPane.add(lblNewLabel_4_2);
-		
-		JDayChooser dayChooser_1 = new JDayChooser();
-		dayChooser_1.setLocale(new Locale("sr", "RS"));
-		dayChooser_1.setBounds(10, 285, 182, 133);
-		contentPane.add(dayChooser_1);
-		
-		JMonthChooser monthChooser_1 = new JMonthChooser();
-		monthChooser_1.setLocale(new Locale("sr", "RS"));
-		monthChooser_1.setBounds(10, 254, 124, 20);
-		contentPane.add(monthChooser_1);
-		
-		JYearChooser yearChooser_1 = new JYearChooser();
-		yearChooser_1.setLocale(new Locale("sr", "RS"));
-		yearChooser_1.setBounds(144, 254, 48, 20);
-		contentPane.add(yearChooser_1);
-		
-		JButton btnNewButton_3_1 = new JButton("Prikazi za izabrani datum");
-		btnNewButton_3_1.setBounds(10, 421, 182, 23);
-		contentPane.add(btnNewButton_3_1);
-		
-		JLabel lblNewLabel_4_2_1 = new JLabel("Pretraga po opisu:");
-		lblNewLabel_4_2_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_4_2_1.setFont(new Font("Tahoma", Font.PLAIN, 14));
-		lblNewLabel_4_2_1.setBounds(10, 449, 182, 21);
-		contentPane.add(lblNewLabel_4_2_1);
-		
-		textField = new JTextField();
-		textField.setBounds(10, 471, 182, 20);
-		contentPane.add(textField);
-		textField.setColumns(10);
-		
-		JButton btnNewButton_4 = new JButton("Pretrazi");
-		btnNewButton_4.setBounds(60, 496, 89, 23);
-		contentPane.add(btnNewButton_4);
+		btnResetujFiltere.setBounds(112, 58, 89, 23);
+		contentPane.add(btnResetujFiltere);
+
+		btnResetujFilterZa = new JButton("Resetuj filter dana");
+		btnResetujFilterZa.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				LocalDateTime sada = LocalDateTime.now();
+				monthChooser.setMonth(sada.getMonthValue() - 1);
+				dayChooser.setDay(sada.getDayOfMonth());
+				yearChooser.setYear(sada.getYear());
+				Object[][] newData2 = getDataSlobodniTermini();
+				defaultTableModelTermini.setDataVector(newData2, ColTermini);
+				defaultTableModelTermini.fireTableDataChanged();
+			}
+		});
+		btnResetujFilterZa.setBounds(1245, 360, 182, 46);
+		contentPane.add(btnResetujFilterZa);
 	}
 
 	//TODO funkcije
@@ -459,6 +520,35 @@ public class PacijentPanel extends JFrame {
 		return data;
 	}
 
+	private static Object[][] getDataSlobodniTerminiZaDan() {
+		Collections.sort(listaSlobodnihTermina, new Comparator<Termin>() {
+			@Override
+			public int compare(Termin t1, Termin t2) {
+				return t1.getDatum().compareTo(t2.getDatum());
+			}
+		});
+		Object[][] data = new Object[brojSlobodnihTermina()][4];
+		int i = 0;
+		for (Termin termin : listaSlobodnihTermina) {
+			//			Termin termin = entry.getValue();
+			if (termin.getStatus() == Status.SLOBODAN) {
+				if (termin.getDatum().isAfter(napraviDatumSlobodni())
+						&& termin.getDatum().isBefore(LocalDateTime.parse(napraviDatumSlobodni().getYear() + "-"
+								+ napraviMesecSlobodni() + "-" + napraviDanSlobodni() + "T23:59"))) {
+					data[i][0] = termin.getId();
+					data[i][1] = termin.getLekar().getIme() + " " + termin.getLekar().getPrezime();
+					data[i][2] = termin.getDatum().toString();
+					data[i][3] = termin.getOpis();
+					i++;
+				}
+
+			}
+
+		}
+
+		return data;
+	}
+
 	private static Object[][] getDataLicniTermini() {
 		Object[][] data = new Object[(int) ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
 				.getIdjeviTermina().size()][5];
@@ -474,6 +564,28 @@ public class PacijentPanel extends JFrame {
 			data[i][4] = termin.getStatus();
 			i++;
 			//			}
+
+		}
+
+		return data;
+	}
+
+	private static Object[][] getDataLicniTerminiZaDan() {
+		Object[][] data = new Object[(int) ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
+				.getIdjeviTermina().size()][5];
+		int i = 0;
+		for (int id : ((Pacijent) DomZdravlja.getTrenutnoUlogovanKorisnik()).getZdravstveniKarton()
+				.getIdjeviTermina()) {
+			Termin termin = DomZdravlja.getTermini().get(id);
+			if (termin.getDatum().isAfter(napraviDatum()) && termin.getDatum().isBefore(LocalDateTime
+					.parse(napraviDatum().getYear() + "-" + napraviMesec() + "-" + napraviDan() + "T23:59"))) {
+				data[i][0] = termin.getId();
+				data[i][1] = termin.getLekar().getIme() + " " + termin.getLekar().getPrezime();
+				data[i][2] = termin.getDatum().toString();
+				data[i][3] = termin.getOpis();
+				data[i][4] = termin.getStatus();
+				i++;
+			}
 
 		}
 
@@ -536,5 +648,65 @@ public class PacijentPanel extends JFrame {
 			return "Jos uvek nemate zakazan termin kod nekog lekara, ciji je datum prosao.";
 		}
 
+	}
+
+	private static String napraviMesec() {
+		String mesec = "" + napraviDatum().getMonthValue();
+		if (napraviDatum().getMonthValue() < 10) {
+			mesec = "0" + mesec;
+		}
+		return mesec;
+	}
+
+	private static String napraviDan() {
+		String dan = "" + napraviDatum().getDayOfMonth();
+		if (napraviDatum().getDayOfMonth() < 10) {
+			dan = "0" + dan;
+		}
+		return dan;
+	}
+
+	private static LocalDateTime napraviDatum() {
+		int godina = yearChooserLicni.getYear();
+		String mesec = "" + Integer.parseInt(String.valueOf(monthChooserLicni.getMonth() + 1));
+		String dan = "" + dayChooserLicni.getDay();
+		if (monthChooserLicni.getMonth() + 1 < 10) {
+			mesec = "0" + mesec;
+		}
+		if (dayChooserLicni.getDay() < 10) {
+			dan = "0" + dan;
+		}
+		String datum = godina + "-" + mesec + "-" + dan + "T00:00";
+		return LocalDateTime.parse(datum);
+	}
+
+	private static String napraviMesecSlobodni() {
+		String mesec = "" + napraviDatumSlobodni().getMonthValue();
+		if (napraviDatumSlobodni().getMonthValue() < 10) {
+			mesec = "0" + mesec;
+		}
+		return mesec;
+	}
+
+	private static String napraviDanSlobodni() {
+		String dan = "" + napraviDatumSlobodni().getDayOfMonth();
+		if (napraviDatumSlobodni().getDayOfMonth() < 10) {
+			dan = "0" + dan;
+		}
+		return dan;
+	}
+
+	private static LocalDateTime napraviDatumSlobodni() {
+		int godina = yearChooser.getYear();
+		String mesec = "" + Integer.parseInt(String.valueOf(monthChooser.getMonth() + 1));
+		String dan = "" + dayChooser.getDay();
+		if (monthChooser.getMonth() + 1 < 10) {
+			mesec = "0" + mesec;
+		}
+		if (dayChooser.getDay() < 10) {
+			dan = "0" + dan;
+		}
+		String datum = godina + "-" + mesec + "-" + dan + "T00:00";
+		return LocalDateTime.parse(datum);
 	}
 }
