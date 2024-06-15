@@ -7,6 +7,8 @@ import javax.swing.border.EmptyBorder;
 import model.DomZdravlja;
 import model.Pacijent;
 import model.Pol;
+import model.Status;
+import model.Termin;
 import model.Uloga;
 import model.ZdravstveniKarton;
 
@@ -17,6 +19,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map.Entry;
@@ -188,6 +191,24 @@ public class IzmenaKorisnika extends JFrame {
 
 						// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
 						if (zdravstveniKarton.getPacijent().getId() == AdminPanel.getSelektovanKorisnik().getId()) {
+							for (int id : zdravstveniKarton.getIdjeviTermina()) { // Naredni kod oslobadja termine korisnika
+								Termin termin = DomZdravlja.getTermini().get(id);
+								if (termin.getDatum().isAfter(LocalDateTime.now()) // Ako datum termina nije prosao i isti je ZAKAZAN
+										&& termin.getStatus() == Status.ZAKAZAN) {
+									termin.setStatus(Status.SLOBODAN); // Oslobodi termin
+								}
+								// Naredni kod ommogucava pravilno cuvanje podataka u fajlove tako sto brise sve termine iz Liste ZdravstveniKartonitermini
+								Iterator<String> iterator = DomZdravlja.getZdravstvenikartonitermini().iterator(); // Inicijalizuje iterator
+								while (iterator.hasNext()) {
+									String listEntry = iterator.next();
+									if (Integer.parseInt(listEntry // Ako je u Listi ID jednak IDju zdravstvenog kartona
+											.split("\\|")[0]) == ((Pacijent) AdminPanel.getSelektovanKorisnik())
+													.getZdravstveniKarton().getId()) {
+										iterator.remove(); // Obrisi ga iz liste
+									} // Da ovaj kod ne postoji, program ne bi radio nakon brisanja, zato sto bi se u zdravstveniKartoniTermini.csv i dalje cuvao ID obrisanog zKartona
+								}
+
+							}
 							// Obrisi zKarton iz mape
 							it.remove();
 						}

@@ -5,6 +5,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Map;
@@ -18,6 +19,7 @@ import javax.swing.table.DefaultTableModel;
 import model.DomZdravlja;
 import model.Korisnik;
 import model.Pacijent;
+import model.Status;
 import model.Termin;
 import model.Uloga;
 import model.ZdravstveniKarton;
@@ -142,7 +144,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		
+
 		tabelaZKartoni.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPaneZKartoni);
 
@@ -170,7 +172,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		
+
 		tabelaTermini.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPaneTermini);
 
@@ -251,6 +253,25 @@ public class AdminPanel extends JFrame {
 
 								// Ako je ID od pacijenta od zdravstvenog kartona jednak ID-ju selektovanog korisnika
 								if (zdravstveniKarton.getPacijent().getId() == selektovanKorisnik.getId()) {
+									for (int id : zdravstveniKarton.getIdjeviTermina()) { // Naredni kod oslobadja termine korisnika
+										Termin termin = DomZdravlja.getTermini().get(id);
+										if (termin.getDatum().isAfter(LocalDateTime.now()) // Ako datum termina nije prosao i isti je ZAKAZAN
+												&& termin.getStatus() == Status.ZAKAZAN) {
+											termin.setStatus(Status.SLOBODAN); // Oslobodi termin
+										}
+										// Naredni kod ommogucava pravilno cuvanje podataka u fajlove tako sto brise sve termine iz Liste ZdravstveniKartonitermini
+										Iterator<String> iterator = DomZdravlja.getZdravstvenikartonitermini()
+												.iterator(); // Inicijalizuje iterator
+										while (iterator.hasNext()) {
+											String listEntry = iterator.next();
+											if (Integer.parseInt(listEntry // Ako je u Listi ID jednak IDju zdravstvenog kartona
+													.split("\\|")[0]) == ((Pacijent) AdminPanel.getSelektovanKorisnik())
+															.getZdravstveniKarton().getId()) {
+												iterator.remove(); // Obrisi ga iz liste
+											} // Da ovaj kod ne postoji, program ne bi radio nakon brisanja, zato sto bi se u zdravstveniKartoniTermini.csv i dalje cuvao ID obrisanog zKartona
+										}
+
+									}
 									// Obrisi zKarton iz mape
 									it.remove();
 								}
