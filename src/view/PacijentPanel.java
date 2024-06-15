@@ -377,7 +377,7 @@ public class PacijentPanel extends JFrame {
 		lblNewLabel_4.setBounds(10, 92, 182, 21);
 		contentPane.add(lblNewLabel_4);
 		
-		JComboBox comboBox = new JComboBox();
+		JComboBox<String> comboBox = new JComboBox<String>();
 		comboBox.setBounds(10, 124, 182, 22);
 		contentPane.add(comboBox);
 		
@@ -387,8 +387,8 @@ public class PacijentPanel extends JFrame {
 		lblNewLabel_4_1.setBounds(10, 157, 182, 21);
 		contentPane.add(lblNewLabel_4_1);
 		
-		JComboBox comboBox_1 = new JComboBox();
-		comboBox_1.setModel(new DefaultComboBoxModel(new String[] {"ZAKAZAN", "OTKAZAN"}));
+		JComboBox<String> comboBox_1 = new JComboBox<String>();
+		comboBox_1.setModel(new DefaultComboBoxModel<String>(new String[] {"ZAKAZAN", "OTKAZAN"}));
 		comboBox_1.setSelectedIndex(0);
 		comboBox_1.setBounds(10, 189, 182, 22);
 		contentPane.add(comboBox_1);
