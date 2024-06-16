@@ -85,7 +85,7 @@ public class AdminPanel extends JFrame {
 
 		//		String[] col = new String[] { "id", "korisnickoIme", "lozinka", "Ime", "Prezime", "JMBG", "Pol", "Adresa",
 		//				"Broj", "Uloga", "Datum registracije" };
-		String[] testCol = new String[] { "ID", "Ime", "Prezime" }; // Redovi tabele korisnici
+		String[] testCol = new String[] { "ID", "Ime", "Prezime", "Uloga" }; // Redovi tabele korisnici
 		Object[][] data = getData();
 
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
@@ -97,7 +97,7 @@ public class AdminPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneKorisnici = new JScrollPane(tabelaKorisnici);
 
-		scrollPaneKorisnici.setBounds(10, 40, 300, 386);
+		scrollPaneKorisnici.setBounds(10, 40, 404, 386);
 
 		tabelaKorisnici.addMouseListener(new MouseAdapter() {
 			@Override
@@ -133,7 +133,7 @@ public class AdminPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneZKartoni = new JScrollPane(tabelaZKartoni);
 
-		scrollPaneZKartoni.setBounds(364, 40, 360, 386);
+		scrollPaneZKartoni.setBounds(424, 40, 300, 386);
 
 		tabelaZKartoni.addMouseListener(new MouseAdapter() {
 			@Override
@@ -161,7 +161,7 @@ public class AdminPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneTermini = new JScrollPane(tabelaTermini);
 
-		scrollPaneTermini.setBounds(780, 40, 438, 386);
+		scrollPaneTermini.setBounds(734, 40, 484, 386);
 
 		tabelaTermini.addMouseListener(new MouseAdapter() {
 			@Override
@@ -202,7 +202,7 @@ public class AdminPanel extends JFrame {
 		JLabel lblKorisnici = new JLabel("Korisnici");
 		lblKorisnici.setFont(new Font("Tahoma", Font.BOLD, 25));
 		lblKorisnici.setHorizontalAlignment(SwingConstants.CENTER);
-		lblKorisnici.setBounds(10, 11, 300, 18);
+		lblKorisnici.setBounds(10, 11, 404, 18);
 		contentPane.add(lblKorisnici);
 
 		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
@@ -228,7 +228,7 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnIzmeniKorisnika.setBounds(10, 480, 131, 34);
+		btnIzmeniKorisnika.setBounds(10, 480, 201, 34);
 		contentPane.add(btnIzmeniKorisnika);
 
 		JButton btnObrisiKorisnika = new JButton("Obrisi korisnika");
@@ -284,7 +284,7 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnObrisiKorisnika.setBounds(147, 480, 163, 34);
+		btnObrisiKorisnika.setBounds(213, 480, 201, 34);
 		contentPane.add(btnObrisiKorisnika);
 
 		JButton btnDodajNovogKorisnika = new JButton("Dodaj novog korisnika");
@@ -294,7 +294,7 @@ public class AdminPanel extends JFrame {
 				dodavanjeKorisnika.setVisible(true); // Otvara prozor
 			}
 		});
-		btnDodajNovogKorisnika.setBounds(147, 437, 164, 34);
+		btnDodajNovogKorisnika.setBounds(213, 437, 201, 34);
 		contentPane.add(btnDodajNovogKorisnika);
 
 		JButton btnDetaljiKorisnika = new JButton("Detalji korisnika");
@@ -308,13 +308,13 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnDetaljiKorisnika.setBounds(10, 437, 131, 34);
+		btnDetaljiKorisnika.setBounds(10, 437, 201, 34);
 		contentPane.add(btnDetaljiKorisnika);
 
 		JLabel lblZdravstveniKartoni = new JLabel("Zdravstveni kartoni");
 		lblZdravstveniKartoni.setHorizontalAlignment(SwingConstants.CENTER);
 		lblZdravstveniKartoni.setFont(new Font("Tahoma", Font.BOLD, 25));
-		lblZdravstveniKartoni.setBounds(364, 11, 360, 18);
+		lblZdravstveniKartoni.setBounds(424, 11, 300, 18);
 		contentPane.add(lblZdravstveniKartoni);
 
 		JButton btnObrisiZkarton = new JButton("Obrisi zdravstveni karton");
@@ -346,7 +346,7 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnObrisiZkarton.setBounds(454, 480, 180, 34);
+		btnObrisiZkarton.setBounds(481, 480, 180, 34);
 		contentPane.add(btnObrisiZkarton);
 
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
@@ -377,7 +377,7 @@ public class AdminPanel extends JFrame {
 		JLabel lblTermini = new JLabel("Termini");
 		lblTermini.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
-		lblTermini.setBounds(780, 11, 438, 18);
+		lblTermini.setBounds(734, 11, 484, 18);
 		contentPane.add(lblTermini);
 
 		JButton btnPrikaziOpisTerapije = new JButton("Prikazi opis terapije");
@@ -392,7 +392,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikaziOpisTerapije.setBounds(921, 437, 156, 34);
+		btnPrikaziOpisTerapije.setBounds(875, 437, 202, 34);
 		contentPane.add(btnPrikaziOpisTerapije);
 
 		JButton btnIzmeniTermin = new JButton("Izmeni termin");
@@ -407,7 +407,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnIzmeniTermin.setBounds(780, 437, 131, 34);
+		btnIzmeniTermin.setBounds(734, 437, 131, 34);
 		contentPane.add(btnIzmeniTermin);
 
 		JButton btnObrisiTermin = new JButton("Obrisi termin");
@@ -446,7 +446,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikaziListuTermina.setBounds(454, 437, 180, 34);
+		btnPrikaziListuTermina.setBounds(481, 437, 180, 34);
 		contentPane.add(btnPrikaziListuTermina);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
@@ -465,13 +465,14 @@ public class AdminPanel extends JFrame {
 	}
 
 	private static Object[][] getData() {
-		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][3]; // Kreira se niz objekata sa brojem kolona jednakim broju korisnika, a brojem redova 3
+		Object[][] data = new Object[DomZdravlja.getKorisnici().size()][4]; // Kreira se niz objekata sa brojem kolona jednakim broju korisnika, a brojem redova 3
 		int i = 0; // Brojac
 		for (Map.Entry<Integer, Korisnik> entry : DomZdravlja.getKorisnici().entrySet()) { // Iterira kroz Hashmapu korisnika
 			Korisnik korisnik = entry.getValue(); // Postavlja korisnika na osnovu vrednosti iz entry-a
 			data[i][0] = korisnik.toString().split(",")[0]; // Setuje podatke za svaki red u tabeli
 			data[i][1] = korisnik.toString().split(",")[3];
 			data[i][2] = korisnik.toString().split(",")[4];
+			data[i][3] = korisnik.getUloga();
 			i++; // Povecava brojac
 		}
 		return data; // Vraca podatke
