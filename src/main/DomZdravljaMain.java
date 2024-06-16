@@ -36,11 +36,11 @@ public class DomZdravljaMain {
 //		System.out.println(DomZdravlja.getTermini().get(DomZdravlja.getZdravstvenikartoni().get(1).idjeviTermina.get(0))
 //				.getOpis());
 
-		for (ZdravstveniKarton zkarton : DomZdravlja.getZdravstvenikartoni().values()) { // TODO Ovako pristupas zdravstvenom kartonu "Preko pacijenta"
-			if (zkarton.getPacijent().getId() == 12) {
-				System.out.println(DomZdravlja.getTermini().get(zkarton.idjeviTermina.get(0)).getOpis());
-			}
-		}
+//		for (ZdravstveniKarton zkarton : DomZdravlja.getZdravstvenikartoni().values()) { // TODO Ovako pristupas zdravstvenom kartonu "Preko pacijenta"
+//			if (zkarton.getPacijent().getId() == 12) {
+//				System.out.println(DomZdravlja.getTermini().get(zkarton.idjeviTermina.get(0)).getOpis());
+//			}
+//		}
 
 //		System.out.println(DomZdravlja.getKorisnici().get(1).getDatumRegistracije().isAfter(LocalDateTime.now()));
 //		System.out.println(LocalDateTime.now().isAfter(DomZdravlja.getKorisnici().get(1).getDatumRegistracije()));

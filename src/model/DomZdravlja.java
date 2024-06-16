@@ -17,6 +17,7 @@ import java.util.Map;
 public class DomZdravlja {
 
 	private static final String DATE_TIME_FORMAT = "dd.MM.yyyy. HH:mm"; // Ove 2 linije formatiraju datum u csv fajlovima
+	@SuppressWarnings("unused")
 	private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT);
 
 	private static final String DATA_FOLDER = "data";
@@ -124,13 +125,13 @@ public class DomZdravlja {
 
 	private static void ucitajZdravstveneKartoneTermine() throws IOException {
 		for (String linija : Files.readAllLines(ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA)) {
-			String info[] = linija.split("\\|");
+			String info[] = linija.split("\\|"); // Escape-ovanje uspravne crte
 
-			int idZdravstvenogKartona = Integer.parseInt(info[0]);
-			int idTermina = Integer.parseInt(info[1]);
+			int idZdravstvenogKartona = Integer.parseInt(info[0]); // U ovaj ZKarton
+			int idTermina = Integer.parseInt(info[1]); // ide ovaj termin
 
-			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina);
-			zdravstveniKartoniTermini.add(linija);
+			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina); // Dodaj termine u ZKarton
+			zdravstveniKartoniTermini.add(linija); // Doadaj kombinaciju u ArrayList, radi cuvanja
 		}
 		System.out.println(zdravstveniKartoniTermini);
 	}
