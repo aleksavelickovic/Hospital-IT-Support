@@ -11,6 +11,8 @@ import model.Uloga;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+
 import java.awt.Font;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -165,6 +167,7 @@ public class IzmenaTerminaLekar extends JFrame {
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
+		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi);
 		
 		JLabel lblNewLabel_1 = new JLabel("Izmena termina");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));

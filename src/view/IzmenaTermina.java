@@ -13,6 +13,8 @@ import model.Uloga;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+
 import java.awt.Font;
 import java.lang.reflect.Array;
 import java.time.LocalDateTime;
@@ -190,6 +192,7 @@ public class IzmenaTermina extends JFrame {
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
+		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi);
 	}
 
 	private static LocalDateTime napraviDatum() {
