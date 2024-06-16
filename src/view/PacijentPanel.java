@@ -123,8 +123,8 @@ public class PacijentPanel extends JFrame {
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " - "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
-		lblNewLabel.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblNewLabel.setBounds(1013, 506, 282, 14);
+		lblNewLabel.setHorizontalAlignment(SwingConstants.TRAILING);
+		lblNewLabel.setBounds(775, 506, 520, 15);
 		contentPane.add(lblNewLabel);
 
 		JButton btnLogout = new JButton("Izlogujte se");
