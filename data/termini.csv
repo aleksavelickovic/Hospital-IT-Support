@@ -2,7 +2,7 @@
 2,2024-06-16T08:00,3,1,Pregled kicme
 3,2024-06-20T09:30,3,1,Ortoped
 4,2024-06-30T15:32,3,1,Internista pregleda zeludac
-5,2024-09-16T08:00,3,1,Redovan pregled pacijenta
+5,2024-09-16T08:00,3,0,Redovan pregled pacijenta
 6,2024-07-16T00:00,3,2,Redovna terapija
 7,2025-01-16T22:00,3,1,Redovan pregled
 8,2028-06-16T00:00,3,1,Internista
@@ -21,7 +21,7 @@
 21,2024-06-16T14:12,7,1,redovan pregled kod interniste
 22,2025-05-15T12:00,7,1,redovan pregled - konsultacije
 23,2024-06-29T15:15,8,0,Redovan pregled
-24,2024-06-29T09:14,8,0,Redovan pregled
+24,2024-06-29T09:14,8,2,Redovan pregled
 25,2024-06-18T09:15,8,0,Redovan pregled
 26,2024-09-30T18:59,8,0,Redovan pregled
 27,2024-06-29T07:08,8,0,Redovan pregled
