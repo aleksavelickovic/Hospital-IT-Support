@@ -1,7 +1,5 @@
 package model;
 
 public enum Uloga {
-	ADMIN, 
-	LEKAR, 
-	PACIJENT
+	ADMIN, LEKAR, PACIJENT
 }

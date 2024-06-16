@@ -7,7 +7,6 @@ import javax.swing.border.EmptyBorder;
 import model.DomZdravlja;
 import model.Korisnik;
 import model.Lekar;
-import model.Pol;
 import model.Uloga;
 
 import javax.swing.JLabel;
@@ -16,26 +15,19 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 import java.awt.Font;
-import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
-import javax.swing.ComboBoxModel;
-import com.toedter.calendar.JDateChooser;
 import com.toedter.calendar.JDayChooser;
 import com.toedter.calendar.JMonthChooser;
 import com.toedter.calendar.JYearChooser;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
-import java.io.ObjectInputFilter.Status;
 import java.awt.event.ActionEvent;
-import com.toedter.calendar.JCalendar;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.JTextArea;
@@ -56,19 +48,20 @@ public class IzmenaTermina extends JFrame {
 	 */
 	public IzmenaTermina() {
 
-		List<String> lekari = new ArrayList<String>();
+		List<String> lekari = new ArrayList<String>(); // lista lekara za combobox
 
 		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
-			if (korisnik.getUloga().compareTo(Uloga.LEKAR) == 0) {
-				lekari.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime());
+			if (korisnik.getUloga().compareTo(Uloga.LEKAR) == 0) { // ako je korisnik lekar
+				lekari.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime()); // dodaj ga u listu
 			}
 		}
 
-		String infoOGodini = AdminPanel.getSelektovanTermin().getDatum().toString().substring(0, 4);
-		String infoOMesecu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(5, 7);
-		String infoODanu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(8, 10);
-		String infoOSatu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(11, 13);
-		String infoOMinutu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(14, 16);
+		// izvlacenje informacija o datumu i vremenu, zbog formatiranja
+		String infoOGodini = AdminPanel.getSelektovanTermin().getDatum().toString().substring(0, 4); // izvlacenje godine
+		String infoOMesecu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(5, 7); // izvlacenje meseca
+		String infoODanu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(8, 10); // izvlacenje dana
+		String infoOSatu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(11, 13); // izvlacenje sata
+		String infoOMinutu = AdminPanel.getSelektovanTermin().getDatum().toString().substring(14, 16); // izvlacenje minuta
 		//System.out.println(infoOSatu);
 		//System.out.println(infoOMinutu);
 
@@ -116,23 +109,22 @@ public class IzmenaTermina extends JFrame {
 
 		monthChooser = new JMonthChooser();
 		monthChooser.setBounds(150, 94, 124, 20);
-		monthChooser.setLocale(new Locale("sr", "RS"));
-		monthChooser.setMonth(Integer.parseInt(infoOMesecu) - 1);
+		monthChooser.setLocale(new Locale("sr", "RS")); // postavljanje lokalizacije
+		monthChooser.setMonth(Integer.parseInt(infoOMesecu) - 1); // postavljanje meseca na vrednost izabranog termina
 		contentPane.add(monthChooser);
 
 		dayChooser = new JDayChooser();
 		dayChooser.setBounds(150, 125, 182, 133);
-		dayChooser.setLocale(new Locale("sr", "RS"));
-		dayChooser.setDay(Integer.parseInt(infoODanu));
+		dayChooser.setLocale(new Locale("sr", "RS")); // postavljanje lokalizacije
+		dayChooser.setDay(Integer.parseInt(infoODanu)); // postavljanje dana na vrednost izabranog termina
 		contentPane.add(dayChooser);
 
 		yearChooser = new JYearChooser();
 		yearChooser.setBounds(284, 94, 48, 20);
-		yearChooser.setLocale(new Locale("sr", "RS"));
-		yearChooser.setYear(Integer.parseInt(infoOGodini));
+		yearChooser.setLocale(new Locale("sr", "RS")); // postavljanje lokalizacije
+		yearChooser.setYear(Integer.parseInt(infoOGodini)); // postavljanje godine na vrednost izabranog termina
 		//		yearChooser.setValue(Integer.parseInt(infoOGodini));
 		contentPane.add(yearChooser);
-
 
 		JLabel lblVreme = new JLabel("Vreme:");
 		lblVreme.setHorizontalAlignment(SwingConstants.RIGHT);
@@ -143,7 +135,7 @@ public class IzmenaTermina extends JFrame {
 		spinnerSati = new JSpinner();
 		spinnerSati.setModel(new SpinnerNumberModel(0, 0, 23, 1));
 		spinnerSati.setBounds(150, 275, 48, 20);
-		spinnerSati.setValue(Integer.parseInt(infoOSatu));
+		spinnerSati.setValue(Integer.parseInt(infoOSatu)); // postavljanje sata na vrednost izabranog termina
 		contentPane.add(spinnerSati);
 
 		JLabel lblNewLabel = new JLabel("Sati");
@@ -153,7 +145,7 @@ public class IzmenaTermina extends JFrame {
 		spinnerMinuti = new JSpinner();
 		spinnerMinuti.setModel(new SpinnerNumberModel(0, 0, 59, 1));
 		spinnerMinuti.setBounds(238, 275, 48, 20);
-		spinnerMinuti.setValue(Integer.parseInt(infoOMinutu));
+		spinnerMinuti.setValue(Integer.parseInt(infoOMinutu)); // postavljanje minuta na vrednost izabranog termina
 		contentPane.add(spinnerMinuti);
 
 		JLabel lblMinuta = new JLabel("Minuta");
@@ -168,26 +160,26 @@ public class IzmenaTermina extends JFrame {
 
 		textArea = new JTextArea();
 		textArea.setBounds(150, 311, 274, 156);
-		textArea.setText(AdminPanel.getSelektovanTermin().getOpis());
+		textArea.setText(AdminPanel.getSelektovanTermin().getOpis()); // postavljanje opisa na vrednost izabranog termina
 		contentPane.add(textArea);
 
 		JButton btnPotvrdi = new JButton("Potvrdi");
 		btnPotvrdi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (napraviDatum().isBefore(LocalDateTime.now())) {
+				if (napraviDatum().isBefore(LocalDateTime.now())) { // ako je datum pre trenutnog, isti se ne moze postaviti
 					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
-				} else {
+				} else { // ako je datum u buducnosti, postavljaju se vrednosti
 					AdminPanel.getSelektovanTermin().setLekar((Lekar) DomZdravlja.getKorisnici()
 							.get(Integer.parseInt(comboBoxLekar.getSelectedItem().toString().split(" ")[0])));
 					AdminPanel.getSelektovanTermin()
-					.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
+							.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
 					AdminPanel.getSelektovanTermin().setOpis(textArea.getText());
 					AdminPanel.getSelektovanTermin().setDatum(napraviDatum());
-					DomZdravlja.sacuvaj();
-					dispose();
+					DomZdravlja.sacuvaj(); // cuvanje izmena
+					dispose(); // zatvaranje prozora
 				}
-				
+
 			}
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
@@ -195,7 +187,7 @@ public class IzmenaTermina extends JFrame {
 		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi);
 	}
 
-	private static LocalDateTime napraviDatum() {
+	private static LocalDateTime napraviDatum() { // metoda za kreiranje datuma
 		int godina = yearChooser.getYear();
 		String mesec = "" + Integer.parseInt(String.valueOf(monthChooser.getMonth() + 1));
 		String dan = "" + dayChooser.getDay();

@@ -7,12 +7,12 @@ public class ZdravstveniKarton {
 
 	private int id;
 	Pacijent pacijent;
-	public ArrayList<Integer> idjeviTermina;
+	public ArrayList<Integer> idjeviTermina; // ID-jevi termina koji se nalaze u ovom ZKartonu
 
 	public ZdravstveniKarton(int id, Pacijent pacijent) {
 		super();
 		this.id = id;
-		this.idjeviTermina = new ArrayList<Integer>();
+		this.idjeviTermina = new ArrayList<Integer>(); // Ova Lista se popunjava prilikom ucitavanja zdravstveniKartoniTermini.csv
 		// zdravstveni karton povezan sa pacijentom
 		this.pacijent = pacijent;
 		// pacijent povezan sa zdravstvenim kartonom
@@ -35,7 +35,6 @@ public class ZdravstveniKarton {
 	public void setPacijent(Pacijent pacijent) {
 		this.pacijent = pacijent;
 	}
-	
 
 	public ArrayList<Integer> getIdjeviTermina() {
 		return idjeviTermina;
@@ -46,7 +45,7 @@ public class ZdravstveniKarton {
 	}
 
 	@Override
-	public String toString() {
+	public String toString() { //radi cuvanja
 		return id + "," + pacijent;
 	}
 
@@ -56,7 +55,7 @@ public class ZdravstveniKarton {
 	}
 
 	@Override
-	public boolean equals(Object obj) {
+	public boolean equals(Object obj) { //equals metoda
 		if (this == obj)
 			return true;
 		if (obj == null)

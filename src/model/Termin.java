@@ -9,7 +9,7 @@ public class Termin {
 	Lekar lekar;
 	private LocalDateTime datum;
 	Status status;
-	String opis;
+	String opis; // Opis terapije
 
 	public Termin(int id, LocalDateTime datum, Lekar lekar, Status status, String opis) {
 		super();
@@ -78,7 +78,7 @@ public class Termin {
 	}
 
 	@Override
-	public boolean equals(Object obj) {
+	public boolean equals(Object obj) { // equals metoda
 		if (this == obj)
 			return true;
 		if (obj == null)

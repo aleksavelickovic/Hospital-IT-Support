@@ -11,8 +11,6 @@ import model.Pacijent;
 import model.Status;
 import model.Termin;
 import model.Uloga;
-import model.ZdravstveniKarton;
-
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
@@ -55,12 +53,12 @@ public class DodavanjeTerminaLekar extends JFrame {
 	 */
 	public DodavanjeTerminaLekar() {
 
-		List<String> pacijenti = new ArrayList<String>();
-		pacijenti.add("SLOBODAN");
+		List<String> pacijenti = new ArrayList<String>(); // lista pacijenata za combobox
+		pacijenti.add("SLOBODAN"); // prva opcija u comboboxu
 
-		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) {
-			if (korisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) {
-				pacijenti.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime());
+		for (Korisnik korisnik : DomZdravlja.getKorisnici().values()) { // prolazak kroz sve korisnike
+			if (korisnik.getUloga().compareTo(Uloga.PACIJENT) == 0) { // ako je korisnik pacijent
+				pacijenti.add(korisnik.getId() + " " + korisnik.getIme() + " " + korisnik.getPrezime()); // dodaj ga u listu
 			}
 		}
 
@@ -80,7 +78,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 		lblLekar.setBounds(10, 49, 130, 27);
 		contentPane.add(lblLekar);
 
-		comboBoxPacijent = new JComboBox<Object>(new DefaultComboBoxModel<>(pacijenti.toArray(new String[0])));
+		comboBoxPacijent = new JComboBox<Object>(new DefaultComboBoxModel<>(pacijenti.toArray(new String[0]))); // dodavanje pacijenata u combobox
 		comboBoxPacijent.setBounds(150, 54, 156, 22);
 		comboBoxPacijent.setSelectedIndex(0);
 		contentPane.add(comboBoxPacijent);
@@ -143,38 +141,38 @@ public class DodavanjeTerminaLekar extends JFrame {
 
 		JButton btnPotvrdi = new JButton("Potvrdi");
 		btnPotvrdi.addActionListener(new ActionListener() {
-			int poslednjiIdTermini = Collections.max(DomZdravlja.getTermini().keySet());
+			int poslednjiIdTermini = Collections.max(DomZdravlja.getTermini().keySet()); // poslednji id termina
 
 			public void actionPerformed(ActionEvent e) {
-				if (napraviDatum().isBefore(LocalDateTime.now())) {
+				if (napraviDatum().isBefore(LocalDateTime.now())) { // provera da li je uneti datum prosao
 					JOptionPane.showMessageDialog(null, "Ne mozete da postavite datum koji je prosao!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
-				} else if (textArea.getText().equals("")) {
+				} else if (textArea.getText().equals("")) { // provera da li je unet opis terapije
 					JOptionPane.showMessageDialog(null, "Unesite opis terapije!", "Greska", JOptionPane.ERROR_MESSAGE);
-				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN")) {
-					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(),
+				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN")) { // ako je termin slobodan
+					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(), // kreiranje novog termina
 							(Lekar) DomZdravlja.getTrenutnoUlogovanKorisnik(), Status.SLOBODAN, textArea.getText());
-					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
-					LekarPanel.listaTermina.add(noviTermin);
-					DomZdravlja.sacuvaj();
+					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin); // dodavanje termina u listu termina
+					LekarPanel.listaTermina.add(noviTermin); // dodavanje termina u listu termina lekara
+					DomZdravlja.sacuvaj(); // cuvanje izmena
 					dispose();
-				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN") == false) {
-					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(),
-							(Lekar) DomZdravlja.getTrenutnoUlogovanKorisnik(), Status.ZAKAZAN, textArea.getText());
-					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin);
-					DomZdravlja.getZdravstvenikartonitermini().add(dobaviPacijenta().getZdravstveniKarton().getId()
+				} else if (comboBoxPacijent.getSelectedItem().equals("SLOBODAN") == false) { // ako je termin dodeljen pacijentu
+					Termin noviTermin = new Termin(poslednjiIdTermini + 1, napraviDatum(), // kreiranje novog termina
+							(Lekar) DomZdravlja.getTrenutnoUlogovanKorisnik(), Status.ZAKAZAN, textArea.getText()); // status - ZAKAZAN
+					DomZdravlja.getTermini().put(poslednjiIdTermini + 1, noviTermin); // dodavanje termina u listu termina
+					DomZdravlja.getZdravstvenikartonitermini().add(dobaviPacijenta().getZdravstveniKarton().getId() // dodavanje termina u zdravstveni karton pacijenta
 							+ "|" + Integer.parseInt(String.valueOf(poslednjiIdTermini + 1)));
-					LekarPanel.listaTermina.add(noviTermin);
-					DomZdravlja.sacuvaj();
-					dispose();
+					LekarPanel.listaTermina.add(noviTermin); // dodavanje termina u listu termina lekara
+					DomZdravlja.sacuvaj(); // cuvanje izmena
+					dispose(); // zatvaranje prozora
 				}
 
 			}
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
-		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi);
-		
+		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi); // Omogucava pritisak na ENTER umesto na dugme
+
 		lblNewLabel_1 = new JLabel("Dodavanje termina");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
@@ -182,13 +180,13 @@ public class DodavanjeTerminaLekar extends JFrame {
 		contentPane.add(lblNewLabel_1);
 	}
 
-	private static LocalDateTime napraviDatum() {
+	private static LocalDateTime napraviDatum() { // pravi datum od vrednosti iz selektora datuma i vremena
 		int godina = yearChooser.getYear();
 		String mesec = "" + Integer.parseInt(String.valueOf(monthChooser.getMonth() + 1));
 		String dan = "" + dayChooser.getDay();
 		String sat = "" + spinnerSati.getValue();
 		String minut = "" + spinnerMinuti.getValue();
-		if (monthChooser.getMonth() + 1 < 10) {
+		if (monthChooser.getMonth() + 1 < 10) { // dodavanje nula ispred broja ako je manji od 10, zbog formata datuma
 			mesec = "0" + mesec;
 		}
 		if (dayChooser.getDay() < 10) {
@@ -200,11 +198,11 @@ public class DodavanjeTerminaLekar extends JFrame {
 		if (Integer.parseInt(spinnerMinuti.getValue().toString()) < 10) {
 			minut = "0" + minut;
 		}
-		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut;
-		return LocalDateTime.parse(datum);
+		String datum = godina + "-" + mesec + "-" + dan + "T" + sat + ":" + minut; // formatiranje datuma
+		return LocalDateTime.parse(datum); // parsiranje datuma i vracanje istog
 	}
 
-	private static Pacijent dobaviPacijenta() {
+	private static Pacijent dobaviPacijenta() { 
 		return (Pacijent) DomZdravlja.getKorisnici()
 				.get(Integer.parseInt(comboBoxPacijent.getSelectedItem().toString().split(" ")[0]));
 	}

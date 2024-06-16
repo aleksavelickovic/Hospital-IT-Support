@@ -34,12 +34,12 @@ public abstract class Korisnik {
 	}
 
 	@Override
-	public String toString() {
-		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + ","
-				+ pol.ordinal() + "," + adresa + "," + broj + "," + uloga.ordinal() + ","
-				+ datumRegistracije;
+	public String toString() { // Radi dalje obrade (cuvanja/ucitavanja) ToString izgleda kao u CSV fajlu:
+		return id + "," + korisnickoIme + "," + lozinka + "," + ime + "," + prezime + "," + JMBG + "," + pol.ordinal()
+				+ "," + adresa + "," + broj + "," + uloga.ordinal() + "," + datumRegistracije;
 	}
 
+	// geteri i seteri
 	public int getId() {
 		return id;
 	}
@@ -135,7 +135,7 @@ public abstract class Korisnik {
 
 	// korisnik1.equals(korisnik2)
 	@Override
-	public boolean equals(Object obj) {
+	public boolean equals(Object obj) { // Komparator (Override-ovana) equals metoda
 		// korsnik2 = korisnik1
 		// korisnik1.equals(korisnik2)
 		if (this == obj)

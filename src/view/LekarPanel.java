@@ -64,9 +64,9 @@ public class LekarPanel extends JFrame {
 	private static JSpinner spinnerSatiDo;
 	private static JSpinner spinnerMinutiDo;
 	public static ArrayList<Termin> listaTermina;
-	private static char sortiranje = '0';
-	private static String statusZaPrikazivanje = "SVI STATUSI";
-	private static int kalendarAktivan = 0;
+	private static char sortiranje = '0'; // 0 - bez sortiranja, 1 - uzlazno, 2 - silazno
+	private static String statusZaPrikazivanje = "SVI STATUSI"; // Status za prikazivanje u tabeli
+	private static int kalendarAktivan = 0; // 0 - kalendar nije aktivan, 1 - kalendar je aktivan, prikazuj samo termine iz tog perioda
 
 	/**
 	 * Create the frame.
@@ -196,21 +196,20 @@ public class LekarPanel extends JFrame {
 		JButton btnZakazi = new JButton("Zakazi za pacijenta:");
 		btnZakazi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (selektovanTermin == null) {
+				if (selektovanTermin == null) { // Sprerava korisnika da zakaze termin ako nije selektovan nijedan pacijent
 					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
-				} else if (selektovanTermin.getStatus() == Status.SLOBODAN
+				} else if (selektovanTermin.getStatus() == Status.SLOBODAN // Sprerava korisnika da zakaze termin ako je selektovan termin zakazan ili otkazan
 						&& selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
-					//TODO zakazi za pacijenta
-					DomZdravlja.getZdravstvenikartonitermini()
+					DomZdravlja.getZdravstvenikartonitermini() // Dodaje termin u listu termina pacijenta
 							.add(((Pacijent) DomZdravlja.getKorisnici().get(
 									Integer.parseInt(comboBoxPacijenti.getSelectedItem().toString().split(" ")[0])))
 									.getZdravstveniKarton().getId() + "|" + selektovanTermin.getId());
-					selektovanTermin.setStatus(Status.ZAKAZAN);
-					DomZdravlja.sacuvaj();
-					Object[][] newData = getData();
+					selektovanTermin.setStatus(Status.ZAKAZAN); // Menja status termina u zakazan
+					DomZdravlja.sacuvaj(); // Cuva izmene
+					Object[][] newData = getData(); // Azuriranje tabele
 					defaultTableModel.setDataVector(newData, testCol);
 					defaultTableModel.fireTableDataChanged();
-				} else {
+				} else { // Ako je datum termina prosao, ponovo iskace poruka o gresci
 					JOptionPane.showMessageDialog(null,
 							"Moguce je zakazati samo slobodan termin ciji datum nije prosao!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
@@ -224,17 +223,17 @@ public class LekarPanel extends JFrame {
 		JButton btnOtkazi = new JButton("Otkazi");
 		btnOtkazi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (selektovanTermin == null) {
+				if (selektovanTermin == null) { // Sprerava korisnika da otkaze termin ako nije selektovan nijedan
 					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
-				} else if (selektovanTermin.getStatus() == Status.ZAKAZAN
+				} else if (selektovanTermin.getStatus() == Status.ZAKAZAN // Sprerava korisnika da otkaze termin ako je selektovan termin otkazan ili slobodan
 						&& selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
-					selektovanTermin.setStatus(Status.OTKAZAN);
-					DomZdravlja.sacuvaj();
-					Object[][] newData = getData();
+					selektovanTermin.setStatus(Status.OTKAZAN); // Menja status termina u otkazan
+					DomZdravlja.sacuvaj(); // Cuva izmene
+					Object[][] newData = getData(); // Azuriranje tabele
 					defaultTableModel.setDataVector(newData, testCol);
 					defaultTableModel.fireTableDataChanged();
 				} else {
-					JOptionPane.showMessageDialog(null,
+					JOptionPane.showMessageDialog(null, // Ako je datum termina prosao, ponovo iskace poruka o gresci
 							"Moguce je otkazati samo zakazan termin ciji datum nije prosao!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
 
@@ -247,12 +246,12 @@ public class LekarPanel extends JFrame {
 		JButton btnIzmeniTermin = new JButton("Izmeni Termin");
 		btnIzmeniTermin.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (selektovanTermin == null) {
+				if (selektovanTermin == null) { // Sprerava korisnika da izmeni termin ako nije selektovan nijedan
 					JOptionPane.showMessageDialog(null, "Izaberite termin!", "Greska", JOptionPane.ERROR_MESSAGE);
-				} else if (selektovanTermin.getDatum().isBefore(LocalDateTime.now())) {
+				} else if (selektovanTermin.getDatum().isBefore(LocalDateTime.now())) { // Sprerava korisnika da izmeni termin ako je datum termina prosao
 					JOptionPane.showMessageDialog(null, "Moguce je izmeniti samo termin ciji datum nije prosao!",
 							"Greska", JOptionPane.ERROR_MESSAGE);
-				} else if (selektovanTermin.getStatus() != Status.SLOBODAN) {
+				} else if (selektovanTermin.getStatus() != Status.SLOBODAN) { // Sprerava korisnika da izmeni termin ako je termin zakazan ili otkazan
 					JOptionPane.showMessageDialog(null, "Moguce je izmeniti samo slobodan termin!", "Greska",
 							JOptionPane.ERROR_MESSAGE);
 				} else {
@@ -267,7 +266,7 @@ public class LekarPanel extends JFrame {
 		JButton btnNewButton = new JButton("Sortiraj uzlazno");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				sortiranje = '1';
+				sortiranje = '1'; // Postavljanje sortiranja na uzlazno
 				Object[][] newData = getData();
 				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
@@ -285,7 +284,7 @@ public class LekarPanel extends JFrame {
 		JButton btnSortirajSilazno = new JButton("Sortiraj silazno");
 		btnSortirajSilazno.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				sortiranje = '2';
+				sortiranje = '2'; // Postavljanje sortiranja na silazno
 				Object[][] newData = getData();
 				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
@@ -309,8 +308,8 @@ public class LekarPanel extends JFrame {
 		comboBox = new JComboBox<String>();
 		comboBox.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				statusZaPrikazivanje = comboBox.getSelectedItem().toString();
-				Object[][] newData = getData();
+				statusZaPrikazivanje = comboBox.getSelectedItem().toString(); // Postavljanje statusa za prikazivanje na izabrani status
+				Object[][] newData = getData(); // Azuriranje tabele
 				defaultTableModel.setDataVector(newData, testCol);
 				defaultTableModel.fireTableDataChanged();
 			}
@@ -336,12 +335,12 @@ public class LekarPanel extends JFrame {
 
 		monthChooserOd = new JMonthChooser();
 		monthChooserOd.setBounds(476, 263, 113, 20);
-		monthChooserOd.setLocale(new Locale("sr", "RS"));
+		monthChooserOd.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije
 		contentPane.add(monthChooserOd);
 
 		yearChooserOd = new JYearChooser();
 		yearChooserOd.setBounds(599, 263, 75, 20);
-		yearChooserOd.setLocale(new Locale("sr", "RS"));
+		yearChooserOd.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije
 		contentPane.add(yearChooserOd);
 
 		JLabel lblNewLabel_2 = new JLabel("Sati:");
@@ -376,7 +375,7 @@ public class LekarPanel extends JFrame {
 
 		monthChooserDo = new JMonthChooser();
 		monthChooserDo.setBounds(706, 263, 113, 20);
-		monthChooserDo.setLocale(new Locale("sr", "RS"));
+		monthChooserDo.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije
 		contentPane.add(monthChooserDo);
 
 		JLabel lblNewLabel_2_2 = new JLabel("Sati:");
@@ -406,8 +405,8 @@ public class LekarPanel extends JFrame {
 		JButton btnPrikaziIzvestajeU = new JButton("Prikazi izvestaj o terminima u datom periodu");
 		btnPrikaziIzvestajeU.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				kalendarAktivan = 1;
-				Object[][] newData = getData();
+				kalendarAktivan = 1; // Postavljanje kalendarAktivan na 1
+				Object[][] newData = getData(); // Azuriranje tabele
 				defaultTableModel.setDataVector(newData, testCol);
 				defaultTableModel.fireTableDataChanged();
 			}
@@ -418,11 +417,11 @@ public class LekarPanel extends JFrame {
 		JButton btnResetujIzborPerioda = new JButton("Resetuj izbor perioda");
 		btnResetujIzborPerioda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				kalendarAktivan = 0;
-				Object[][] newData = getData();
+				kalendarAktivan = 0; // Postavljanje kalendarAktivan na 0
+				Object[][] newData = getData(); // Azuriranje tabele
 				defaultTableModel.setDataVector(newData, testCol);
 				defaultTableModel.fireTableDataChanged();
-				monthChooserOd.setMonth(sada.getMonthValue() - 1);
+				monthChooserOd.setMonth(sada.getMonthValue() - 1); // Resetovanje vrendosti selektora na sadasnje vrednosti
 				dayChooserOd.setDay(sada.getDayOfMonth());
 				yearChooserOd.setYear(sada.getYear());
 				spinnerSatiOd.setValue(sada.getHour());
@@ -439,17 +438,17 @@ public class LekarPanel extends JFrame {
 
 		dayChooserOd = new JDayChooser();
 		dayChooserOd.setBounds(476, 294, 198, 155);
-		dayChooserOd.setLocale(new Locale("sr", "RS"));
+		dayChooserOd.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije 
 		contentPane.add(dayChooserOd);
 
 		dayChooserDo = new JDayChooser();
 		dayChooserDo.setBounds(706, 294, 198, 155);
-		dayChooserDo.setLocale(new Locale("sr", "RS"));
+		dayChooserDo.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije
 		contentPane.add(dayChooserDo);
 
 		yearChooserDo = new JYearChooser();
 		yearChooserDo.setBounds(829, 263, 75, 20);
-		yearChooserDo.setLocale(new Locale("sr", "RS"));
+		yearChooserDo.setLocale(new Locale("sr", "RS")); // Postavljanje lokalizacije
 		contentPane.add(yearChooserDo);
 
 		JLabel lblNewLabel_1_2_1 = new JLabel("Trenutni datum:");
@@ -484,7 +483,7 @@ public class LekarPanel extends JFrame {
 
 	}
 
-	private static int getSizee() {
+	private static int getSizee() { // Metoda koja vraca broj termina lekara, radi ispis u tabelu
 		int size = 0;
 		for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 			Termin termin = entry.getValue();
@@ -496,13 +495,13 @@ public class LekarPanel extends JFrame {
 		return size;
 	}
 
-	private static Object[][] getData() {
-		if (sortiranje == '1') {
-			return getDataSortedAscending();
-		} else if (sortiranje == '2') {
-			return getDataSortedDescending();
-		} else {
-			if (kalendarAktivan == 1) {
+	private static Object[][] getData() { // Metoda koja vraca podatke za tabelu
+		if (sortiranje == '1') { // Ako je sortiranje postavljeno na uzlazno
+			return getDataSortedAscending(); // Poziva metodu za sortiranje uzlazno
+		} else if (sortiranje == '2') { // Ako je sortiranje postavljeno na silazno
+			return getDataSortedDescending(); // Poziva metodu za sortiranje silazno
+		} else { // Ako sortiranje nije postavljeno, idemo dalje
+			if (kalendarAktivan == 1) { // Ako je kalendarAktivan postavljen na 1
 				Object[][] data = new Object[getSizee()][3];
 				int i = 0; // Brojac
 				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
@@ -511,7 +510,7 @@ public class LekarPanel extends JFrame {
 						Termin termin = entry.getValue();
 						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()
 								&& termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
-							if (termin.getDatum().isAfter(napraviDatumOd())
+							if (termin.getDatum().isAfter(napraviDatumOd()) // Prikazuj samo temine u datom vremenskom okviru i statusu
 									&& termin.getDatum().isBefore(napraviDatumDo())) {
 								data[i][0] = termin.getId();
 								data[i][1] = termin.getDatum();
@@ -521,7 +520,7 @@ public class LekarPanel extends JFrame {
 						}
 
 					}
-				} else if ((statusZaPrikazivanje.equals("SVI STATUSI") == true)) {
+				} else if ((statusZaPrikazivanje.equals("SVI STATUSI") == true)) { // Bez filtriranja po statusu
 					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
 						Termin termin = entry.getValue();
@@ -539,10 +538,10 @@ public class LekarPanel extends JFrame {
 				}
 
 				return data;
-			} else if (kalendarAktivan == 0) {
+			} else if (kalendarAktivan == 0) { // Ako kalendarAktivan nije postavljen na 1
 				Object[][] data = new Object[getSizee()][3];
 				int i = 0; // Brojac
-				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
+				if (statusZaPrikazivanje.equals("SVI STATUSI") != true) { // Filtriranje po statusu
 					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
 						Termin termin = entry.getValue();
@@ -559,7 +558,7 @@ public class LekarPanel extends JFrame {
 					for (Map.Entry<Integer, Termin> entry : DomZdravlja.getTermini().entrySet()) {
 
 						Termin termin = entry.getValue();
-						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) {
+						if (termin.getLekar() == DomZdravlja.getTrenutnoUlogovanKorisnik()) { // Bez filtriranja, osim po ulogovanom lekaru
 							data[i][0] = termin.getId();
 							data[i][1] = termin.getDatum();
 							data[i][2] = termin.getStatus();
@@ -572,12 +571,12 @@ public class LekarPanel extends JFrame {
 				return data;
 			}
 		}
-		return null;
+		return null; // Program nikad nece doci do ove tacke, ali mora da postoji return
 
 	}
 
-	private static Object[][] getDataSortedAscending() {
-		Collections.sort(listaTermina, new Comparator<Termin>() {
+	private static Object[][] getDataSortedAscending() { // Ista prica kao u GetData, samo sa sortiranjem
+		Collections.sort(listaTermina, new Comparator<Termin>() { // Sortira uzlazno
 			@Override
 			public int compare(Termin t1, Termin t2) {
 				return t1.getDatum().compareTo(t2.getDatum());
@@ -587,7 +586,7 @@ public class LekarPanel extends JFrame {
 			Object[][] data = new Object[getSizee()][3];
 			int i = 0; // Brojac
 			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
-				for (Termin termin : listaTermina) {
+				for (Termin termin : listaTermina) { // Ovaj put iterira kroz listu termina, sortiranu uzlazno
 					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
 						if (termin.getDatum().isAfter(napraviDatumOd())
 								&& termin.getDatum().isBefore(napraviDatumDo())) {
@@ -641,8 +640,8 @@ public class LekarPanel extends JFrame {
 
 	}
 
-	private static Object[][] getDataSortedDescending() {
-		Collections.sort(listaTermina, new Comparator<Termin>() {
+	private static Object[][] getDataSortedDescending() { // Ista prica kao u GetData, samo sa sortiranjem
+		Collections.sort(listaTermina, new Comparator<Termin>() { // Sortira silazno
 			@Override
 			public int compare(Termin t1, Termin t2) {
 				return t2.getDatum().compareTo(t1.getDatum());
@@ -652,7 +651,7 @@ public class LekarPanel extends JFrame {
 			Object[][] data = new Object[getSizee()][3];
 			int i = 0;
 			if (statusZaPrikazivanje.equals("SVI STATUSI") != true) {
-				for (Termin termin : listaTermina) {
+				for (Termin termin : listaTermina) { // Ovaj put iterira kroz listu termina, sortiranu silazno
 					if (termin.getStatus().toString().equals(comboBox.getSelectedItem().toString())) {
 						if (termin.getDatum().isAfter(napraviDatumOd())
 								&& termin.getDatum().isBefore(napraviDatumDo())) {

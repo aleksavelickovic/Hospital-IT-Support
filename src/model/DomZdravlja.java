@@ -46,7 +46,6 @@ public class DomZdravlja {
 			ucitajTermine();
 			ucitajZdravstveneKartone();
 			ucitajZdravstveneKartoneTermine();
-			// termine,..
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
@@ -131,9 +130,9 @@ public class DomZdravlja {
 			int idTermina = Integer.parseInt(info[1]); // ide ovaj termin
 
 			zdravstveniKartoni.get(idZdravstvenogKartona).idjeviTermina.add(idTermina); // Dodaj termine u ZKarton
-			zdravstveniKartoniTermini.add(linija); // Doadaj kombinaciju u ArrayList, radi cuvanja
+			zdravstveniKartoniTermini.add(linija); // Doadaj kombinaciju u ArrayList, radi dalje obrade
 		}
-		System.out.println(zdravstveniKartoniTermini);
+		System.out.println(zdravstveniKartoniTermini); // Za debagovanje
 	}
 
 	public static void sacuvaj() {
@@ -203,6 +202,7 @@ public class DomZdravlja {
 	}
 
 	private static void sacuvajZdravstveneKartoneTermine() throws IOException {
+		// U fajl zdravstveniKartoniTermini.csv upisuje podatke iz ArrayListe "zdravstveniKartoniTermini"
 		Files.write(ZDRAVSTVENI_KARTONI_TERMINI_PUTANJA, zdravstveniKartoniTermini);
 	}
 
