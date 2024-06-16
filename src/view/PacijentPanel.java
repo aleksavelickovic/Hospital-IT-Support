@@ -194,7 +194,7 @@ public class PacijentPanel extends JFrame {
 		lblSlobodniTermini = new JLabel("Slobodni temini");
 		lblSlobodniTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
 		lblSlobodniTermini.setHorizontalAlignment(SwingConstants.CENTER);
-		lblSlobodniTermini.setBounds(775, 11, 494, 36);
+		lblSlobodniTermini.setBounds(775, 11, 460, 36);
 		contentPane.add(lblSlobodniTermini);
 
 		dayChooser = new JDayChooser();
@@ -303,6 +303,7 @@ public class PacijentPanel extends JFrame {
 		contentPane.add(lblNajviseZakazanihLekara);
 
 		lblNewLabel_2 = new JLabel("Klikom na polje u zaglavlju mozete sortirati tabelu po istom");
+		lblNewLabel_2.setHorizontalAlignment(SwingConstants.CENTER);
 		lblNewLabel_2.setFont(new Font("Tahoma", Font.PLAIN, 9));
 		lblNewLabel_2.setBounds(211, 41, 554, 14);
 		contentPane.add(lblNewLabel_2);
@@ -467,6 +468,12 @@ public class PacijentPanel extends JFrame {
 		});
 		btnResetujFilterZa.setBounds(1245, 360, 182, 46);
 		contentPane.add(btnResetujFilterZa);
+		
+		JLabel lblNewLabel_2_1 = new JLabel("Termini su sortirani po datumu, rastuce");
+		lblNewLabel_2_1.setHorizontalAlignment(SwingConstants.CENTER);
+		lblNewLabel_2_1.setFont(new Font("Tahoma", Font.PLAIN, 9));
+		lblNewLabel_2_1.setBounds(775, 41, 460, 14);
+		contentPane.add(lblNewLabel_2_1);
 	}
 
 	// METODE

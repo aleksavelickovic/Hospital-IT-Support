@@ -36,6 +36,8 @@ public class ListaTermina extends JDialog {
 	 * Create the frame.
 	 */
 	public ListaTermina() {
+		selektovanTermin = null;
+
 		setTitle("Termini zdravstvenog kartona");
 
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
