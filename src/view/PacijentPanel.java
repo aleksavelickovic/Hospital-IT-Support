@@ -610,7 +610,7 @@ public class PacijentPanel extends JFrame {
 				// Dobavljanje termina na osnovu ID-a.
 				Termin termin = DomZdravlja.getTermini().get(id);
 
-				// Provera da li je termin zakazan i da li je datum termina pre trenutnog datuma.
+				// Provera da li je termin zakazan i da li je datum termina prosao
 				if (termin.getStatus() == Status.ZAKAZAN && termin.getDatum().isBefore(LocalDateTime.now())) {
 					// Kreiranje stringa sa imenom i prezimenom lekara.
 					String lekarString = termin.getLekar().getIme() + " " + termin.getLekar().getPrezime();
