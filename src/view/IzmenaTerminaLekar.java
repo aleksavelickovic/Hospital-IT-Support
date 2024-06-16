@@ -172,7 +172,7 @@ public class IzmenaTerminaLekar extends JFrame {
 		JLabel lblNewLabel_1 = new JLabel("Izmena termina");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(10, 11, 414, 32);
+		lblNewLabel_1.setBounds(10, 0, 414, 43);
 		contentPane.add(lblNewLabel_1);
 	}
 

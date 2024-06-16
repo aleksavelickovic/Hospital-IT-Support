@@ -178,7 +178,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 		lblNewLabel_1 = new JLabel("Dodavanje termina");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_1.setBounds(10, 11, 414, 27);
+		lblNewLabel_1.setBounds(10, 0, 414, 44);
 		contentPane.add(lblNewLabel_1);
 	}
 

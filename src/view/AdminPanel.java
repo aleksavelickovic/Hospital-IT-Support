@@ -75,7 +75,7 @@ public class AdminPanel extends JFrame {
 			}
 		});
 
-		setBounds(100, 100, 1244, 590);
+		setBounds(100, 100, 1279, 590);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -133,7 +133,7 @@ public class AdminPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneZKartoni = new JScrollPane(tabelaZKartoni);
 
-		scrollPaneZKartoni.setBounds(424, 40, 300, 386);
+		scrollPaneZKartoni.setBounds(424, 40, 337, 386);
 
 		tabelaZKartoni.addMouseListener(new MouseAdapter() {
 			@Override
@@ -161,7 +161,7 @@ public class AdminPanel extends JFrame {
 		//		table.setBackground(new Color(0, 0, 0));
 		scrollPaneTermini = new JScrollPane(tabelaTermini);
 
-		scrollPaneTermini.setBounds(734, 40, 484, 386);
+		scrollPaneTermini.setBounds(771, 40, 484, 386);
 
 		tabelaTermini.addMouseListener(new MouseAdapter() {
 			@Override
@@ -202,7 +202,7 @@ public class AdminPanel extends JFrame {
 		JLabel lblKorisnici = new JLabel("Korisnici");
 		lblKorisnici.setFont(new Font("Tahoma", Font.BOLD, 25));
 		lblKorisnici.setHorizontalAlignment(SwingConstants.CENTER);
-		lblKorisnici.setBounds(10, 11, 404, 18);
+		lblKorisnici.setBounds(10, 11, 404, 23);
 		contentPane.add(lblKorisnici);
 
 		JButton btnIzmeniKorisnika = new JButton("Izmeni korisnika");
@@ -314,7 +314,7 @@ public class AdminPanel extends JFrame {
 		JLabel lblZdravstveniKartoni = new JLabel("Zdravstveni kartoni");
 		lblZdravstveniKartoni.setHorizontalAlignment(SwingConstants.CENTER);
 		lblZdravstveniKartoni.setFont(new Font("Tahoma", Font.BOLD, 25));
-		lblZdravstveniKartoni.setBounds(424, 11, 300, 18);
+		lblZdravstveniKartoni.setBounds(424, 11, 337, 23);
 		contentPane.add(lblZdravstveniKartoni);
 
 		JButton btnObrisiZkarton = new JButton("Obrisi zdravstveni karton");
@@ -346,14 +346,14 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnObrisiZkarton.setBounds(481, 480, 180, 34);
+		btnObrisiZkarton.setBounds(481, 480, 219, 34);
 		contentPane.add(btnObrisiZkarton);
 
 		JLabel lblNewLabel = new JLabel("Ulogovani ste kao: " + DomZdravlja.getTrenutnoUlogovanKorisnik().getIme() + " "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getPrezime() + " -  "
 				+ DomZdravlja.getTrenutnoUlogovanKorisnik().getUloga());
 		lblNewLabel.setHorizontalAlignment(SwingConstants.TRAILING);
-		lblNewLabel.setBounds(364, 526, 734, 16);
+		lblNewLabel.setBounds(401, 526, 734, 16);
 		//		lblNewLabel.setText();
 		contentPane.add(lblNewLabel);
 
@@ -371,13 +371,13 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnLogout.setBounds(1108, 522, 110, 23);
+		btnLogout.setBounds(1145, 522, 110, 23);
 		contentPane.add(btnLogout);
 
 		JLabel lblTermini = new JLabel("Termini");
 		lblTermini.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTermini.setFont(new Font("Tahoma", Font.BOLD, 25));
-		lblTermini.setBounds(734, 11, 484, 18);
+		lblTermini.setBounds(771, 11, 484, 23);
 		contentPane.add(lblTermini);
 
 		JButton btnPrikaziOpisTerapije = new JButton("Prikazi opis terapije");
@@ -392,7 +392,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikaziOpisTerapije.setBounds(875, 437, 202, 34);
+		btnPrikaziOpisTerapije.setBounds(912, 437, 202, 34);
 		contentPane.add(btnPrikaziOpisTerapije);
 
 		JButton btnIzmeniTermin = new JButton("Izmeni termin");
@@ -407,7 +407,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnIzmeniTermin.setBounds(734, 437, 131, 34);
+		btnIzmeniTermin.setBounds(771, 437, 131, 34);
 		contentPane.add(btnIzmeniTermin);
 
 		JButton btnObrisiTermin = new JButton("Obrisi termin");
@@ -430,7 +430,7 @@ public class AdminPanel extends JFrame {
 				}
 			}
 		});
-		btnObrisiTermin.setBounds(1087, 437, 131, 34);
+		btnObrisiTermin.setBounds(1124, 437, 131, 34);
 		contentPane.add(btnObrisiTermin);
 
 		JButton btnPrikaziListuTermina = new JButton("Prikazi listu termina");
@@ -446,7 +446,7 @@ public class AdminPanel extends JFrame {
 
 			}
 		});
-		btnPrikaziListuTermina.setBounds(481, 437, 180, 34);
+		btnPrikaziListuTermina.setBounds(481, 437, 219, 34);
 		contentPane.add(btnPrikaziListuTermina);
 
 		//		JButton btnOsvezi = new JButton("Osvezi");
