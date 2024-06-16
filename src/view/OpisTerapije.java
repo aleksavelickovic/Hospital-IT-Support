@@ -13,11 +13,7 @@ public class OpisTerapije extends JFrame {
 	private JPanel contentPane;
 	public JLabel tekst;
 
-	
-
-	/**
-	 * Create the frame.
-	 */
+	// Cela klasa samo prikazuje opis terapije selektovanog termina
 	public OpisTerapije() {
 		setTitle("Opis terapije termina");
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -28,8 +24,8 @@ public class OpisTerapije extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		setLocationRelativeTo(null);
-		
-		JLabel tekst = new JLabel(AdminPanel.getSelektovanTermin().getOpis());
+
+		JLabel tekst = new JLabel(AdminPanel.getSelektovanTermin().getOpis()); // Postavljanje teksta na labelu
 		tekst.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		tekst.setVerticalAlignment(SwingConstants.TOP);
 		tekst.setBounds(10, 11, 464, 289);

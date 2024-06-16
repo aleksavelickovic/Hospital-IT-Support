@@ -51,14 +51,14 @@ public class Login extends JFrame {
 	 * Create the frame.
 	 */
 	public Login() {
-
+		// U naredne 4 linije brisemo sve podatke iz kolekcija kako bi se izbeglo dupliranje podataka
 		DomZdravlja.getKorisnici().clear();
 		DomZdravlja.getTermini().clear();
 		DomZdravlja.getZdravstvenikartoni().clear();
 		DomZdravlja.getZdravstvenikartonitermini().clear();
-		DomZdravlja.ucitaj();
+		DomZdravlja.ucitaj(); // Ucitavamo podatke iz fajlova i kreiramo objekte
 
-		setResizable(false);
+		setResizable(false); // Onemogucava promenu velicine prozora
 		setTitle("Prijava na sistem");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		addWindowListener((WindowListener) new WindowAdapter() {

@@ -110,7 +110,6 @@ public class IzmenaTerminaLekar extends JFrame {
 		//		yearChooser.setValue(Integer.parseInt(infoOGodini));
 		contentPane.add(yearChooser);
 
-
 		JLabel lblVreme = new JLabel("Vreme:");
 		lblVreme.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblVreme.setFont(new Font("Tahoma", Font.BOLD, 18));
@@ -156,19 +155,19 @@ public class IzmenaTerminaLekar extends JFrame {
 							JOptionPane.ERROR_MESSAGE);
 				} else {
 					LekarPanel.getSelektovanTermin()
-					.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
+							.setStatus(model.Status.valueOf((String) comboBoxStatus.getSelectedItem()));
 					LekarPanel.getSelektovanTermin().setOpis(textArea.getText());
 					LekarPanel.getSelektovanTermin().setDatum(napraviDatum());
 					DomZdravlja.sacuvaj();
 					dispose();
 				}
-				
+
 			}
 		});
 		btnPotvrdi.setBounds(160, 478, 111, 33);
 		contentPane.add(btnPotvrdi);
 		SwingUtilities.getRootPane(btnPotvrdi).setDefaultButton(btnPotvrdi);
-		
+
 		JLabel lblNewLabel_1 = new JLabel("Izmena termina");
 		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 35));
 		lblNewLabel_1.setHorizontalAlignment(SwingConstants.CENTER);

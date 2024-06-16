@@ -202,7 +202,7 @@ public class DodavanjeTerminaLekar extends JFrame {
 		return LocalDateTime.parse(datum); // parsiranje datuma i vracanje istog
 	}
 
-	private static Pacijent dobaviPacijenta() { 
+	private static Pacijent dobaviPacijenta() {
 		return (Pacijent) DomZdravlja.getKorisnici()
 				.get(Integer.parseInt(comboBoxPacijent.getSelectedItem().toString().split(" ")[0]));
 	}

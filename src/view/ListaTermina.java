@@ -8,11 +8,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import model.DomZdravlja;
-import model.Korisnik;
 import model.Status;
 import model.Termin;
-
-import java.util.Map;
 
 import javax.swing.JTable;
 import javax.swing.JButton;
@@ -51,13 +48,13 @@ public class ListaTermina extends JDialog {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
-		String[] testCol = new String[] { "ID", "Datum", "Lekar", "Status" }; // Redovi tabele korisnici
+		String[] testCol = new String[] { "ID", "Datum", "Lekar", "Status" }; // Redovi tabele
 		Object[][] data = getData();
 
 		DefaultTableModel defaultTableModel = new DefaultTableModel(data, testCol); // TableModel inicijalizuje podatke tabele
 
 		tabelaTermini = new JTable(defaultTableModel); // TODO kad hoces da editujes, obrisi parametre iz ovog konstruktora (Sad radi normalno?)
-		tabelaTermini.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele, za editovanje koristimo poseban prozor
+		tabelaTermini.setDefaultEditor(Object.class, null); // Onemogucava direktno editovanje tabele
 		//		table.setModel(defaultTableModel);
 
 		//		table.setBackground(new Color(0, 0, 0));
@@ -65,7 +62,7 @@ public class ListaTermina extends JDialog {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				selektovanTermin = DomZdravlja.getTermini()
-						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanog korisnika na onoga ciji je ID u koloni na koju je kliknuto
+						.get(tabelaTermini.getValueAt(tabelaTermini.getSelectedRow(), 0)); // Setuje selektovanog entiteta na onoga ciji je ID u koloni na koju je kliknuto
 				System.out.println(selektovanTermin); // Ispisuje u konzoli vrednost ćelije na koju je kliknuto
 
 			}
@@ -73,6 +70,7 @@ public class ListaTermina extends JDialog {
 
 		addWindowFocusListener(new WindowFocusListener() {
 			public void windowGainedFocus(WindowEvent e) {
+				// Ovde se osvezavaju podaci u tabeli
 				Object[][] newData = getData();
 				defaultTableModel.setDataVector(newData, testCol); // Inicijalizuj nove podatke
 
@@ -87,7 +85,7 @@ public class ListaTermina extends JDialog {
 		scrollPane = new JScrollPane(tabelaTermini);
 
 		scrollPane.setBounds(10, 11, 478, 396);
-		
+
 		tabelaTermini.setAutoCreateRowSorter(true);
 		contentPane.add(scrollPane);
 
@@ -102,14 +100,14 @@ public class ListaTermina extends JDialog {
 							"Da li ste sigurni da zelite da izbacite ovaj termin?", "Izbacivanje",
 							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 					if (PromptResult == JOptionPane.YES_OPTION) {
-						if (selektovanTermin.getDatum().isAfter(LocalDateTime.now())) {
-							selektovanTermin.setStatus(Status.SLOBODAN);
+						if (selektovanTermin.getDatum().isAfter(LocalDateTime.now())) { // Ako je termin u buducnosti, oslobodi ga
+							selektovanTermin.setStatus(Status.SLOBODAN); // Postavi status termina na slobodan
 						}
-						AdminPanel.getSelektovanZKarton().idjeviTermina.remove(
+						AdminPanel.getSelektovanZKarton().idjeviTermina.remove( // Ukloni ID termina iz liste ID-eva termina njegovog ZKartona
 								AdminPanel.getSelektovanZKarton().idjeviTermina.indexOf(selektovanTermin.getId()));
-						System.out.println(DomZdravlja.getZdravstvenikartonitermini()
+						System.out.println(DomZdravlja.getZdravstvenikartonitermini() // Izbaci ID termina iz liste ID-eva termina ZKartona u DomZdravlja
 								.remove(AdminPanel.getSelektovanZKarton().getId() + "|" + selektovanTermin.getId()));
-						DomZdravlja.sacuvaj();
+						DomZdravlja.sacuvaj(); // Sacuvaj izmene
 					}
 
 				}
@@ -124,7 +122,7 @@ public class ListaTermina extends JDialog {
 	private static Object[][] getData() {
 		Object[][] data = new Object[AdminPanel.getSelektovanZKarton().getIdjeviTermina().size()][4]; // Kreira se niz objekata sa brojem kolona jednakim broju korisnika, a brojem redova 3
 		int i = 0; // Brojac
-		for (int id : AdminPanel.getSelektovanZKarton().getIdjeviTermina()) { // Iterira kroz Hashmapu korisnika
+		for (int id : AdminPanel.getSelektovanZKarton().getIdjeviTermina()) { // Iterira kroz Hashmapu entiteta
 			//			Korisnik korisnik = entry.getValue(); // Postavlja korisnika na osnovu vrednosti iz entry-a
 			if (DomZdravlja.getTermini().get(id) != null) {
 				data[i][0] = DomZdravlja.getTermini().get(id).getId(); // Setuje podatke za svaki red u tabeli

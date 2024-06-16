@@ -530,7 +530,7 @@ public class AdminPanel extends JFrame {
 		}
 		return 0;
 	}
-	
+
 	// Getter i i setteri
 	public JTable getTable() {
 		return tabelaKorisnici;
