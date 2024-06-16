@@ -400,7 +400,11 @@ public class AdminPanel extends JFrame {
 			public void actionPerformed(ActionEvent e) {
 				if (selektovanTermin == null) { // Sprecava korisnika da zaboravi da selektuje entitet
 					JOptionPane.showMessageDialog(null, "Izaberite Termin!", "Greska", JOptionPane.ERROR_MESSAGE);
-				} else {
+				} else if (selektovanTermin.getDatum().isBefore(LocalDateTime.now())) {
+					JOptionPane.showMessageDialog(null,
+							"Moguce je menjati samo termin ciji datum nije prosao!", "Greska", JOptionPane.ERROR_MESSAGE);
+				}
+				else {
 					IzmenaTermina izmenaTermina = new IzmenaTermina();
 					izmenaTermina.setVisible(true);
 				}
