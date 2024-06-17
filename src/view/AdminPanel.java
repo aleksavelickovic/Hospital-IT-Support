@@ -326,20 +326,19 @@ public class AdminPanel extends JFrame {
 				} else {
 					String[] dugmad = { "Da", "Ne" };
 					int PromptResult = JOptionPane.showOptionDialog(null, // Potvrdno pitanje za brisanje zkartona
-							"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?", "Brisanje",
-							JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+							"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?//nUPOZORENJE: Ova radnja ce obrisati i pacijenta koji je vlasnik ovog kartona!",
+							"Brisanje", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
 					if (PromptResult == JOptionPane.YES_OPTION) {
-
-						int PromptResult2 = JOptionPane.showOptionDialog(null, // Jos jedno pitanje, ovaj put pitamo korisnika da li zeli da obrise i pacijenta
-								"Da li zelite da obrisete i njegovog pacijenta?", "Brisanje korisnika",
-								JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
-
-						if (PromptResult2 == JOptionPane.YES_OPTION) {
-							DomZdravlja.getKorisnici().remove(selektovanZKarton.getPacijent().getId()); // Ako kaze da, obrisi pacijenta
-
-						} else { // Ovo moze da uzrokuje bagove, pri radu sa pacijentom bez ZKarotna
-							selektovanZKarton.getPacijent().setZdravstveniKarton(null); // Ako kaze ne, samo postavi zkarton na null
+						for (int id : selektovanZKarton.idjeviTermina) { // Oslobadjamo termine
+							Termin termin = DomZdravlja.getTermini().get(id);
+							DomZdravlja.getZdravstvenikartonitermini()
+									.remove(selektovanZKarton.getId() + "|" + termin.getId());
+							if (termin.getDatum().isAfter(LocalDateTime.now())
+									&& termin.getStatus() == Status.ZAKAZAN) {
+								termin.setStatus(Status.SLOBODAN);
+							}
 						}
+						DomZdravlja.getKorisnici().remove(selektovanZKarton.getPacijent().getId()); //obrisi pacijenta
 						DomZdravlja.getZdravstvenikartoni().remove(selektovanZKarton.getId()); // Obrisi zKarton
 						DomZdravlja.sacuvaj(); // Cuvamo promene
 					}
