@@ -326,8 +326,10 @@ public class AdminPanel extends JFrame {
 				} else {
 					String[] dugmad = { "Da", "Ne" };
 					int PromptResult = JOptionPane.showOptionDialog(null, // Potvrdno pitanje za brisanje zkartona
-							"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?//nUPOZORENJE: Ova radnja ce obrisati i pacijenta koji je vlasnik ovog kartona!",
+							"Da li ste sigurni da zelite da obrisete ovaj zdravstveni karton?" + System.lineSeparator()
+									+ "UPOZORENJE: Ova radnja ce obrisati i pacijenta koji je vlasnik ovog kartona!",
 							"Brisanje", JOptionPane.DEFAULT_OPTION, JOptionPane.YES_NO_OPTION, null, dugmad, dugmad[1]);
+					// "\r\n"
 					if (PromptResult == JOptionPane.YES_OPTION) {
 						for (int id : selektovanZKarton.idjeviTermina) { // Oslobadjamo termine
 							Termin termin = DomZdravlja.getTermini().get(id);
