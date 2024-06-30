@@ -16,7 +16,7 @@ public class DomZdravljaMain {
 
 		//		DomZdravlja.ucitaj();
 		Login login = new Login();
-		login.setVisible(true);
+		login.setVisible(true); // login.show();
 
 		// Debagovanje
 		LocalDateTime now = LocalDateTime.now();
