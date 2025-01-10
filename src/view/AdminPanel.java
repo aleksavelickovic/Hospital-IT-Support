@@ -61,7 +61,7 @@ public class AdminPanel extends JFrame {
 
 		setTitle("Dom Zdravlja - Administratorski panel");
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Prepustamo handling operacije windowlistener-u
-
+		setResizable(false); // Onemogucava promenu velicine prozora
 		addWindowListener((WindowListener) new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent we) { // Pitamo korisnika da li je siguran da zeli da zatvori aplikaciju
