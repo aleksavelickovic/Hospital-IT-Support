@@ -1,0 +1,10 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="sr44-2023-uop:jar">
+    <output-path>$PROJECT_DIR$/classes/artifacts/sr44_2023_uop_jar</output-path>
+    <root id="archive" name="sr44-2023-uop.jar">
+      <element id="module-output" name="sr44-2023-uop" />
+      <element id="file-copy" path="$PROJECT_DIR$/jcalendar-1.4.jar" />
+      <element id="file-copy" path="$PROJECT_DIR$/miglayout15-swing.jar" />
+    </root>
+  </artifact>
+</component>
